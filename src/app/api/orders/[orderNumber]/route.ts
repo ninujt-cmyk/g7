@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { db } from '@/lib/db';
 import { serializeOrder } from '../route';
+import { getFallbackOrderStore } from '@/lib/food-fallback-data';
 
 const updateOrderSchema = z.object({
   status: z
@@ -25,51 +26,59 @@ export async function GET(
   _request: NextRequest,
   context: { params: Promise<{ orderNumber: string }> }
 ) {
+  const { orderNumber } = await context.params;
+  const key = orderNumber.toUpperCase();
+
   try {
-    const { orderNumber } = await context.params;
     const order = await db.foodOrder.findUnique({
-      where: { orderNumber: orderNumber.toUpperCase() },
+      where: { orderNumber: key },
       include: { items: true },
     });
 
-    if (!order) {
-      return NextResponse.json(
-        { success: false, error: { code: 'NOT_FOUND', message: 'Order not found' } },
-        { status: 404 }
-      );
+    if (order) {
+      return NextResponse.json({
+        success: true,
+        data: serializeOrder(order),
+      });
     }
+  } catch (error) {
+    console.warn('Database unavailable in GET /api/orders/[orderNumber], checking fallback:', error);
+  }
 
+  const fallback = getFallbackOrderStore().get(key);
+  if (fallback) {
     return NextResponse.json({
       success: true,
-      data: serializeOrder(order),
+      data: fallback,
+      meta: { source: 'fallback' },
     });
-  } catch (error) {
-    console.error('Error fetching order:', error);
-    return NextResponse.json(
-      { success: false, error: { code: 'INTERNAL_ERROR', message: 'Failed to load order' } },
-      { status: 500 }
-    );
   }
+
+  return NextResponse.json(
+    { success: false, error: { code: 'NOT_FOUND', message: 'Order not found' } },
+    { status: 404 }
+  );
 }
 
 export async function PATCH(
   request: NextRequest,
   context: { params: Promise<{ orderNumber: string }> }
 ) {
+  const { orderNumber } = await context.params;
+  const key = orderNumber.toUpperCase();
+  const raw = await request.json();
+  const parsed = updateOrderSchema.safeParse(raw);
+
+  if (!parsed.success) {
+    return NextResponse.json(
+      { success: false, error: { code: 'INVALID_INPUT', message: 'Invalid status update' } },
+      { status: 400 }
+    );
+  }
+
   try {
-    const { orderNumber } = await context.params;
-    const raw = await request.json();
-    const parsed = updateOrderSchema.safeParse(raw);
-
-    if (!parsed.success) {
-      return NextResponse.json(
-        { success: false, error: { code: 'INVALID_INPUT', message: 'Invalid status update' } },
-        { status: 400 }
-      );
-    }
-
     const updated = await db.foodOrder.update({
-      where: { orderNumber: orderNumber.toUpperCase() },
+      where: { orderNumber: key },
       data: {
         ...(parsed.data.status ? { status: parsed.data.status } : {}),
         ...(parsed.data.paymentStatus ? { paymentStatus: parsed.data.paymentStatus } : {}),
@@ -85,10 +94,29 @@ export async function PATCH(
       data: serializeOrder(updated),
     });
   } catch (error) {
-    console.error('Error updating order:', error);
-    return NextResponse.json(
-      { success: false, error: { code: 'INTERNAL_ERROR', message: 'Failed to update order status' } },
-      { status: 500 }
-    );
+    console.warn('DB update failed in PATCH /api/orders/[orderNumber], updating fallback store:', error);
+    const store = getFallbackOrderStore();
+    const existing = store.get(key);
+    if (!existing) {
+      return NextResponse.json(
+        { success: false, error: { code: 'NOT_FOUND', message: 'Order not found' } },
+        { status: 404 }
+      );
+    }
+    const next = {
+      ...existing,
+      ...(parsed.data.status ? { status: parsed.data.status } : {}),
+      ...(parsed.data.paymentStatus ? { paymentStatus: parsed.data.paymentStatus } : {}),
+      ...(parsed.data.estimatedMinutes !== undefined
+        ? { estimatedMinutes: parsed.data.estimatedMinutes }
+        : {}),
+      updatedAt: new Date().toISOString(),
+    };
+    store.set(key, next);
+    return NextResponse.json({
+      success: true,
+      data: next,
+      meta: { source: 'fallback' },
+    });
   }
 }

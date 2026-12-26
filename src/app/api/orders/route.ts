@@ -10,6 +10,11 @@ import {
   type FoodOrderDTO,
   type SelectedAddon,
 } from '@/lib/food-ordering';
+import {
+  FALLBACK_MENU_ITEMS,
+  getFallbackAvailabilityMap,
+  getFallbackOrderStore,
+} from '@/lib/food-fallback-data';
 
 const createOrderSchema = z.object({
   fulfillmentType: z.enum(['IN_ROOM', 'PICKUP', 'DELIVERY', 'DINE_IN']),
@@ -116,12 +121,14 @@ export function serializeOrder(order: any): FoodOrderDTO {
 }
 
 export async function GET(request: NextRequest) {
-  try {
-    const sp = request.nextUrl.searchParams;
-    const status = sp.get('status');
-    const fulfillmentType = sp.get('fulfillmentType');
-    const q = sp.get('q')?.trim().toLowerCase();
+  const sp = request.nextUrl.searchParams;
+  const status = sp.get('status');
+  const fulfillmentType = sp.get('fulfillmentType');
+  const q = sp.get('q')?.trim().toLowerCase();
 
+  let dbOrders: FoodOrderDTO[] = [];
+  let dbHealthy = false;
+  try {
     const orders = await db.foodOrder.findMany({
       where: {
         ...(status && status !== 'ALL' ? { status: status as any } : {}),
@@ -133,29 +140,40 @@ export async function GET(request: NextRequest) {
       orderBy: { createdAt: 'desc' },
       take: 100,
     });
-
-    let serialized = orders.map(serializeOrder);
-    if (q) {
-      serialized = serialized.filter(
-        (o) =>
-          o.orderNumber.toLowerCase().includes(q) ||
-          o.guestName.toLowerCase().includes(q) ||
-          o.guestPhone.toLowerCase().includes(q) ||
-          (o.roomNumber && o.roomNumber.toLowerCase().includes(q))
-      );
-    }
-
-    return NextResponse.json({
-      success: true,
-      data: serialized,
-    });
+    dbOrders = orders.map(serializeOrder);
+    dbHealthy = true;
   } catch (error) {
-    console.error('Error fetching food orders:', error);
-    return NextResponse.json(
-      { success: false, error: { code: 'INTERNAL_ERROR', message: 'Failed to load orders' } },
-      { status: 500 }
+    console.warn('Database unavailable in GET /api/orders, using fallback store:', error);
+  }
+
+  const fallbackOrders = Array.from(getFallbackOrderStore().values());
+  const seen = new Set(dbOrders.map((o) => o.orderNumber));
+  let combined = [
+    ...dbOrders,
+    ...fallbackOrders.filter((o) => !seen.has(o.orderNumber)),
+  ].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+
+  if (status && status !== 'ALL') {
+    combined = combined.filter((o) => o.status === status);
+  }
+  if (fulfillmentType && fulfillmentType !== 'ALL') {
+    combined = combined.filter((o) => o.fulfillmentType === fulfillmentType);
+  }
+  if (q) {
+    combined = combined.filter(
+      (o) =>
+        o.orderNumber.toLowerCase().includes(q) ||
+        o.guestName.toLowerCase().includes(q) ||
+        o.guestPhone.toLowerCase().includes(q) ||
+        (o.roomNumber && o.roomNumber.toLowerCase().includes(q))
     );
   }
+
+  return NextResponse.json({
+    success: true,
+    data: combined,
+    meta: dbHealthy ? undefined : { source: 'fallback' },
+  });
 }
 
 export async function POST(request: NextRequest) {
@@ -179,7 +197,6 @@ export async function POST(request: NextRequest) {
 
     const input = parsed.data;
 
-    // Mode-specific validations
     if (input.fulfillmentType === 'IN_ROOM' && !input.roomNumber?.trim()) {
       return NextResponse.json(
         { success: false, error: { code: 'ROOM_REQUIRED', message: 'Please enter your room / suite number for in-room dining.' } },
@@ -199,13 +216,42 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Fetch authoritative menu items from database
     const uniqueMenuIds = Array.from(new Set(input.items.map((i) => i.menuItemId)));
-    const dbMenuItems = await db.menuItem.findMany({
-      where: { id: { in: uniqueMenuIds } },
-      include: { restaurant: { select: { id: true, name: true } } },
-    });
-    const menuMap = new Map(dbMenuItems.map((m) => [m.id, m]));
+    let useFallback = false;
+    let dbMenuItems: any[] = [];
+    try {
+      dbMenuItems = await db.menuItem.findMany({
+        where: { id: { in: uniqueMenuIds } },
+        include: { restaurant: { select: { id: true, name: true } } },
+      });
+      if (dbMenuItems.length === 0) useFallback = true;
+    } catch (error) {
+      console.warn('DB unavailable in POST /api/orders, using fallback catalog:', error);
+      useFallback = true;
+    }
+
+    const availMap = getFallbackAvailabilityMap();
+    const fallbackMap = new Map(
+      FALLBACK_MENU_ITEMS.map((m) => [
+        m.id,
+        {
+          id: m.id,
+          restaurantId: m.restaurantId,
+          restaurant: { id: m.restaurantId, name: m.restaurantName },
+          name: m.name,
+          price: m.price,
+          isVeg: m.isVeg,
+          image: m.image,
+          prepTimeMinutes: m.prepTimeMinutes,
+          orderable: m.orderable,
+          available: availMap.has(m.id) ? Boolean(availMap.get(m.id)) : m.available,
+          variants: JSON.stringify(m.variants),
+          addons: JSON.stringify(m.addons),
+        },
+      ])
+    );
+
+    const dbMap = new Map(dbMenuItems.map((m) => [m.id, m]));
 
     let subtotal = 0;
     let maxPrepMinutes = 18;
@@ -228,22 +274,25 @@ export async function POST(request: NextRequest) {
     }> = [];
 
     for (const line of input.items) {
-      const dbItem = menuMap.get(line.menuItemId);
-      if (!dbItem) {
+      const itemRecord = dbMap.get(line.menuItemId) || fallbackMap.get(line.menuItemId);
+      if (!dbMap.has(line.menuItemId)) {
+        useFallback = true;
+      }
+      if (!itemRecord) {
         return NextResponse.json(
           { success: false, error: { code: 'ITEM_NOT_FOUND', message: 'One or more dishes are no longer available. Please refresh your menu.' } },
           { status: 400 }
         );
       }
-      if (!dbItem.available || !dbItem.orderable) {
+      if (!itemRecord.available || !itemRecord.orderable) {
         return NextResponse.json(
-          { success: false, error: { code: 'ITEM_UNAVAILABLE', message: `${dbItem.name} is currently sold out. Please remove it to proceed.` } },
+          { success: false, error: { code: 'ITEM_UNAVAILABLE', message: `${itemRecord.name} is currently sold out. Please remove it to proceed.` } },
           { status: 409 }
         );
       }
 
-      const variants = parseJsonSafe<DishVariant[]>(dbItem.variants, []);
-      const addonsCatalog = parseJsonSafe<DishAddon[]>(dbItem.addons, []);
+      const variants = parseJsonSafe<DishVariant[]>(itemRecord.variants, []);
+      const addonsCatalog = parseJsonSafe<DishAddon[]>(itemRecord.addons, []);
 
       const selectedVariant = line.variantId
         ? variants.find((v) => v.id === line.variantId) || null
@@ -259,20 +308,20 @@ export async function POST(request: NextRequest) {
 
       const variantDelta = selectedVariant ? selectedVariant.priceDelta : 0;
       const addonsPrice = selectedAddons.reduce((sum, a) => sum + a.price, 0);
-      const unitWithMods = dbItem.price + variantDelta + addonsPrice;
+      const unitWithMods = itemRecord.price + variantDelta + addonsPrice;
       const lineTotal = unitWithMods * line.quantity;
 
       subtotal += lineTotal;
-      if ((dbItem.prepTimeMinutes || 20) > maxPrepMinutes) {
-        maxPrepMinutes = dbItem.prepTimeMinutes || 20;
+      if ((itemRecord.prepTimeMinutes || 20) > maxPrepMinutes) {
+        maxPrepMinutes = itemRecord.prepTimeMinutes || 20;
       }
 
       orderItemsData.push({
-        menuItemId: dbItem.id,
-        restaurantId: dbItem.restaurantId,
-        restaurantName: dbItem.restaurant?.name || 'G7 Kitchen',
-        itemName: dbItem.name,
-        unitPrice: dbItem.price,
+        menuItemId: itemRecord.id,
+        restaurantId: itemRecord.restaurantId,
+        restaurantName: itemRecord.restaurant?.name || 'G7 Kitchen',
+        itemName: itemRecord.name,
+        unitPrice: itemRecord.price,
         variantName: selectedVariant?.name || null,
         variantPriceDelta: variantDelta,
         selectedAddons: JSON.stringify(selectedAddons),
@@ -281,8 +330,8 @@ export async function POST(request: NextRequest) {
         spiceLevel: line.spiceLevel || null,
         dietaryNote: line.isJain ? 'Jain / Satvik (No Onion, No Garlic)' : null,
         specialNote: line.specialNote?.trim() || null,
-        isVeg: dbItem.isVeg,
-        image: dbItem.image || '/images/dining/fine-dining.jpg',
+        isVeg: itemRecord.isVeg,
+        image: itemRecord.image || '/images/dining/fine-dining.jpg',
       });
     }
 
@@ -302,65 +351,141 @@ export async function POST(request: NextRequest) {
         ? 3
         : 0;
     const estimatedMinutes = maxPrepMinutes + modeBuffer;
-
-    // Generate unique order number
     const orderNumber = generateOrderNumber();
 
-    // Note: Razorpay payment integration stub — real checkout requires RAZORPAY_KEY_ID/SECRET.
     const isOnlineGateway =
       input.paymentMethod === 'UPI_RAZORPAY' || input.paymentMethod === 'CARD_RAZORPAY';
 
-    const created = await db.foodOrder.create({
-      data: {
-        orderNumber,
-        fulfillmentType: input.fulfillmentType,
-        status: 'CONFIRMED',
-        paymentMethod: input.paymentMethod,
-        paymentStatus: isOnlineGateway ? 'PENDING' : 'PENDING',
-        paymentReference: isOnlineGateway
-          ? `RZP_PENDING_${orderNumber}`
-          : input.paymentMethod === 'CHARGE_TO_ROOM'
-          ? `FOLIO_RM_${input.roomNumber || 'NA'}`
-          : null,
-        guestName: input.guestName,
-        guestPhone: input.guestPhone,
-        guestEmail: input.guestEmail || null,
-        roomNumber: input.roomNumber || null,
-        tableNumber: input.tableNumber || null,
-        deliveryAddress: input.deliveryAddress || null,
-        deliveryPincode: input.deliveryPincode || null,
-        deliveryLandmark: input.deliveryLandmark || null,
-        isScheduled: Boolean(input.isScheduled && input.scheduledFor),
-        scheduledFor: input.isScheduled ? input.scheduledFor || null : null,
-        cutleryRequested: input.cutleryRequested,
-        specialInstructions: input.specialInstructions || null,
-        promoCode: pricing.promoValid ? input.promoCode?.trim().toUpperCase() : null,
-        subtotal: pricing.subtotal,
-        discount: pricing.discount,
-        packagingFee: pricing.packagingFee,
-        deliveryFee: pricing.deliveryFee,
-        gstAmount: pricing.gstAmount,
-        tipAmount: pricing.tipAmount,
-        totalAmount: pricing.totalAmount,
-        currency: 'INR',
-        loyaltyPointsEarned: pricing.loyaltyPointsEarned,
-        estimatedMinutes,
-        items: {
-          create: orderItemsData,
-        },
-      },
-      include: { items: true },
-    });
+    if (!useFallback) {
+      try {
+        const created = await db.foodOrder.create({
+          data: {
+            orderNumber,
+            fulfillmentType: input.fulfillmentType,
+            status: 'CONFIRMED',
+            paymentMethod: input.paymentMethod,
+            paymentStatus: 'PENDING',
+            paymentReference: isOnlineGateway
+              ? `RZP_PENDING_${orderNumber}`
+              : input.paymentMethod === 'CHARGE_TO_ROOM'
+              ? `FOLIO_RM_${input.roomNumber || 'NA'}`
+              : null,
+            guestName: input.guestName,
+            guestPhone: input.guestPhone,
+            guestEmail: input.guestEmail || null,
+            roomNumber: input.roomNumber || null,
+            tableNumber: input.tableNumber || null,
+            deliveryAddress: input.deliveryAddress || null,
+            deliveryPincode: input.deliveryPincode || null,
+            deliveryLandmark: input.deliveryLandmark || null,
+            isScheduled: Boolean(input.isScheduled && input.scheduledFor),
+            scheduledFor: input.isScheduled ? input.scheduledFor || null : null,
+            cutleryRequested: input.cutleryRequested,
+            specialInstructions: input.specialInstructions || null,
+            promoCode: pricing.promoValid ? input.promoCode?.trim().toUpperCase() : null,
+            subtotal: pricing.subtotal,
+            discount: pricing.discount,
+            packagingFee: pricing.packagingFee,
+            deliveryFee: pricing.deliveryFee,
+            gstAmount: pricing.gstAmount,
+            tipAmount: pricing.tipAmount,
+            totalAmount: pricing.totalAmount,
+            currency: 'INR',
+            loyaltyPointsEarned: pricing.loyaltyPointsEarned,
+            estimatedMinutes,
+            items: {
+              create: orderItemsData,
+            },
+          },
+          include: { items: true },
+        });
+
+        return NextResponse.json(
+          {
+            success: true,
+            data: serializeOrder(created),
+            paymentMeta: isOnlineGateway
+              ? {
+                  provider: 'razorpay',
+                  configured: Boolean(
+                    process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET
+                  ),
+                  note: 'Online payment confirmation awaits live Razorpay keys; order is safely reserved at the G7 Culinary Desk.',
+                }
+              : null,
+          },
+          { status: 201 }
+        );
+      } catch (err) {
+        console.warn('DB write failed in POST /api/orders, storing in fallback store:', err);
+      }
+    }
+
+    const nowIso = new Date().toISOString();
+    const memoryOrder: FoodOrderDTO = {
+      id: `mem-${orderNumber}`,
+      orderNumber,
+      fulfillmentType: input.fulfillmentType,
+      status: 'CONFIRMED',
+      paymentMethod: input.paymentMethod,
+      paymentStatus: 'PENDING',
+      guestName: input.guestName,
+      guestPhone: input.guestPhone,
+      guestEmail: input.guestEmail || null,
+      roomNumber: input.roomNumber || null,
+      tableNumber: input.tableNumber || null,
+      deliveryAddress: input.deliveryAddress || null,
+      deliveryPincode: input.deliveryPincode || null,
+      deliveryLandmark: input.deliveryLandmark || null,
+      isScheduled: Boolean(input.isScheduled && input.scheduledFor),
+      scheduledFor: input.isScheduled ? input.scheduledFor || null : null,
+      cutleryRequested: input.cutleryRequested,
+      specialInstructions: input.specialInstructions || null,
+      promoCode: pricing.promoValid ? input.promoCode?.trim().toUpperCase() || null : null,
+      subtotal: pricing.subtotal,
+      discount: pricing.discount,
+      packagingFee: pricing.packagingFee,
+      deliveryFee: pricing.deliveryFee,
+      gstAmount: pricing.gstAmount,
+      tipAmount: pricing.tipAmount,
+      totalAmount: pricing.totalAmount,
+      currency: 'INR',
+      loyaltyPointsEarned: pricing.loyaltyPointsEarned,
+      estimatedMinutes,
+      createdAt: nowIso,
+      updatedAt: nowIso,
+      items: orderItemsData.map((item, idx) => ({
+        id: `mem-item-${idx}`,
+        menuItemId: item.menuItemId,
+        restaurantId: item.restaurantId,
+        restaurantName: item.restaurantName,
+        itemName: item.itemName,
+        unitPrice: item.unitPrice,
+        variantName: item.variantName,
+        variantPriceDelta: item.variantPriceDelta,
+        selectedAddons: parseJsonSafe<SelectedAddon[]>(item.selectedAddons, []),
+        quantity: item.quantity,
+        lineTotal: item.lineTotal,
+        spiceLevel: item.spiceLevel,
+        dietaryNote: item.dietaryNote,
+        specialNote: item.specialNote,
+        isVeg: item.isVeg,
+        image: item.image,
+      })),
+    };
+
+    getFallbackOrderStore().set(orderNumber, memoryOrder);
 
     return NextResponse.json(
       {
         success: true,
-        data: serializeOrder(created),
+        data: memoryOrder,
+        meta: { source: 'fallback' },
         paymentMeta: isOnlineGateway
           ? {
               provider: 'razorpay',
-              configured: Boolean(process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET),
-              note: 'Online payment confirmation awaits live Razorpay keys; order is safely reserved at the G7 Culinary Desk.',
+              configured: false,
+              note: 'Order reserved in live demo mode. Connect a hosted database and Razorpay keys for persistence and online capture.',
             }
           : null,
       },
