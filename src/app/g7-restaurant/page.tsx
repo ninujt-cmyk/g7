@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowRight,
@@ -56,6 +56,15 @@ import { useFoodCartStore } from '@/store/foodCartStore';
 import { toast } from '@/hooks/use-toast';
 import './g7-restaurant.css';
 
+interface FlyOrb {
+  id: number;
+  src: string;
+  startX: number;
+  startY: number;
+  endX: number;
+  endY: number;
+}
+
 export default function G7RestaurantPage() {
   const {
     items,
@@ -64,6 +73,10 @@ export default function G7RestaurantPage() {
     setFulfillmentType,
     setTableNumber,
   } = useFoodCartStore();
+
+  const bagBtnRef = useRef<HTMLButtonElement | null>(null);
+  const [flyOrbs, setFlyOrbs] = useState<FlyOrb[]>([]);
+  const [bagBump, setBagBump] = useState(false);
 
   const [menuItems, setMenuItems] = useState<MenuItemDTO[]>([]);
   const [loading, setLoading] = useState(true);
@@ -82,12 +95,10 @@ export default function G7RestaurantPage() {
     'Namaste! Tap a mood below and I’ll guide you straight to the finest plate from our kitchen today.'
   );
 
-  // Sync hydrated cart count
   useEffect(() => {
     setCartCount(items.reduce((sum, i) => sum + i.quantity, 0));
   }, [items]);
 
-  // Load real menu catalog (DB + automatic Vercel fallback)
   useEffect(() => {
     const loadMenu = async () => {
       setLoading(true);
@@ -104,7 +115,6 @@ export default function G7RestaurantPage() {
     loadMenu();
   }, []);
 
-  // Scroll progress hairline
   useEffect(() => {
     const onScroll = () => {
       const h = document.documentElement;
@@ -115,7 +125,31 @@ export default function G7RestaurantPage() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Derived data sets
+  const triggerFlyToBag = (item: MenuItemDTO, originEl?: HTMLElement | null) => {
+    const bagRect = bagBtnRef.current?.getBoundingClientRect();
+    const startRect = originEl?.getBoundingClientRect();
+    if (!bagRect || !startRect) return;
+
+    const orbId = Date.now() + Math.floor(Math.random() * 1000);
+    setFlyOrbs((prev) => [
+      ...prev,
+      {
+        id: orbId,
+        src: item.image,
+        startX: startRect.left + startRect.width / 2,
+        startY: startRect.top + startRect.height / 2,
+        endX: bagRect.left + bagRect.width / 2,
+        endY: bagRect.top + bagRect.height / 2,
+      },
+    ]);
+
+    setTimeout(() => {
+      setFlyOrbs((prev) => prev.filter((o) => o.id !== orbId));
+      setBagBump(true);
+      setTimeout(() => setBagBump(false), 320);
+    }, 620);
+  };
+
   const specials = useMemo(
     () => menuItems.filter((m) => m.featured && m.available).slice(0, 8),
     [menuItems]
@@ -146,25 +180,15 @@ export default function G7RestaurantPage() {
   }, [menuItems]);
 
   const categories = useMemo(() => {
-    const map = new Map<string, { name: string; count: number; image: string; vegCount: number }>();
+    const map = new Map<string, { name: string; count: number; image: string }>();
     for (const item of menuItems) {
       const prev = map.get(item.category);
-      if (prev) {
-        prev.count += 1;
-        if (item.isVeg) prev.vegCount += 1;
-      } else {
-        map.set(item.category, {
-          name: item.category,
-          count: 1,
-          image: item.image,
-          vegCount: item.isVeg ? 1 : 0,
-        });
-      }
+      if (prev) prev.count += 1;
+      else map.set(item.category, { name: item.category, count: 1, image: item.image });
     }
     return Array.from(map.values());
   }, [menuItems]);
 
-  // Search results dropdown on main menu section
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return [];
@@ -180,7 +204,6 @@ export default function G7RestaurantPage() {
       .slice(0, 8);
   }, [menuItems, searchQuery]);
 
-  // Dishes inside active category scene sheet
   const sheetDishes = useMemo(() => {
     if (!activeCategorySheet) return [];
     let list =
@@ -194,13 +217,14 @@ export default function G7RestaurantPage() {
     return list;
   }, [activeCategorySheet, menuItems, satvikItems, vegOnly, jainOnly]);
 
-  const handleQuickAdd = (item: MenuItemDTO) => {
+  const handleQuickAdd = (item: MenuItemDTO, originEl?: HTMLElement | null) => {
     if (!item.available) return;
     if (item.variants.length > 1 || item.addons.length > 0) {
       setCustomizingItem(item);
       return;
     }
     addItem({ item, quantity: 1 });
+    triggerFlyToBag(item, originEl);
     setChefMessage(`Wonderful choice! ${item.name} is freshly queued for your bag.`);
     toast({
       title: 'Added to G7 bag',
@@ -220,10 +244,8 @@ export default function G7RestaurantPage() {
       setActiveCategorySheet('__SATVIK__');
       setChefMessage('Our Satvik & Jain kitchen prepares pure onion-free, garlic-free plates.');
     } else if (mood === 'spicy') {
-      if (spotlightDish) {
-        jumpTo('spotlight');
-        setChefMessage(`Try ${spotlightDish.name} — authentic Guntur chilli warmth!`);
-      }
+      jumpTo('spotlight');
+      setChefMessage(`Try ${spotlightDish?.name || 'our Andhra specialty'} — authentic Guntur chilli warmth!`);
     } else {
       setVegOnly(false);
       setJainOnly(false);
@@ -243,12 +265,44 @@ export default function G7RestaurantPage() {
 
   return (
     <div className="g7-rest min-h-screen relative">
-      {/* 0. Optional Gold Jharokha Arch Intro Curtain (once per session) */}
+      {/* 0. Gold Jharokha Arch Intro Curtain (once per session, ?intro to replay) */}
       <G7RestaurantIntro />
 
+      {/* Fly-to-bag animated orbs */}
+      <AnimatePresence>
+        {flyOrbs.map((orb) => (
+          <motion.img
+            key={orb.id}
+            src={orb.src}
+            alt=""
+            initial={{
+              position: 'fixed',
+              left: orb.startX - 24,
+              top: orb.startY - 24,
+              width: 48,
+              height: 48,
+              borderRadius: '9999px',
+              objectFit: 'cover',
+              scale: 1,
+              opacity: 1,
+              zIndex: 99,
+              pointerEvents: 'none',
+            }}
+            animate={{
+              left: orb.endX - 12,
+              top: orb.endY - 12,
+              scale: 0.28,
+              opacity: 0.4,
+            }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
+            className="shadow-2xl ring-2 ring-[#f5c518]"
+          />
+        ))}
+      </AnimatePresence>
+
       {/* 1. Sticky Frosted Restaurant Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-[#ebe6dc]">
-        {/* Tiny Live Status Top Bar */}
+      <header className="fixed top-0 left-0 right-0 z-50 bg-white/88 backdrop-blur-md border-b border-[#ebe6dc]">
         <div className="bg-[#173212] text-[#f3dc9f] text-[11px] px-4 py-1.5 flex items-center justify-between">
           <span className="inline-flex items-center gap-2 font-medium">
             <span className="w-2 h-2 rounded-full bg-[#4ade80] animate-pulse" />
@@ -263,13 +317,11 @@ export default function G7RestaurantPage() {
           </a>
         </div>
 
-        {/* Main Header Bar */}
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-[#6d6a62] hover:text-[#173212] pr-2 border-r border-[#ebe6dc]"
-              title="Back to G7 Hotels"
+              className="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-[#6d6a62] hover:text-[#173212] pr-2.5 border-r border-[#ebe6dc]"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               Hotels
@@ -312,24 +364,24 @@ export default function G7RestaurantPage() {
             </Link>
           </nav>
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setCartOpen(true)}
-              className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-[#173212] text-[#f3dc9f] hover:bg-[#2c4a2c] text-xs sm:text-sm font-semibold shadow-md transition-colors cursor-pointer"
-            >
-              <ShoppingBag className="w-4 h-4 text-[#f5c518]" />
-              <span>Bag</span>
-              {cartCount > 0 && (
-                <span className="min-w-[20px] h-5 px-1.5 rounded-full bg-[#f5c518] text-[#173212] text-[11px] font-bold flex items-center justify-center">
-                  {cartCount}
-                </span>
-              )}
-            </button>
-          </div>
+          <motion.button
+            ref={bagBtnRef}
+            type="button"
+            animate={{ scale: bagBump ? 1.18 : 1 }}
+            transition={{ type: 'spring', stiffness: 450, damping: 18 }}
+            onClick={() => setCartOpen(true)}
+            className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-[#173212] text-[#f3dc9f] hover:bg-[#2c4a2c] text-xs sm:text-sm font-semibold shadow-md transition-colors cursor-pointer"
+          >
+            <ShoppingBag className="w-4 h-4 text-[#f5c518]" />
+            <span>Bag</span>
+            {cartCount > 0 && (
+              <span className="min-w-[20px] h-5 px-1.5 rounded-full bg-[#f5c518] text-[#173212] text-[11px] font-bold flex items-center justify-center">
+                {cartCount}
+              </span>
+            )}
+          </motion.button>
         </div>
 
-        {/* Scroll Progress Hairline */}
         <div className="h-[2.5px] w-full bg-[#ebe6dc]/50">
           <div
             className="h-full bg-gradient-to-r from-[#173212] via-[#bf8d30] to-[#f5c518] transition-[width] duration-75"
@@ -338,33 +390,34 @@ export default function G7RestaurantPage() {
         </div>
       </header>
 
-      {/* 2. Turmeric Yellow Overhead Dining Table Hero */}
+      {/* 2. Turmeric Yellow Overhead Table Hero */}
       <HeroTable
         menuItems={menuItems}
         onSelectDish={(item) => setCustomizingItem(item)}
         onJumpToMenu={() => jumpTo('menu')}
-        onOpenBag={() => setCartOpen(true)}
+        onJumpToBanquet={() => jumpTo('banquet')}
         cartCount={cartCount}
       />
 
-      {/* Active / Recent Live Order Banner */}
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-10 lg:px-16 pt-6 empty:hidden">
+      {/* Live Order Status Banner */}
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-10 lg:px-16 pt-6 empty:hidden">
         <ActiveOrderBanner />
       </div>
 
-      {/* 3. Today's Specials Rail */}
+      {/* 3. Chef's Specials Horizontal Rail */}
       <section
         id="specials"
         className="py-16 sm:py-24 px-5 sm:px-10 lg:px-16 bg-white"
       >
-        <div className="max-w-[1320px] mx-auto space-y-8">
+        <div className="max-w-[1360px] mx-auto space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#96681f] mb-1.5">
-                Fresh From The Tawa, Today
+                Today’s specials
               </p>
               <h2 className="gr-serif text-4xl sm:text-5xl text-[#173212] font-medium">
-                Chef’s Specials
+                Fresh from the tawa,{' '}
+                <em className="italic text-[#96681f]">today.</em>
               </h2>
             </div>
             <button
@@ -422,7 +475,7 @@ export default function G7RestaurantPage() {
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
-                          handleQuickAdd(dish);
+                          handleQuickAdd(dish, e.currentTarget);
                         }}
                         className="inline-flex items-center gap-1 px-4 py-1.5 rounded-full border border-[#173212]/25 hover:bg-[#173212] hover:text-[#f5c518] text-xs font-semibold text-[#173212] transition-colors cursor-pointer"
                       >
@@ -438,36 +491,35 @@ export default function G7RestaurantPage() {
         </div>
       </section>
 
-      {/* 4. Moody Dark Forest Spotlight Dish + Heat Meter */}
+      {/* 4. Moody Dark Forest Spotlight + Dedicated Right Heat Panel */}
       <SpotlightSection
         dish={spotlightDish}
         onOpenDish={(dish) => setCustomizingItem(dish)}
       />
 
-      {/* 5. Menu Section: Search + Satvik Band + Photo Category Tiles */}
+      {/* 5. Menu Section: Search + Satvik Band with Mini Dish Circles + Vertical 3:4 Category Tiles */}
       <section
         id="menu"
         className="py-20 sm:py-28 px-5 sm:px-10 lg:px-16 bg-white"
       >
-        <div className="max-w-[1320px] mx-auto space-y-10">
+        <div className="max-w-[1360px] mx-auto space-y-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#96681f] mb-1.5">
-                {menuItems.length} Signature Plates Across 3 Kitchens
+                The menu · {menuItems.length} dishes
               </p>
               <h2 className="gr-serif text-4xl sm:text-6xl text-[#173212] font-medium leading-[1.02]">
                 Your taste buds{' '}
-                <span className="italic text-[#96681f]">will travel.</span>
+                <em className="italic text-[#96681f]">will travel.</em>
               </h2>
             </div>
 
-            {/* Smart Live Search */}
-            <div className="relative w-full lg:w-[390px]">
+            <div className="relative w-full lg:w-[400px]">
               <Search className="w-4 h-4 text-[#6d6a62] absolute left-4 top-1/2 -translate-y-1/2" />
               <Input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search dosa, biryani, lamb, Satvik..."
+                placeholder={`Search all ${menuItems.length} dishes: dosa, biryani, vegan…`}
                 className="pl-11 pr-10 h-12 rounded-full bg-[#f6f2ea] border-[#ebe6dc] focus-visible:ring-[#bf8d30] text-sm"
               />
               {searchQuery && (
@@ -525,66 +577,74 @@ export default function G7RestaurantPage() {
             </div>
           </div>
 
-          {/* Satvik / Veg Highlight Band */}
-          <div className="rounded-[26px] bg-gradient-to-r from-[#eef6e8] via-[#f4f8ef] to-[#eef6e8] border border-[#cfe3c6] p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-[#1f8a4c] text-white flex items-center justify-center shrink-0">
-                <Leaf className="w-6 h-6" />
-              </div>
-              <div>
-                <p className="gr-serif text-2xl text-[#173212] font-semibold leading-tight">
-                  {satvikItems.length} Dedicated Satvik &amp; Jain Dishes
-                </p>
-                <p className="text-xs sm:text-sm text-[#4b4840]">
-                  Strictly prepared without onion or garlic — ideal for Tirupati &amp; Srikalahasti temple visits.
-                </p>
-              </div>
+          {/* Exact Asha .vegan-band with 3 overlapping circular dish thumbnails */}
+          <button
+            type="button"
+            onClick={() => {
+              setVegOnly(true);
+              setJainOnly(true);
+              setActiveCategorySheet('__SATVIK__');
+            }}
+            className="w-full text-left grid grid-cols-[auto_1fr] md:grid-cols-[auto_1fr_auto_auto] items-center gap-4 p-4 sm:p-5 rounded-[22px] bg-gradient-to-r from-[#eef6e8] to-[#f7fbf3] border border-[#cfe3c6] hover:shadow-lg hover:-translate-y-0.5 transition-all cursor-pointer"
+          >
+            <span className="w-12 h-12 rounded-2xl bg-[#1f8a4c] text-white flex items-center justify-center shrink-0">
+              <Leaf className="w-6 h-6" />
+            </span>
+            <div>
+              <b className="gr-serif text-2xl text-[#173212] font-semibold leading-tight block">
+                {satvikItems.length} Dedicated Satvik &amp; Jain Dishes
+              </b>
+              <p className="text-xs sm:text-sm text-[#4b4840]">
+                Pure onion-free &amp; garlic-free kitchen for Tirupati &amp; Srikalahasti guests.
+              </p>
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                setVegOnly(true);
-                setJainOnly(true);
-                setActiveCategorySheet('__SATVIK__');
-              }}
-              className="px-6 py-2.5 rounded-full bg-[#173212] text-[#f3dc9f] hover:bg-[#2c4a2c] text-xs sm:text-sm font-semibold shrink-0 cursor-pointer"
-            >
-              View Satvik Menu →
-            </button>
-          </div>
+            <div className="hidden md:flex -space-x-3 pr-2">
+              {satvikItems.slice(0, 3).map((item) => (
+                <img
+                  key={item.id}
+                  src={item.image}
+                  alt={item.name}
+                  className="w-11 h-11 rounded-full object-cover ring-2 ring-white shadow-sm"
+                />
+              ))}
+            </div>
+            <span className="col-span-2 md:col-span-1 text-center px-5 py-2.5 rounded-full bg-[#173212] text-[#f3dc9f] text-xs font-semibold whitespace-nowrap">
+              Explore Satvik →
+            </span>
+          </button>
 
-          {/* Photo Category Tiles Grid */}
+          {/* Editorial Vertical 3:4 Photo Category Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {categories.map((cat) => (
               <motion.button
                 key={cat.name}
                 type="button"
-                whileHover={{ y: -4 }}
+                whileHover={{ y: -5 }}
                 onClick={() => {
                   setVegOnly(false);
                   setJainOnly(false);
                   setActiveCategorySheet(cat.name);
                   setChefMessage(`Exploring ${cat.name} — tap any plate to customize spice, portion & Jain prep.`);
                 }}
-                className="group relative h-[240px] rounded-[26px] overflow-hidden text-left shadow-md hover:shadow-2xl transition-all cursor-pointer border border-[#ebe6dc]"
+                className="group relative aspect-[4/5] rounded-[26px] overflow-hidden text-left shadow-md hover:shadow-2xl transition-all cursor-pointer border border-[#ebe6dc]"
               >
                 <img
                   src={cat.image}
                   alt={cat.name}
                   loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                  className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-[#0f170e]/75 via-[#0f170e]/20 to-[#0f170e]/70" />
-                <div className="absolute top-4 left-4 right-4 flex items-start justify-between">
-                  <h3 className="gr-serif text-2xl text-white font-medium leading-tight">
+                <div className="absolute inset-0 bg-gradient-to-b from-[#0f170e]/75 via-transparent to-[#0f170e]/75" />
+                <div className="absolute top-5 left-5 right-5">
+                  <h3 className="gr-serif text-[28px] text-white font-medium leading-[1.08]">
                     {cat.name}
                   </h3>
                 </div>
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-                  <span className="px-3 py-1 rounded-full bg-white/95 text-[#173212] text-[11px] font-semibold shadow">
+                <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between">
+                  <span className="px-3.5 py-1.5 rounded-full bg-white text-[#173212] text-[11px] font-bold shadow">
                     {cat.count} dish{cat.count > 1 ? 'es' : ''}
                   </span>
-                  <span className="w-8 h-8 rounded-full bg-[#f5c518] text-[#173212] flex items-center justify-center group-hover:translate-x-1 transition-transform">
+                  <span className="w-9 h-9 rounded-full bg-[#f5c518] text-[#173212] flex items-center justify-center group-hover:translate-x-1 transition-transform shadow">
                     <ArrowRight className="w-4 h-4" />
                   </span>
                 </div>
@@ -594,15 +654,17 @@ export default function G7RestaurantPage() {
         </div>
       </section>
 
-      {/* 6. Interactive Spice Map of India (#1d3a1f Forest Green) */}
+      {/* 6. Interactive Spice Map of India (Reversed Asha Layout: Card LEFT, Map RIGHT) */}
       <SpiceMapSection
+        menuItems={menuItems}
         onExploreDishQuery={(query) => {
           setSearchQuery(query);
           jumpTo('menu');
         }}
+        onSelectDish={(item) => setCustomizingItem(item)}
       />
 
-      {/* 7. Culinary Journey Carousel */}
+      {/* 7. Peeking Culinary Journey Carousel */}
       <JourneyCarousel />
 
       {/* 8. Artisan Pantry & Ghee Shop with Fluttering Bees */}
@@ -611,22 +673,22 @@ export default function G7RestaurantPage() {
         onSelectDish={(item) => setCustomizingItem(item)}
       />
 
-      {/* 9. Banquet & Décor Showcase */}
+      {/* 9. Banquet & Décor Showcase with Numbered Rows */}
       <BanquetSection />
 
-      {/* 10. Ways to Order */}
+      {/* 10. Ways to Order: Photo Cards + Laptop QR Card */}
       <WaysToOrderSection
         onSelectMode={handleFulfillmentShortcut}
         onOpenQr={() => setQrModalOpen(true)}
       />
 
-      {/* 11 & 12. Trivia, Heritage Story, Reviews & Newsletter */}
+      {/* 11 & 12. Trivia, Heritage Story (Sanskrit Callout), Reviews & Newsletter */}
       <TriviaAndStorySection />
 
       {/* 13. Visit Us + Scroll-Safe Google Map */}
       <VisitMapSection />
 
-      {/* 14. Giant Wordmark Obsidian Footer */}
+      {/* 14. Giant Interactive Wordmark Footer */}
       <RestaurantWordmarkFooter />
 
       {/* Mobile Bottom App Tab Bar */}
@@ -634,35 +696,19 @@ export default function G7RestaurantPage() {
         aria-label="G7 Restaurant Navigation"
         className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#ebe6dc] grid grid-cols-5 h-16 px-2"
       >
-        <button
-          type="button"
-          onClick={() => jumpTo('top')}
-          className="flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-[#173212]"
-        >
+        <button type="button" onClick={() => jumpTo('top')} className="flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-[#173212]">
           <Home className="w-4 h-4" />
           Home
         </button>
-        <button
-          type="button"
-          onClick={() => jumpTo('menu')}
-          className="flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-[#173212]"
-        >
+        <button type="button" onClick={() => jumpTo('menu')} className="flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-[#173212]">
           <UtensilsCrossed className="w-4 h-4" />
           Menu
         </button>
-        <button
-          type="button"
-          onClick={() => jumpTo('map')}
-          className="flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-[#173212]"
-        >
+        <button type="button" onClick={() => jumpTo('map')} className="flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-[#173212]">
           <Compass className="w-4 h-4" />
           Spices
         </button>
-        <button
-          type="button"
-          onClick={() => setCartOpen(true)}
-          className="relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-[#173212]"
-        >
+        <button type="button" onClick={() => setCartOpen(true)} className="relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-[#173212]">
           <ShoppingBag className="w-4 h-4" />
           Bag
           {cartCount > 0 && (
@@ -671,16 +717,13 @@ export default function G7RestaurantPage() {
             </span>
           )}
         </button>
-        <a
-          href="tel:+919491708080"
-          className="flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-[#173212]"
-        >
+        <a href="tel:+919491708080" className="flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-[#173212]">
           <Phone className="w-4 h-4" />
           Call
         </a>
       </nav>
 
-      {/* Ask Chef Raghavan Peeking Mascot */}
+      {/* Ask Chef Raghavan Peeking Host */}
       <ChefHostMascot message={chefMessage} onPickSuggestion={handleChefMood} />
 
       {/* Category Menu Scene Drawer */}
@@ -705,7 +748,6 @@ export default function G7RestaurantPage() {
               {sheetDishes.length} plate{sheetDishes.length === 1 ? '' : 's'} ready to customize &amp; order
             </SheetDescription>
 
-            {/* Quick Inline Dietary Filters */}
             <div className="flex flex-wrap items-center gap-3 pt-3">
               <label className="inline-flex items-center gap-2 text-xs text-white cursor-pointer">
                 <Switch
@@ -766,7 +808,7 @@ export default function G7RestaurantPage() {
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
-                          handleQuickAdd(dish);
+                          handleQuickAdd(dish, e.currentTarget);
                         }}
                         className="inline-flex items-center gap-1 px-3.5 py-1 rounded-full bg-[#f5c518] text-[#173212] text-xs font-bold hover:bg-[#ffe375] cursor-pointer"
                       >
@@ -782,7 +824,6 @@ export default function G7RestaurantPage() {
         </SheetContent>
       </Sheet>
 
-      {/* Built-in Table QR Binder */}
       <TableQrModal
         open={qrModalOpen}
         onOpenChange={setQrModalOpen}
@@ -798,7 +839,6 @@ export default function G7RestaurantPage() {
         }}
       />
 
-      {/* Reused Live Order Modals */}
       <DishCustomizeModal
         item={customizingItem}
         open={Boolean(customizingItem)}

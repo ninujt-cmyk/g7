@@ -2,179 +2,61 @@
 
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Compass, Sparkles } from 'lucide-react';
+import { ArrowRight, Plus } from 'lucide-react';
+import { formatINR, type MenuItemDTO } from '@/lib/food-ordering';
+import { FssaiMark } from '@/components/ordering/DietaryBadge';
 import { SPICE_GUIDE, SPICE_REGIONS, type SpiceRegion } from './g7-restaurant-data';
 
 interface SpiceMapSectionProps {
+  menuItems: MenuItemDTO[];
   onExploreDishQuery: (query: string) => void;
+  onSelectDish: (item: MenuItemDTO) => void;
 }
 
-export function SpiceMapSection({ onExploreDishQuery }: SpiceMapSectionProps) {
-  const [activeRegion, setActiveRegion] = useState<SpiceRegion>(SPICE_REGIONS[3]); // Guntur & Nellore default
+/**
+ * Exact Asha's Kitchen reversed layout:
+ * Left = kicker + serif title + lede + crisp cream dish card (.pop) with real dish photo
+ * Right = tilted botanical spice map of India with SVG arcs & pulsing hotspot pins
+ */
+export function SpiceMapSection({
+  menuItems,
+  onExploreDishQuery,
+  onSelectDish,
+}: SpiceMapSectionProps) {
+  const [activeRegion, setActiveRegion] = useState<SpiceRegion>(SPICE_REGIONS[3]);
+
+  const matchedDish =
+    menuItems.find(
+      (m) =>
+        m.name.toLowerCase().includes(activeRegion.matchQuery) ||
+        m.description.toLowerCase().includes(activeRegion.matchQuery) ||
+        m.category.toLowerCase().includes(activeRegion.matchQuery)
+    ) || menuItems[0];
 
   return (
     <section
       id="map"
       className="relative py-20 sm:py-28 px-5 sm:px-10 lg:px-16 bg-[#1d3a1f] text-[#f6f2ea] overflow-hidden gr-grain"
     >
-      <div className="relative z-10 max-w-[1320px] mx-auto space-y-16">
-        {/* Header */}
-        <div className="max-w-2xl">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#e4bb67] flex items-center gap-2 mb-3">
-            <Compass className="w-4 h-4" />
-            Interactive Origin Atlas
-          </p>
-          <h2 className="gr-serif text-4xl sm:text-6xl font-medium text-white leading-[1.05] mb-4">
-            A map of India,{' '}
-            <span className="italic text-[#e4bb67]">made of spice.</span>
-          </h2>
-          <p className="text-sm sm:text-base text-[#f6f2ea]/80 leading-relaxed">
-            Tap any glowing origin pin to trace where G7’s heirloom chilies, saffron, A2 ghee, and temple-grade ingredients begin their journey.
-          </p>
-        </div>
-
-        {/* Map + Active Region Card */}
-        <div className="grid lg:grid-cols-12 gap-10 items-center">
-          {/* Stylized Botanical SVG Silhouette of India */}
-          <div className="lg:col-span-6 relative mx-auto w-full max-w-[460px] aspect-[4/4.6]">
-            <div className="absolute inset-0 rounded-[36px] bg-[#173212]/75 border border-[#bf8d30]/35 shadow-2xl overflow-hidden">
-              <svg
-                viewBox="0 0 100 115"
-                className="w-full h-full p-4"
-                aria-label="Interactive Spice Map of India"
-              >
-                <defs>
-                  <linearGradient id="grIndiaFill" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#2c4a2c" />
-                    <stop offset="100%" stopColor="#173212" />
-                  </linearGradient>
-                </defs>
-
-                {/* Stylized artistic India outline */}
-                <path
-                  d="M34 8 L42 12 L48 20 L55 24 L61 29 L73 34 L82 37 L77 45 L69 49 L64 56 L60 66 L56 76 L51 86 L45 96 L40 100 L35 92 L31 82 L27 71 L24 60 L19 52 L16 44 L23 39 L28 31 L27 21 L30 13 Z"
-                  fill="url(#grIndiaFill)"
-                  stroke="#e4bb67"
-                  strokeOpacity="0.65"
-                  strokeWidth="0.7"
-                />
-
-                {/* Curved spice trade routes linking to Srikalahasti / Tirupati home hub */}
-                {SPICE_REGIONS.filter((r) => r.id !== 'tirupati').map((r) => (
-                  <path
-                    key={`route-${r.id}`}
-                    d={`M ${r.x} ${r.y} Q ${(r.x + 49) / 2 + (r.x < 49 ? -8 : 8)} ${(r.y + 76) / 2} 49 76`}
-                    fill="none"
-                    stroke={activeRegion.id === r.id ? '#f5c518' : '#bf8d30'}
-                    strokeOpacity={activeRegion.id === r.id ? 0.95 : 0.28}
-                    strokeWidth={activeRegion.id === r.id ? 0.7 : 0.35}
-                    strokeDasharray="1.6 1.6"
-                  />
-                ))}
-
-                {/* Subtle lat/long rings */}
-                <circle cx="49" cy="76" r="14" fill="none" stroke="#e4bb67" strokeOpacity="0.14" strokeWidth="0.3" />
-                <circle cx="49" cy="76" r="28" fill="none" stroke="#e4bb67" strokeOpacity="0.09" strokeWidth="0.3" />
-              </svg>
-
-              {/* Interactive HTML Hotspot Pins */}
-              {SPICE_REGIONS.map((region) => {
-                const isActive = activeRegion.id === region.id;
-                return (
-                  <button
-                    key={region.id}
-                    type="button"
-                    onClick={() => setActiveRegion(region)}
-                    style={{ left: `${region.x}%`, top: `${region.y * 0.87}%` }}
-                    className="absolute -translate-x-1/2 -translate-y-1/2 group cursor-pointer focus:outline-none z-10"
-                    aria-label={`Inspect ${region.name}`}
-                  >
-                    <span
-                      className={`relative flex items-center justify-center w-5 h-5 rounded-full border-2 transition-transform ${
-                        isActive
-                          ? 'scale-125 bg-[#f5c518] border-white gr-hotspot-ring shadow-lg'
-                          : 'bg-[#173212] border-[#e4bb67] group-hover:scale-110'
-                      }`}
-                    >
-                      <span
-                        className="w-2 h-2 rounded-full"
-                        style={{ backgroundColor: isActive ? '#173212' : region.color }}
-                      />
-                    </span>
-                    <span
-                      className={`absolute left-7 top-1/2 -translate-y-1/2 whitespace-nowrap text-[11px] font-semibold px-2.5 py-0.5 rounded-full transition-all shadow ${
-                        isActive
-                          ? 'bg-[#f5c518] text-[#173212]'
-                          : 'bg-[#0f170e]/85 text-[#f3dc9f] opacity-85 group-hover:opacity-100'
-                      }`}
-                    >
-                      {region.name.split(' ')[0]}
-                    </span>
-                  </button>
-                );
-              })}
-
-              <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-[#f3dc9f]/70">
-                <span>Routes lead home to G7</span>
-                <span>Tap any pin</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Floating Region Story Card */}
+      <div className="relative z-10 max-w-[1340px] mx-auto space-y-20">
+        {/* Two-Column Asha Layout: Story + Pop Dish Card LEFT | Map RIGHT */}
+        <div className="grid lg:grid-cols-12 gap-12 items-center">
+          {/* LEFT */}
           <div className="lg:col-span-6 space-y-6">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeRegion.id}
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.3 }}
-                className="rounded-[28px] bg-white text-[#1f1e1a] p-7 sm:p-9 shadow-2xl border border-[#e8dfc9]"
-              >
-                <div className="flex items-center justify-between gap-3 mb-3">
-                  <span
-                    className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] px-3 py-1 rounded-full text-white"
-                    style={{ backgroundColor: activeRegion.color }}
-                  >
-                    <Sparkles className="w-3 h-3" />
-                    {activeRegion.state}
-                  </span>
-                </div>
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#e4bb67] mb-3">
+                Where your plate comes from
+              </p>
+              <h2 className="gr-serif text-4xl sm:text-6xl font-medium text-white leading-[1.02] mb-4">
+                A map of India,{' '}
+                <em className="italic text-[#e4bb67]">made of spice.</em>
+              </h2>
+              <p className="text-sm sm:text-base text-[#f6f2ea]/80 leading-relaxed max-w-lg">
+                Every dish on our menu comes from a real place. Tap a city to meet its dish, what’s in it, and what it tastes like if it’s new to you.
+              </p>
+            </div>
 
-                <h3 className="gr-serif text-3xl sm:text-4xl font-medium text-[#173212] mb-1">
-                  {activeRegion.name}
-                </h3>
-                <p className="text-sm font-semibold text-[#96681f] mb-4">
-                  {activeRegion.specialty}
-                </p>
-                <p className="text-sm sm:text-base text-[#4b4840] leading-relaxed mb-5">
-                  {activeRegion.story}
-                </p>
-
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {activeRegion.spices.map((s) => (
-                    <span
-                      key={s}
-                      className="text-xs font-medium px-3 py-1 rounded-full bg-[#f6f2ea] text-[#173212] border border-[#ebe6dc]"
-                    >
-                      {s}
-                    </span>
-                  ))}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => onExploreDishQuery(activeRegion.matchQuery)}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#173212] text-[#f3dc9f] hover:bg-[#2c4a2c] text-sm font-semibold transition-colors cursor-pointer"
-                >
-                  See dishes using these spices
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </motion.div>
-            </AnimatePresence>
-
-            {/* Quick region pills */}
+            {/* Region Pill Switcher */}
             <div className="flex flex-wrap gap-2">
               {SPICE_REGIONS.map((r) => (
                 <button
@@ -191,17 +73,198 @@ export function SpiceMapSection({ onExploreDishQuery }: SpiceMapSectionProps) {
                 </button>
               ))}
             </div>
+
+            {/* Crisp White Dish Popup (.pop) */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeRegion.id}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.28 }}
+                className="rounded-[26px] bg-white text-[#1f1e1a] p-5 sm:p-6 shadow-2xl border border-[#e8dfc9] space-y-4"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <span
+                      className="inline-block text-[10px] font-semibold uppercase tracking-[0.2em] px-2.5 py-0.5 rounded-full text-white mb-2"
+                      style={{ backgroundColor: activeRegion.color }}
+                    >
+                      {activeRegion.name} · {activeRegion.state}
+                    </span>
+                    <h3 className="gr-serif text-2xl sm:text-3xl font-semibold text-[#173212] leading-tight">
+                      {activeRegion.specialty}
+                    </h3>
+                  </div>
+                </div>
+
+                <p className="text-xs sm:text-sm text-[#4b4840] leading-relaxed">
+                  {activeRegion.story}
+                </p>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {activeRegion.spices.map((s) => (
+                    <span
+                      key={s}
+                      className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#f6f2ea] text-[#173212]"
+                    >
+                      {s}
+                    </span>
+                  ))}
+                </div>
+
+                {matchedDish && (
+                  <div
+                    onClick={() => onSelectDish(matchedDish)}
+                    className="pt-3 border-t border-[#ebe6dc] flex items-center gap-3.5 group cursor-pointer"
+                  >
+                    <img
+                      src={matchedDish.image}
+                      alt={matchedDish.name}
+                      className="w-16 h-16 rounded-2xl object-cover shrink-0 shadow-sm"
+                    />
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <FssaiMark isVeg={matchedDish.isVeg} size="xs" />
+                        <p className="gr-serif text-lg font-semibold text-[#173212] truncate">
+                          {matchedDish.name}
+                        </p>
+                      </div>
+                      <p className="text-xs text-[#6d6a62]">{formatINR(matchedDish.price)}</p>
+                    </div>
+                    <span className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-[#173212] text-[#f5c518] text-xs font-semibold shrink-0 group-hover:bg-[#2c4a2c]">
+                      <Plus className="w-3.5 h-3.5" />
+                      Order
+                    </span>
+                  </div>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => onExploreDishQuery(activeRegion.matchQuery)}
+                  className="text-xs font-semibold text-[#96681f] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                >
+                  Filter menu by “{activeRegion.matchQuery}”
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* RIGHT: Big Tilted Spice Map Artwork */}
+          <div className="lg:col-span-6 relative mx-auto w-full max-w-[500px] aspect-[1/1.08]">
+            <div className="absolute inset-0 rounded-[36px] bg-[radial-gradient(circle_at_50%_45%,rgba(228,187,103,0.16),rgba(23,50,18,0.6)_75%)] border border-[#e4bb67]/30 shadow-[0_32px_60px_-20px_rgba(0,0,0,0.55)] overflow-hidden">
+              <svg
+                viewBox="0 0 100 112"
+                className="w-full h-full p-3"
+                aria-label="Interactive Spice Map of India"
+              >
+                <defs>
+                  <radialGradient id="spiceTexture" cx="48%" cy="55%" r="55%">
+                    <stop offset="0%" stopColor="#e2a11b" stopOpacity="0.92" />
+                    <stop offset="38%" stopColor="#bf8d30" stopOpacity="0.88" />
+                    <stop offset="72%" stopColor="#96681f" stopOpacity="0.85" />
+                    <stop offset="100%" stopColor="#6e3d22" stopOpacity="0.9" />
+                  </radialGradient>
+                </defs>
+
+                {/* Artistic warm spice-filled silhouette of India */}
+                <path
+                  d="M32 6 C37 7, 42 10, 45 14 L50 18 L48 24 L56 26 L65 30 L74 33 L82 32 L89 35 L86 43 L77 46 L72 52 L67 58 L61 68 L56 79 L50 92 L45 101 L41 96 L37 86 L32 76 L27 65 L22 57 L16 49 L14 41 L22 39 L27 32 L25 22 L28 12 Z"
+                  fill="url(#spiceTexture)"
+                  stroke="#f3dc9f"
+                  strokeOpacity="0.7"
+                  strokeWidth="0.6"
+                />
+
+                {/* Subtle spice speckle circles inside the landmass */}
+                {[
+                  [41, 22, 1.3, '#e07b25'],
+                  [50, 31, 1.1, '#b5566a'],
+                  [35, 36, 1.2, '#f5c518'],
+                  [46, 46, 1.5, '#b8382b'],
+                  [59, 44, 1.1, '#4c7a2b'],
+                  [41, 56, 1.4, '#e2a11b'],
+                  [54, 62, 1.2, '#b8382b'],
+                  [48, 72, 1.6, '#f5c518'],
+                  [38, 79, 1.2, '#4c7a2b'],
+                  [44, 88, 1.1, '#e07b25'],
+                ].map(([cx, cy, r, fill], i) => (
+                  <circle
+                    key={i}
+                    cx={Number(cx)}
+                    cy={Number(cy)}
+                    r={Number(r)}
+                    fill={String(fill)}
+                    fillOpacity="0.75"
+                  />
+                ))}
+
+                {/* Curved spice trade routes linking back to G7 Tirupati / Srikalahasti */}
+                {SPICE_REGIONS.filter((r) => r.id !== 'tirupati').map((r) => {
+                  const isAct = activeRegion.id === r.id;
+                  return (
+                    <path
+                      key={`arc-${r.id}`}
+                      d={`M ${r.x} ${r.y} Q ${(r.x + 49) / 2 + (r.x < 49 ? -9 : 9)} ${(r.y + 76) / 2} 49 76`}
+                      fill="none"
+                      stroke={isAct ? '#fffdf6' : '#f3dc9f'}
+                      strokeOpacity={isAct ? 1 : 0.45}
+                      strokeWidth={isAct ? 0.85 : 0.4}
+                      strokeDasharray="1.8 1.6"
+                    />
+                  );
+                })}
+              </svg>
+
+              {/* Pulsing Interactive Pins */}
+              {SPICE_REGIONS.map((region) => {
+                const isActive = activeRegion.id === region.id;
+                return (
+                  <button
+                    key={region.id}
+                    type="button"
+                    onClick={() => setActiveRegion(region)}
+                    style={{ left: `${region.x}%`, top: `${region.y * 0.89}%` }}
+                    className="absolute -translate-x-1/2 -translate-y-1/2 group cursor-pointer focus:outline-none z-10"
+                    aria-label={`Select ${region.name}`}
+                  >
+                    <span
+                      className={`relative flex items-center justify-center w-4 h-4 rounded-full border-2 transition-transform ${
+                        isActive
+                          ? 'scale-125 bg-white border-[#173212] gr-hotspot-ring shadow-xl'
+                          : 'bg-[#173212] border-[#f3dc9f] group-hover:scale-110'
+                      }`}
+                    >
+                      <span
+                        className="w-1.5 h-1.5 rounded-full"
+                        style={{ backgroundColor: region.color }}
+                      />
+                    </span>
+                    <span
+                      className={`absolute left-5 top-1/2 -translate-y-1/2 whitespace-nowrap text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full shadow-lg transition-all ${
+                        isActive
+                          ? 'bg-[#f5c518] text-[#173212]'
+                          : 'bg-[#0f170e]/90 text-[#f3dc9f]'
+                      }`}
+                    >
+                      {region.name.split(' ')[0]}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 
-        {/* Clean White Spice Guide Cards */}
-        <div className="space-y-6 pt-4">
-          <div className="flex items-end justify-between gap-4 border-b border-[#bf8d30]/30 pb-3">
-            <h3 className="gr-serif text-3xl text-white font-medium">
-              The Spice Guide
+        {/* Clean White Spice Guide Row */}
+        <div className="space-y-6">
+          <div className="flex items-end justify-between border-b border-[#bf8d30]/30 pb-3">
+            <h3 className="gr-serif text-3xl sm:text-4xl text-white font-medium">
+              The spice guide
             </h3>
             <span className="text-xs uppercase tracking-[0.2em] text-[#e4bb67]">
-              6 Signature Pantry Notes
+              Clean Pantry Notes
             </span>
           </div>
 

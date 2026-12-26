@@ -5,8 +5,6 @@ import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
-  BedDouble,
-  Calendar,
   ChefHat,
   ChevronLeft,
   ChevronRight,
@@ -16,11 +14,7 @@ import {
   Phone,
   Plus,
   QrCode,
-  ShoppingBag,
-  Sparkles,
   Star,
-  Truck,
-  Users,
   X,
 } from 'lucide-react';
 import {
@@ -41,7 +35,7 @@ import {
 } from './g7-restaurant-data';
 
 /* -------------------------------------------------------------------------- */
-/* 1. MOODY SPOTLIGHT DISH + INTERACTIVE HEAT METER (#0f1c0f)                 */
+/* 1. MOODY SPOTLIGHT DISH — LEFT STORY + RIGHT GLASS HEAT PANEL (.heat)      */
 /* -------------------------------------------------------------------------- */
 export function SpotlightSection({
   dish,
@@ -54,116 +48,150 @@ export function SpotlightSection({
   const levels = [
     {
       name: 'Mild',
-      desc: 'All heirloom spice aroma with gentle warmth — ideal for kids & relaxed palates.',
-      pct: 33,
+      desc: 'Gentle warmth. All the heirloom flavour, none of the fire.',
+      flames: 1,
       color: '#e2a11b',
     },
     {
       name: 'Medium',
-      desc: 'How most of Andhra & Telangana enjoys it daily — vibrant, balanced, lingering.',
-      pct: 66,
+      desc: 'How most of India eats it daily — lively, aromatic, balanced.',
+      flames: 2,
       color: '#e07b25',
     },
     {
       name: 'Andhra Hot',
-      desc: 'Authentic Guntur Sannam fire with tangy curry leaf lift. You have been warned.',
-      pct: 100,
+      desc: 'The real Guntur thing. You have been warned.',
+      flames: 3,
       color: '#b8382b',
     },
   ];
 
-  const active = levels[heatLevel];
   const heroImg =
     dish?.image ||
-    'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1400&q=80';
+    'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1600&q=80';
 
   return (
     <section
       id="spotlight"
-      className="relative min-h-[580px] bg-[#0f1c0f] text-[#f6f2ea] overflow-hidden flex items-center"
+      className="relative min-h-[600px] bg-[#0f1c0f] text-[#f6f2ea] overflow-hidden flex items-center"
     >
       <img
         src={heroImg}
         alt={dish?.name || 'Fiery Andhra Specialty'}
-        className="absolute inset-0 w-full h-full object-cover opacity-45"
+        className="absolute inset-0 w-full h-full object-cover opacity-55"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0f1c0f] via-[#0f1c0f]/85 to-[#0f1c0f]/35" />
-
-      {/* Subtle steam animation wisps */}
       <div
         aria-hidden="true"
-        className="hidden md:block absolute right-1/4 bottom-20 w-24 h-24 rounded-full bg-white/15 blur-2xl gr-steam"
+        className="absolute inset-0"
+        style={{
+          background:
+            'linear-gradient(90deg, rgba(10,22,10,.92) 0%, rgba(10,22,10,.72) 40%, rgba(10,22,10,.28) 72%, rgba(10,22,10,.6) 100%)',
+        }}
       />
 
-      <div className="relative z-10 w-full max-w-[1320px] mx-auto px-5 sm:px-10 lg:px-16 py-20 grid lg:grid-cols-12 gap-10 items-center">
-        <div className="lg:col-span-7 space-y-5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#e4bb67] flex items-center gap-2">
-            <Flame className="w-4 h-4 text-[#e07b25]" />
-            This Week’s Spotlight
+      <div
+        aria-hidden="true"
+        className="hidden md:block absolute left-1/2 bottom-16 w-28 h-28 rounded-full bg-white/15 blur-2xl gr-steam"
+      />
+
+      <div className="relative z-10 w-full max-w-[1360px] mx-auto px-5 sm:px-10 lg:px-16 py-20 flex flex-col lg:flex-row lg:items-center justify-between gap-10">
+        {/* LEFT: Story + Price + Tags + Gold Button */}
+        <div className="w-full lg:w-[min(520px,48%)] space-y-5">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#e4bb67]">
+            This week’s spotlight
           </p>
-          <h2 className="gr-serif text-4xl sm:text-6xl font-medium text-white leading-[1.02]">
+          <h2 className="gr-serif text-4xl sm:text-6xl font-medium text-white leading-[0.98]">
             {dish?.name || 'Rayalaseema Royal Lamb Chops'}
           </h2>
-          <p className="text-sm sm:text-base text-[#f6f2ea]/80 max-w-xl leading-relaxed">
+          <p className="text-sm sm:text-base text-[#f6f2ea]/82 leading-relaxed">
             {dish?.description ||
               'Stone-ground Guntur chilies, Srikalahasti heirloom spices, and slow clay-oven sear.'}
           </p>
 
-          {/* Interactive Heat Meter */}
-          <div className="max-w-lg pt-3 space-y-3 bg-white/5 border border-[#bf8d30]/30 rounded-2xl p-5 backdrop-blur-md">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#e4bb67]">
-                Pick Your Heat Level
+          {dish && (
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <span className="gr-serif text-3xl text-white font-semibold">
+                {formatINR(dish.price)}
               </span>
-              <span
-                className="text-xs font-bold px-2.5 py-0.5 rounded-full text-white"
-                style={{ backgroundColor: active.color }}
-              >
-                {active.name}
-              </span>
+              {dish.isVeg && (
+                <span className="text-[10px] font-bold tracking-[0.14em] uppercase px-2.5 py-1 rounded bg-[#2f7a32] text-white">
+                  VEG
+                </span>
+              )}
+              {dish.isJainAvailable && (
+                <span className="text-[10px] font-bold tracking-[0.14em] uppercase px-2.5 py-1 rounded bg-[#4c7a2b] text-white">
+                  SATVIK / JAIN
+                </span>
+              )}
+              {dish.dietary.some((d) => d.toLowerCase().includes('gluten')) && (
+                <span className="text-[10px] font-bold tracking-[0.14em] uppercase px-2.5 py-1 rounded bg-[#bf8d30] text-[#173212]">
+                  GLUTEN-FREE
+                </span>
+              )}
             </div>
+          )}
 
-            <div className="h-2.5 rounded-full bg-white/15 overflow-hidden">
-              <motion.div
-                animate={{ width: `${active.pct}%`, backgroundColor: active.color }}
-                transition={{ type: 'spring', stiffness: 260, damping: 26 }}
-                className="h-full rounded-full"
-              />
-            </div>
+          {dish && (
+            <button
+              type="button"
+              onClick={() => onOpenDish(dish)}
+              className="mt-2 inline-flex items-center gap-2 h-12 px-7 rounded-full bg-[#e4bb67] hover:bg-[#f3dc9f] text-[#173212] font-semibold text-sm shadow-xl transition-all cursor-pointer"
+            >
+              See &amp; customize this dish
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          )}
+        </div>
 
-            <div className="grid grid-cols-3 gap-2">
-              {levels.map((lvl, idx) => (
+        {/* RIGHT: Dedicated Translucent Dark Glass Heat Panel (.heat) */}
+        <div className="w-full lg:w-[340px] rounded-[26px] bg-[#0f170e]/75 backdrop-blur-xl border border-[#e4bb67]/30 p-6 space-y-4 shadow-2xl">
+          <h4 className="gr-serif text-2xl text-white font-medium">
+            Pick your heat
+          </h4>
+
+          <div className="space-y-2.5">
+            {levels.map((lvl, idx) => {
+              const active = heatLevel === idx;
+              return (
                 <button
                   key={lvl.name}
                   type="button"
                   onClick={() => setHeatLevel(idx as 0 | 1 | 2)}
                   className={cn(
-                    'py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer',
-                    heatLevel === idx
-                      ? 'bg-[#f5c518] text-[#173212] border-[#f5c518]'
-                      : 'bg-transparent text-white/75 border-white/20 hover:border-[#e4bb67]'
+                    'w-full text-left p-3.5 rounded-2xl border transition-all cursor-pointer',
+                    active
+                      ? 'bg-white/15 border-[#f5c518] shadow-md'
+                      : 'bg-white/5 border-white/10 hover:bg-white/10'
                   )}
                 >
-                  {lvl.name}
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-sm font-semibold text-white">
+                      {lvl.name}
+                    </span>
+                    <span className="flex items-center gap-0.5">
+                      {[1, 2, 3].map((n) => (
+                        <Flame
+                          key={n}
+                          className="w-3.5 h-3.5"
+                          style={{
+                            color: n <= lvl.flames ? lvl.color : 'rgba(255,255,255,0.2)',
+                            fill: n <= lvl.flames ? lvl.color : 'transparent',
+                          }}
+                        />
+                      ))}
+                    </span>
+                  </div>
+                  <p className="text-[11.5px] text-white/70 leading-snug">
+                    {lvl.desc}
+                  </p>
                 </button>
-              ))}
-            </div>
-
-            <p className="text-xs text-[#f6f2ea]/75 leading-relaxed">{active.desc}</p>
+              );
+            })}
           </div>
 
-          {dish && (
-            <div className="pt-2 flex flex-wrap items-center gap-4">
-              <button
-                type="button"
-                onClick={() => onOpenDish(dish)}
-                className="inline-flex items-center gap-2 h-12 px-7 rounded-full bg-[#f5c518] text-[#173212] hover:bg-[#ffe375] font-bold text-sm shadow-xl transition-all cursor-pointer"
-              >
-                Order This Dish · {formatINR(dish.price)}
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          )}
+          <p className="text-[11px] text-[#e4bb67]/85 leading-relaxed pt-1">
+            Starters, curries, biryanis &amp; spicy dosas can all be made at your preferred heat level.
+          </p>
         </div>
       </div>
     </section>
@@ -171,26 +199,27 @@ export function SpotlightSection({
 }
 
 /* -------------------------------------------------------------------------- */
-/* 2. CULINARY JOURNEY CAROUSEL (#why)                                        */
+/* 2. PEEKING JOURNEY CAROUSEL (#why)                                         */
 /* -------------------------------------------------------------------------- */
 export function JourneyCarousel() {
   const [idx, setIdx] = useState(0);
   const step = JOURNEY_STEPS[idx];
+  const nextStep = JOURNEY_STEPS[(idx + 1) % JOURNEY_STEPS.length];
 
   return (
     <section
       id="why"
-      className="py-20 sm:py-28 px-5 sm:px-10 lg:px-16 bg-white border-t border-[#ebe6dc]"
+      className="py-20 sm:py-28 px-5 sm:px-10 lg:px-16 bg-white border-t border-[#ebe6dc] overflow-hidden"
     >
-      <div className="max-w-[1320px] mx-auto space-y-10">
+      <div className="max-w-[1360px] mx-auto space-y-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#96681f] mb-2">
-              Why G7 Restaurant
+              Why G7 · how it’s made
             </p>
             <h2 className="gr-serif text-4xl sm:text-5xl text-[#173212] font-medium leading-tight">
               From the spice jar{' '}
-              <span className="italic text-[#96681f]">to your table.</span>
+              <em className="italic text-[#96681f]">to your table.</em>
             </h2>
           </div>
           <div className="flex items-center gap-2">
@@ -200,9 +229,7 @@ export function JourneyCarousel() {
             </span>
             <button
               type="button"
-              onClick={() =>
-                setIdx((p) => (p === 0 ? JOURNEY_STEPS.length - 1 : p - 1))
-              }
+              onClick={() => setIdx((p) => (p === 0 ? JOURNEY_STEPS.length - 1 : p - 1))}
               aria-label="Previous step"
               className="w-10 h-10 rounded-full border border-[#ebe6dc] hover:border-[#bf8d30] flex items-center justify-center cursor-pointer"
             >
@@ -219,49 +246,65 @@ export function JourneyCarousel() {
           </div>
         </div>
 
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={step.num}
-            initial={{ opacity: 0, x: 24 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -24 }}
-            transition={{ duration: 0.35 }}
-            className="grid lg:grid-cols-12 gap-8 items-center bg-[#f6f2ea] rounded-[30px] overflow-hidden border border-[#ebe6dc]"
-          >
-            <div className="lg:col-span-6 h-[290px] sm:h-[400px]">
-              <img
-                src={step.image}
-                alt={step.title}
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="lg:col-span-6 p-7 sm:p-12 space-y-4">
-              <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.22em] text-[#96681f]">
-                Step {step.num} · {step.kicker}
-              </span>
-              <h3 className="gr-serif text-3xl sm:text-4xl text-[#173212] font-medium leading-tight">
-                {step.title}
-              </h3>
-              <p className="text-sm sm:text-base text-[#4b4840] leading-relaxed">
-                {step.text}
-              </p>
-              <div className="flex gap-2 pt-4">
-                {JOURNEY_STEPS.map((s, i) => (
-                  <button
-                    key={s.num}
-                    type="button"
-                    aria-label={`Go to step ${s.num}`}
-                    onClick={() => setIdx(i)}
-                    className={cn(
-                      'h-2 rounded-full transition-all cursor-pointer',
-                      i === idx ? 'w-10 bg-[#173212]' : 'w-2.5 bg-[#bf8d30]/40'
-                    )}
+        {/* Active card + faded peeking next card (Asha .jr-stage feel) */}
+        <div className="grid lg:grid-cols-12 gap-6 items-stretch">
+          <div className="lg:col-span-9">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={step.num}
+                initial={{ opacity: 0, x: 24 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -24 }}
+                transition={{ duration: 0.35 }}
+                className="h-full grid md:grid-cols-12 bg-[#f6f2ea] rounded-[30px] overflow-hidden border border-[#ebe6dc]"
+              >
+                <div className="md:col-span-6 h-[270px] md:h-[380px]">
+                  <img
+                    src={step.image}
+                    alt={step.title}
+                    className="w-full h-full object-cover"
                   />
-                ))}
-              </div>
+                </div>
+                <div className="md:col-span-6 p-7 sm:p-10 flex flex-col justify-center space-y-4">
+                  <span className="gr-serif text-5xl text-[#bf8d30]/70 font-medium leading-none">
+                    {step.num}
+                  </span>
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#96681f]">
+                    {step.kicker}
+                  </span>
+                  <h3 className="gr-serif text-3xl text-[#173212] font-medium leading-tight">
+                    {step.title}
+                  </h3>
+                  <p className="text-sm text-[#4b4840] leading-relaxed">
+                    {step.text}
+                  </p>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Faded Peek of Next Slide */}
+          <button
+            type="button"
+            onClick={() => setIdx((p) => (p + 1) % JOURNEY_STEPS.length)}
+            className="hidden lg:flex lg:col-span-3 flex-col justify-between text-left rounded-[30px] p-6 bg-[#f6f2ea]/55 border border-[#ebe6dc] opacity-55 hover:opacity-100 transition-opacity cursor-pointer overflow-hidden"
+          >
+            <div>
+              <span className="gr-serif text-4xl text-[#bf8d30]">{nextStep.num}</span>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-[#96681f] font-semibold mt-2">
+                Up Next · {nextStep.kicker}
+              </p>
+              <h4 className="gr-serif text-2xl text-[#173212] mt-2 leading-tight">
+                {nextStep.title}
+              </h4>
             </div>
-          </motion.div>
-        </AnimatePresence>
+            <img
+              src={nextStep.image}
+              alt={nextStep.title}
+              className="w-full h-36 rounded-2xl object-cover mt-4"
+            />
+          </button>
+        </div>
       </div>
     </section>
   );
@@ -272,12 +315,8 @@ export function JourneyCarousel() {
 /* -------------------------------------------------------------------------- */
 function TinyBee({ className }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 36 28"
-      className={cn('w-8 h-6 drop-shadow', className)}
-      aria-hidden="true"
-    >
-      <ellipse className="gr-bee-wing" cx="14" cy="9" rx="7" ry="4" fill="#fffdf6" fillOpacity="0.88" stroke="#bf8d30" strokeWidth="0.6" />
+    <svg viewBox="0 0 36 28" className={cn('w-8 h-6 drop-shadow', className)} aria-hidden="true">
+      <ellipse className="gr-bee-wing" cx="14" cy="9" rx="7" ry="4" fill="#fffdf6" fillOpacity="0.9" stroke="#bf8d30" strokeWidth="0.6" />
       <ellipse className="gr-bee-wing" cx="21" cy="8" rx="6" ry="3.5" fill="#fffdf6" fillOpacity="0.8" stroke="#bf8d30" strokeWidth="0.6" />
       <ellipse cx="18" cy="17" rx="10" ry="6" fill="#f5c518" stroke="#173212" strokeWidth="1.2" />
       <path d="M13 12 v10 M18 11 v12 M23 12 v10" stroke="#173212" strokeWidth="2.1" />
@@ -298,8 +337,7 @@ export function PantryShopSection({
       id="shop"
       className="py-20 sm:py-28 px-5 sm:px-10 lg:px-16 bg-white border-t border-[#ebe6dc] overflow-hidden"
     >
-      <div className="max-w-[1320px] mx-auto grid lg:grid-cols-12 gap-12 items-center">
-        {/* Sunlit visual with fluttering bees */}
+      <div className="max-w-[1360px] mx-auto grid lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-5 relative">
           <div className="relative rounded-[32px] overflow-hidden bg-gradient-to-br from-[#fff6dc] via-[#f6e9c7] to-[#f5c518]/45 border border-[#e8dfc9] p-4 shadow-xl">
             <img
@@ -315,7 +353,6 @@ export function PantryShopSection({
           </div>
         </div>
 
-        {/* Take-home Orderable Picks */}
         <div className="lg:col-span-7 space-y-6">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#96681f] mb-2">
@@ -323,7 +360,7 @@ export function PantryShopSection({
             </p>
             <h2 className="gr-serif text-4xl sm:text-5xl text-[#173212] font-medium mb-3">
               Signature Boxes &amp;{' '}
-              <span className="italic text-[#96681f]">Artisan Staples.</span>
+              <em className="italic text-[#96681f]">Artisan Staples.</em>
             </h2>
             <p className="text-sm sm:text-base text-[#5d594d] max-w-xl leading-relaxed">
               Carry the aroma of G7 Restaurant home on your highway journey — celebration feast hampers, filter kaapi flasks, and A2 ghee classics.
@@ -368,38 +405,48 @@ export function PantryShopSection({
 }
 
 /* -------------------------------------------------------------------------- */
-/* 4. BANQUET & DECOR SHOWCASE (#banquet)                                     */
+/* 4. BANQUET & DECOR — NUMBERED .bq-it LIST (#banquet)                       */
 /* -------------------------------------------------------------------------- */
 export function BanquetSection() {
+  const items = [
+    { no: '01', title: 'Banquet hall', desc: 'The Royal Grand Ballroom next to the restaurant — up to 500 guests.' },
+    { no: '02', title: 'Décor services', desc: 'Flowers, brass lamps, mandap backdrops & table styling planned with you.' },
+    { no: '03', title: 'Satvik & royal catering', desc: 'Dedicated Jain, temple-style, and Andhra feast buffets or live counters.' },
+  ];
+
   return (
     <section
       id="banquet"
       className="py-20 sm:py-28 px-5 sm:px-10 lg:px-16 bg-white border-t border-[#ebe6dc]"
     >
-      <div className="max-w-[1320px] mx-auto grid lg:grid-cols-12 gap-10 items-center">
+      <div className="max-w-[1360px] mx-auto grid lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-6 space-y-5">
           <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#96681f]">
             Banquets &amp; Private Dining
           </p>
           <h2 className="gr-serif text-4xl sm:text-5xl text-[#173212] font-medium leading-[1.06]">
             Celebrate with us.{' '}
-            <span className="italic text-[#96681f]">We cook, we decorate.</span>
+            <em className="italic text-[#96681f]">We cook, we decorate.</em>
           </h2>
           <p className="text-sm sm:text-base text-[#5d594d] leading-relaxed max-w-lg">
-            From intimate temple-side family lunches to 500-guest royal weddings in The Royal Grand Ballroom — G7 handles bespoke Satvik buffets, floral décor, and brassware table service.
+            Weddings, engagement lunches, poojas, family reunions &amp; corporate galas. Our kitchen caters the feast, and our décor team dresses the hall for your occasion.
           </p>
-          <ul className="space-y-2.5 text-sm text-[#1f1e1a] pt-1">
-            {[
-              'The Royal Grand Ballroom · Up to 500 Guests',
-              'Dedicated Jain, Satvik & Regional Andhra Menus',
-              'In-House Floral Décor, Brass Lamps & Live Counters',
-            ].map((pt) => (
-              <li key={pt} className="flex items-center gap-2.5">
-                <span className="w-2 h-2 rounded-full bg-[#bf8d30]" />
-                {pt}
-              </li>
+
+          <div className="space-y-2.5 pt-2">
+            {items.map((it) => (
+              <div
+                key={it.no}
+                className="grid grid-cols-[44px_1fr] gap-x-3.5 p-4 rounded-2xl bg-[#faf8f4] hover:bg-[#f6f2ea] border border-[#ebe6dc]/70 transition-colors"
+              >
+                <span className="gr-serif text-2xl font-semibold text-[#bf8d30] row-span-2 self-center">
+                  {it.no}
+                </span>
+                <b className="text-sm font-semibold text-[#173212]">{it.title}</b>
+                <p className="text-xs text-[#5d594d] mt-0.5">{it.desc}</p>
+              </div>
             ))}
-          </ul>
+          </div>
+
           <div className="flex flex-wrap gap-3 pt-2">
             <Link
               href="/events"
@@ -423,7 +470,7 @@ export function BanquetSection() {
             <img
               src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1100&q=80"
               alt="The Royal Grand Ballroom Banquet Setup"
-              className="w-full h-[360px] sm:h-[440px] object-cover"
+              className="w-full h-[380px] sm:h-[460px] object-cover"
             />
           </div>
         </div>
@@ -433,7 +480,7 @@ export function BanquetSection() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 5. WAYS TO ORDER + BUILT-IN TABLE QR MODAL (#ways)                         */
+/* 5. WAYS TO ORDER — PHOTO CARDS + LAPTOP QR SCAN CARD (#ways)               */
 /* -------------------------------------------------------------------------- */
 export function WaysToOrderSection({
   onSelectMode,
@@ -444,96 +491,129 @@ export function WaysToOrderSection({
 }) {
   const ways = [
     {
-      title: 'In-Room Dining',
-      desc: 'White-glove tray service straight to your suite.',
-      icon: BedDouble,
+      small: 'Staying guests',
+      title: 'In-room dining',
+      desc: 'White-glove tray service delivered straight to your suite.',
+      cta: 'Order to room',
+      img: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=80',
       action: () => onSelectMode('IN_ROOM'),
-      cta: 'Order to Room',
     },
     {
-      title: 'Table QR Order',
-      desc: 'Enter or scan your dining table code to order instantly.',
-      icon: QrCode,
-      action: onOpenQr,
-      cta: 'Scan / Enter Table',
-    },
-    {
-      title: 'Express Pickup',
-      desc: 'Skip the wait at Merlapaka Toll Plaza highway desk.',
-      icon: ShoppingBag,
+      small: 'On the highway',
+      title: 'Express pickup',
+      desc: 'Pre-order for Merlapaka Toll Plaza and skip the wait.',
+      cta: 'Pre-order now',
+      img: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=800&q=80',
       action: () => onSelectMode('PICKUP'),
-      cta: 'Pre-Order Pickup',
     },
     {
-      title: 'Local Delivery',
-      desc: 'Sealed gourmet delivery across Yerpedu & Srikalahasti.',
-      icon: Truck,
+      small: 'At your doorstep',
+      title: 'Local delivery',
+      desc: 'Temperature-sealed delivery across Yerpedu & Srikalahasti.',
+      cta: 'Check pincode',
+      img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80',
       action: () => onSelectMode('DELIVERY'),
-      cta: 'Check Pincode',
     },
     {
-      title: 'Book a Table',
-      desc: 'Reserve crystal-lit dining at The Golden Leaf.',
-      icon: Calendar,
+      small: 'Seated with us',
+      title: 'Table QR order',
+      desc: 'Link your table code to order straight to your server.',
+      cta: 'Enter table code',
+      img: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+      action: onOpenQr,
+    },
+    {
+      small: 'Dine in style',
+      title: 'Book a table',
+      desc: 'Reserve crystal-lit fine dining at The Golden Leaf.',
+      cta: 'Reserve now',
+      img: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80',
       href: '/booking',
-      cta: 'Reserve Now',
     },
     {
-      title: 'Event Catering',
-      desc: 'Bespoke menus for weddings, darshans & corporate galas.',
-      icon: Users,
+      small: 'Big celebrations',
+      title: 'Banquet & catering',
+      desc: 'Bespoke weddings, darshan lunches & corporate galas.',
+      cta: 'Plan event',
+      img: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80',
       href: '/events',
-      cta: 'Plan Event',
     },
   ];
 
   return (
     <section
       id="ways"
-      className="py-20 sm:py-28 px-5 sm:px-10 lg:px-16 bg-[#f6f2ea] border-t border-[#ebe6dc]"
+      className="py-20 sm:py-28 px-5 sm:px-10 lg:px-16 bg-white border-t border-[#ebe6dc]"
     >
-      <div className="max-w-[1320px] mx-auto space-y-10">
-        <div className="text-center max-w-2xl mx-auto">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#96681f] mb-2">
-            Order Your Way
-          </p>
-          <h2 className="gr-serif text-4xl sm:text-5xl text-[#173212] font-medium">
-            Six effortless ways to enjoy G7.
-          </h2>
+      <div className="max-w-[1360px] mx-auto space-y-10">
+        {/* Header with Laptop QR Scan Card */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#96681f] mb-2">
+              How to order
+            </p>
+            <h2 className="gr-serif text-4xl sm:text-5xl text-[#173212] font-medium leading-tight">
+              Order online,{' '}
+              <em className="italic text-[#96681f]">or call for the rest.</em>
+            </h2>
+          </div>
+
+          <button
+            type="button"
+            onClick={onOpenQr}
+            className="flex items-center gap-4 text-left p-3 pr-5 rounded-[20px] bg-white border border-[#ebe6dc] hover:border-[#bf8d30] shadow-sm transition-colors cursor-pointer max-w-[380px]"
+          >
+            <div className="w-16 h-16 rounded-xl bg-[#173212] text-[#f5c518] flex items-center justify-center shrink-0">
+              <QrCode className="w-9 h-9" />
+            </div>
+            <div>
+              <b className="block text-sm text-[#173212]">On a laptop or at a table?</b>
+              <p className="text-xs text-[#6d6a62] mt-0.5">
+                Tap here to link your table code and order seamlessly.
+              </p>
+            </div>
+          </button>
         </div>
 
+        {/* Full-Bleed Photo Cards with Dark Overlay & Pill CTA */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {ways.map((w) => {
-            const Icon = w.icon;
-            const inner = (
-              <div className="h-full bg-white rounded-[24px] p-6 border border-[#ebe6dc] hover:border-[#bf8d30] shadow-sm hover:shadow-xl transition-all flex flex-col justify-between gap-5 gr-spot-card">
-                <div>
-                  <div className="w-12 h-12 rounded-2xl bg-[#173212] text-[#f5c518] flex items-center justify-center mb-4">
-                    <Icon className="w-5 h-5" />
+            const card = (
+              <div className="group relative h-[320px] rounded-[26px] overflow-hidden text-left shadow-lg cursor-pointer">
+                <img
+                  src={w.img}
+                  alt={w.title}
+                  loading="lazy"
+                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0f170e]/92 via-[#0f170e]/35 to-[#0f170e]/20" />
+                <div className="absolute inset-0 p-6 flex flex-col justify-between text-white">
+                  <span className="self-start text-[10px] font-semibold uppercase tracking-[0.2em] px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25">
+                    {w.small}
+                  </span>
+                  <div className="space-y-2.5">
+                    <h3 className="gr-serif text-3xl font-medium leading-none">
+                      {w.title}
+                    </h3>
+                    <p className="text-xs text-white/80 leading-relaxed max-w-[260px]">
+                      {w.desc}
+                    </p>
+                    <span className="inline-flex items-center gap-1.5 mt-1 px-4 py-2 rounded-full bg-white text-[#173212] text-xs font-bold group-hover:bg-[#f5c518] transition-colors">
+                      {w.cta}
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
                   </div>
-                  <h3 className="gr-serif text-2xl text-[#173212] font-semibold mb-1.5">
-                    {w.title}
-                  </h3>
-                  <p className="text-sm text-[#5d594d] leading-relaxed">{w.desc}</p>
                 </div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#96681f]">
-                  {w.cta}
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </span>
               </div>
             );
+
             return w.href ? (
-              <Link key={w.title} href={w.href} className="block h-full">
-                {inner}
+              <Link key={w.title} href={w.href} className="block">
+                {card}
               </Link>
             ) : (
-              <button
-                key={w.title}
-                type="button"
-                onClick={w.action}
-                className="text-left block h-full cursor-pointer"
-              >
-                {inner}
+              <button key={w.title} type="button" onClick={w.action} className="block w-full text-left">
+                {card}
               </button>
             );
           })}
@@ -568,9 +648,7 @@ export function TableQrModal({
         <div className="space-y-4 pt-2">
           <div className="h-40 rounded-2xl bg-[#173212] flex flex-col items-center justify-center text-[#f3dc9f] gap-2 border border-[#bf8d30]/40">
             <QrCode className="w-16 h-16 text-[#f5c518]" />
-            <span className="text-[11px] uppercase tracking-[0.2em]">
-              Direct Table Sync
-            </span>
+            <span className="text-[11px] uppercase tracking-[0.2em]">Direct Table Sync</span>
           </div>
           <Input
             value={tableInput}
@@ -596,7 +674,7 @@ export function TableQrModal({
 }
 
 /* -------------------------------------------------------------------------- */
-/* 6. TRIVIA, STORY, REVIEWS (#trivia, #story, #reviews)                      */
+/* 6. TRIVIA, STORY WITH SCRIPT MEANING CARD, REVIEWS (#trivia, #story)       */
 /* -------------------------------------------------------------------------- */
 export function TriviaAndStorySection() {
   const [triviaIdx, setTriviaIdx] = useState(0);
@@ -607,14 +685,13 @@ export function TriviaAndStorySection() {
 
   return (
     <>
-      {/* Trivia */}
       <section
         id="trivia"
         className="py-20 px-5 sm:px-10 lg:px-16 bg-white border-y border-[#ebe6dc]"
       >
         <div className="max-w-3xl mx-auto text-center space-y-6">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#96681f]">
-            Kitchen Folklore &amp; Trivia
+          <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#96681f]">
+            ~ Tasty trivia ~
           </p>
           <AnimatePresence mode="wait">
             <motion.div
@@ -636,11 +713,9 @@ export function TriviaAndStorySection() {
           <div className="flex items-center justify-center gap-3 pt-2">
             <button
               type="button"
-              onClick={() =>
-                setTriviaIdx((p) => (p === 0 ? CULINARY_TRIVIA.length - 1 : p - 1))
-              }
+              onClick={() => setTriviaIdx((p) => (p === 0 ? CULINARY_TRIVIA.length - 1 : p - 1))}
               className="w-9 h-9 rounded-full border border-[#ebe6dc] hover:border-[#bf8d30] flex items-center justify-center cursor-pointer"
-              aria-label="Previous trivia"
+              aria-label="Previous fact"
             >
               <ChevronLeft className="w-4 h-4 text-[#173212]" />
             </button>
@@ -654,7 +729,7 @@ export function TriviaAndStorySection() {
                     'h-2 rounded-full transition-all cursor-pointer',
                     i === triviaIdx ? 'w-7 bg-[#173212]' : 'w-2 bg-[#ebe6dc]'
                   )}
-                  aria-label={`Trivia ${i + 1}`}
+                  aria-label={`Fact ${i + 1}`}
                 />
               ))}
             </div>
@@ -662,7 +737,7 @@ export function TriviaAndStorySection() {
               type="button"
               onClick={() => setTriviaIdx((p) => (p + 1) % CULINARY_TRIVIA.length)}
               className="w-9 h-9 rounded-full border border-[#ebe6dc] hover:border-[#bf8d30] flex items-center justify-center cursor-pointer"
-              aria-label="Next trivia"
+              aria-label="Next fact"
             >
               <ChevronRight className="w-4 h-4 text-[#173212]" />
             </button>
@@ -670,40 +745,47 @@ export function TriviaAndStorySection() {
         </div>
       </section>
 
-      {/* Story + Reviews */}
       <section id="story" className="py-20 sm:py-28 px-5 sm:px-10 lg:px-16 bg-white">
-        <div className="max-w-[1320px] mx-auto space-y-20">
-          <div className="grid lg:grid-cols-12 gap-10 items-center">
+        <div className="max-w-[1360px] mx-auto space-y-20">
+          <div className="grid lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-5 rounded-[30px] overflow-hidden shadow-xl">
               <img
                 src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=900&q=80"
                 alt="G7 Executive Chef Raghavan"
-                className="w-full h-[380px] object-cover"
+                className="w-full h-[410px] object-cover"
               />
             </div>
             <div className="lg:col-span-7 space-y-5">
               <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#96681f]">
-                Our Philosophy
+                Our story
               </p>
               <h2 className="gr-serif text-4xl sm:text-5xl text-[#173212] font-medium">
-                The warmth in{' '}
-                <span className="italic text-[#96681f]">every plate.</span>
+                The warmth{' '}
+                <em className="italic text-[#96681f]">in every plate.</em>
               </h2>
               <p className="text-sm sm:text-base text-[#4b4840] leading-relaxed">
-                Born at the sacred crossroads of Tirumala and Srikalahasti, G7 Restaurant treats hospitality as devotion. Every dish honours its regional home — whether a temple-pure Satvik breakfast served at dawn or a slow-braised Rayalaseema feast shared under the stars.
+                Born at the sacred crossroads of Tirumala and Srikalahasti, G7 Restaurant treats cooking as devotion. Every dish honours its real home — the biryani of Hyderabad, the fiery chilies of Rayalaseema, the Satvik temple thalis of Tirupati, and the frothy filter coffee of Madras.
               </p>
-              <p className="text-sm font-semibold text-[#173212]">
-                — Chef Raghavan Pillai, Executive Culinary Director
-              </p>
+
+              {/* Asha-style Cultural Script Meaning Callout Box (.meaning) */}
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-5 rounded-[20px] bg-white border border-[#ebe6dc] shadow-sm">
+                <b className="gr-serif text-4xl text-[#173212] font-semibold shrink-0 leading-none">
+                  आतिथ्य
+                </b>
+                <span className="text-xs sm:text-sm text-[#5d594d] leading-relaxed">
+                  <em className="not-italic font-semibold text-[#173212]">Atithi Devo Bhava</em> — in Sanskrit and Telugu it means{' '}
+                  <em className="not-italic font-semibold text-[#173212]">“the guest is divine.”</em>{' '}
+                  It is the promise carried onto every G7 plate.
+                </span>
+              </div>
             </div>
           </div>
 
-          {/* Reviews */}
           <div id="reviews" className="space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#96681f] mb-1">
-                  Guest Voices
+                  What guests say
                 </p>
                 <h3 className="gr-serif text-3xl sm:text-4xl text-[#173212] font-medium">
                   Loved by pilgrims, families &amp; gourmands.
@@ -711,7 +793,7 @@ export function TriviaAndStorySection() {
               </div>
               <div className="flex items-center gap-1.5 text-sm font-semibold text-[#173212]">
                 <Star className="w-4 h-4 fill-[#f5c518] text-[#f5c518]" />
-                4.9 / 5 Average Rating
+                4.9 / 5 Guest Rating
               </div>
             </div>
 
@@ -735,7 +817,6 @@ export function TriviaAndStorySection() {
               ))}
             </div>
 
-            {/* Stay in touch strip */}
             <div className="rounded-[28px] bg-[#173212] text-[#f6f2ea] p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
               <div>
                 <h3 className="gr-serif text-3xl text-white">We’d love to stay in touch.</h3>
@@ -790,11 +871,11 @@ export function VisitMapSection() {
       id="visit"
       className="py-20 sm:py-28 px-5 sm:px-10 lg:px-16 bg-white border-t border-[#ebe6dc]"
     >
-      <div className="max-w-[1320px] mx-auto grid lg:grid-cols-12 gap-10 items-stretch">
+      <div className="max-w-[1360px] mx-auto grid lg:grid-cols-12 gap-10 items-stretch">
         <div className="lg:col-span-5 flex flex-col justify-between space-y-8">
           <div className="space-y-4">
             <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#96681f]">
-              Visit Us
+              Visit us
             </p>
             <h2 className="gr-serif text-4xl sm:text-5xl text-[#173212] font-medium">
               Come hungry.
@@ -804,8 +885,7 @@ export function VisitMapSection() {
               <br />
               Minutes from Srikalahasti Temple &amp; the Tirupati highway corridor.
             </p>
-
-            <div className="flex flex-wrap gap-3 pt-2">
+            <div className="flex flex-wrap gap-4 pt-2">
               <a
                 href="tel:+919491708080"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-[#173212] hover:text-[#96681f]"
@@ -838,7 +918,6 @@ export function VisitMapSection() {
           </div>
         </div>
 
-        {/* Scroll-safe Google Map with click-to-unlock shield */}
         <div className="lg:col-span-7 relative min-h-[420px] rounded-[28px] overflow-hidden border border-[#ebe6dc] shadow-xl bg-[#f6f2ea]">
           <iframe
             title="G7 Hotels Restaurant Map"
@@ -847,7 +926,6 @@ export function VisitMapSection() {
             loading="lazy"
           />
 
-          {/* Transparent click shield prevents hijacking page scroll */}
           {!mapLive && (
             <button
               type="button"
@@ -857,7 +935,6 @@ export function VisitMapSection() {
             />
           )}
 
-          {/* Hint chip */}
           {!mapLive ? (
             <span className="absolute top-4 left-1/2 -translate-x-1/2 z-20 pointer-events-none px-3.5 py-1.5 rounded-full bg-[#0f170e]/80 text-white text-[10px] font-semibold uppercase tracking-[0.18em]">
               Click map to explore
@@ -872,7 +949,6 @@ export function VisitMapSection() {
             </button>
           )}
 
-          {/* Floating Glass Card */}
           <div
             className={cn(
               'absolute left-4 right-4 bottom-4 z-20 rounded-2xl bg-white/95 backdrop-blur-md p-4 shadow-2xl border border-[#ebe6dc] flex flex-wrap items-center gap-4 transition-all duration-500',
@@ -913,7 +989,7 @@ export function RestaurantWordmarkFooter() {
 
   return (
     <footer className="bg-[#0f170e] text-[#a9ad9d] pt-16 pb-8 px-5 sm:px-10 lg:px-16 overflow-hidden">
-      <div className="max-w-[1320px] mx-auto space-y-12">
+      <div className="max-w-[1360px] mx-auto space-y-12">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
           <div className="space-y-3">
             <div className="flex items-center gap-3">
@@ -933,7 +1009,6 @@ export function RestaurantWordmarkFooter() {
               Heirloom Rayalaseema, Satvik Temple Cuisine &amp; Royal Indian fine dining in Srikalahasti, AP.
             </p>
           </div>
-
           <div className="space-y-2">
             <p className="text-xs uppercase tracking-[0.2em] text-[#e4bb67] font-semibold mb-3">
               Explore
@@ -943,7 +1018,6 @@ export function RestaurantWordmarkFooter() {
             <Link href="/rooms" className="block hover:text-white transition-colors">Rooms &amp; Suites</Link>
             <Link href="/events" className="block hover:text-white transition-colors">Banquets &amp; Events</Link>
           </div>
-
           <div className="space-y-2">
             <p className="text-xs uppercase tracking-[0.2em] text-[#e4bb67] font-semibold mb-3">
               Jump To
@@ -953,7 +1027,6 @@ export function RestaurantWordmarkFooter() {
             <a href="#map" className="block hover:text-white transition-colors">Spice Map</a>
             <a href="#visit" className="block hover:text-white transition-colors">Visit &amp; Hours</a>
           </div>
-
           <div className="space-y-2">
             <p className="text-xs uppercase tracking-[0.2em] text-[#e4bb67] font-semibold mb-3">
               Guest Desk
@@ -966,7 +1039,6 @@ export function RestaurantWordmarkFooter() {
           </div>
         </div>
 
-        {/* Giant Animated Interactive Wordmark */}
         <div
           aria-label="G7 RESTAURANT"
           className="border-t border-white/10 pt-8 pb-4 text-center select-none overflow-hidden"
@@ -992,7 +1064,7 @@ export function RestaurantWordmarkFooter() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 9. ASK CHEF RAGHAVAN MASCOT (Unobtrusive right-side host)                  */
+/* 9. ASK CHEF RAGHAVAN MASCOT                                                */
 /* -------------------------------------------------------------------------- */
 export function ChefHostMascot({
   message,
@@ -1030,30 +1102,21 @@ export function ChefHostMascot({
             <div className="flex flex-wrap gap-1.5">
               <button
                 type="button"
-                onClick={() => {
-                  onPickSuggestion('satvik');
-                  setOpen(false);
-                }}
+                onClick={() => { onPickSuggestion('satvik'); setOpen(false); }}
                 className="px-2.5 py-1 rounded-full bg-emerald-50 text-[#173212] border border-emerald-200 text-[11px] font-semibold cursor-pointer"
               >
                 Pure Satvik
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  onPickSuggestion('spicy');
-                  setOpen(false);
-                }}
+                onClick={() => { onPickSuggestion('spicy'); setOpen(false); }}
                 className="px-2.5 py-1 rounded-full bg-amber-50 text-[#b8382b] border border-amber-200 text-[11px] font-semibold cursor-pointer"
               >
                 Andhra Spicy
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  onPickSuggestion('sweet');
-                  setOpen(false);
-                }}
+                onClick={() => { onPickSuggestion('sweet'); setOpen(false); }}
                 className="px-2.5 py-1 rounded-full bg-[#faf8f4] text-[#96681f] border border-[#e8dfc9] text-[11px] font-semibold cursor-pointer"
               >
                 Sweet Finale
