@@ -988,7 +988,7 @@ export function RestaurantWordmarkFooter() {
   const letters = 'G7 RESTAURANT'.split('');
 
   return (
-    <footer className="bg-[#0f170e] text-[#a9ad9d] pt-16 pb-8 px-5 sm:px-10 lg:px-16 overflow-hidden">
+    <footer className="bg-[#0f170e] text-[#a9ad9d] pt-16 pb-24 md:pb-8 px-5 sm:px-10 lg:px-16 overflow-hidden">
       <div className="max-w-[1360px] mx-auto space-y-12">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
           <div className="space-y-3">

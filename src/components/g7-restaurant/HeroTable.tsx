@@ -19,14 +19,14 @@ interface HeroTableProps {
  * Large borderless round plates spilling organically across the diagonal cream/turmeric tablecloth.
  */
 const PLATE_SLOTS = [
-  { key: 'biryani', match: 'biryani', x: '26%', y: '25%', size: 'clamp(165px, 19vw, 275px)', rot: -8, depth: 1.0, label: 'Dum Biryani' },
-  { key: 'gongura', match: 'lamb', x: '78%', y: '18%', size: 'clamp(140px, 15.5vw, 225px)', rot: 14, depth: 0.72, label: 'Rayalaseema Chops' },
-  { key: 'dosa', match: 'dosa', x: '62%', y: '56%', size: 'clamp(185px, 21vw, 305px)', rot: -15, depth: 0.92, label: 'Ghee Podi Dosa' },
-  { key: 'idli', match: 'idli', x: '22%', y: '77%', size: 'clamp(145px, 16vw, 235px)', rot: 9, depth: 0.82, label: 'Idli Trio' },
-  { key: 'dal', match: 'dal g7', x: '93%', y: '76%', size: 'clamp(140px, 15vw, 220px)', rot: -6, depth: 0.65, label: 'Royal Dal G7' },
-  { key: 'coffee', match: 'kaapi', x: '54%', y: '21%', size: 'clamp(88px, 9.5vw, 136px)', rot: 4, depth: 1.25, label: 'Filter Kaapi' },
-  { key: 'rasmalai', match: 'rasmalai', x: '48%', y: '88%', size: 'clamp(96px, 10.5vw, 148px)', rot: 10, depth: 1.12, label: 'Rasmalai' },
-  { key: 'chutney', match: 'mezze', x: '13%', y: '52%', size: 'clamp(88px, 9.5vw, 135px)', rot: -4, depth: 0.96, label: 'Mezze Board' },
+  { key: 'biryani', match: 'biryani', x: '25%', y: '26%', size: 'clamp(155px, 16.5vw, 245px)', rot: -8, depth: 1.0, label: 'Dum Biryani' },
+  { key: 'gongura', match: 'lamb', x: '76%', y: '20%', size: 'clamp(132px, 14vw, 208px)', rot: 12, depth: 0.72, label: 'Rayalaseema Chops' },
+  { key: 'dosa', match: 'dosa', x: '60%', y: '54%', size: 'clamp(170px, 18.5vw, 270px)', rot: -13, depth: 0.92, label: 'Ghee Podi Dosa' },
+  { key: 'idli', match: 'idli', x: '22%', y: '74%', size: 'clamp(134px, 14.5vw, 212px)', rot: 8, depth: 0.82, label: 'Idli Trio' },
+  { key: 'dal', match: 'dal g7', x: '84%', y: '72%', size: 'clamp(124px, 13vw, 195px)', rot: -6, depth: 0.65, label: 'Royal Dal G7' },
+  { key: 'coffee', match: 'kaapi', x: '52%', y: '20%', size: 'clamp(84px, 8.5vw, 126px)', rot: 4, depth: 1.25, label: 'Filter Kaapi' },
+  { key: 'rasmalai', match: 'rasmalai', x: '48%', y: '80%', size: 'clamp(92px, 9.5vw, 136px)', rot: 9, depth: 1.12, label: 'Rasmalai' },
+  { key: 'chutney', match: 'mezze', x: '13%', y: '51%', size: 'clamp(84px, 8.5vw, 124px)', rot: -4, depth: 0.96, label: 'Mezze Board' },
 ];
 
 export function HeroTable({
@@ -232,7 +232,7 @@ export function HeroTable({
             );
           })}
 
-          <span className="absolute bottom-5 right-8 z-20 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-md text-[10px] font-semibold uppercase tracking-[0.2em] text-[#173212] shadow-sm pointer-events-none">
+          <span className="absolute bottom-4 right-6 z-40 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md text-[10px] font-semibold uppercase tracking-[0.2em] text-[#173212] shadow-sm pointer-events-none">
             Tap any dish on the table
           </span>
         </div>
@@ -255,7 +255,7 @@ export function HeroTable({
                     alt={item.name}
                     className="w-full aspect-square rounded-full object-cover shadow-[0_14px_26px_-10px_rgba(32,20,0,0.55)] ring-2 ring-white/85"
                   />
-                  <span className="mt-1.5 px-2 py-0.5 rounded-full bg-[#173212] text-[#f3dc9f] text-[9.5px] font-semibold whitespace-nowrap">
+                  <span className="mt-1.5 px-2 py-0.5 rounded-full bg-[#173212] text-[#f3dc9f] text-[9.5px] font-semibold max-w-full truncate">
                     {slot.label}
                   </span>
                 </button>

@@ -274,7 +274,7 @@ async function main() {
         dietary: JSON.stringify(['Vegetarian']),
         allergens: JSON.stringify(['Nuts', 'Gluten', 'Dairy']),
         tags: JSON.stringify(['Signature', 'Bestseller']),
-        image: 'https://images.unsplash.com/photo-1601050690597-df056fb4ce78?auto=format&fit=crop&w=900&q=80',
+        image: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=900&q=80',
         featured: true,
         spicy: 1,
         vegetarian: true,

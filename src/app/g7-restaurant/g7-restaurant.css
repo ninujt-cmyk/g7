@@ -182,29 +182,7 @@
   animation: gr-steam 4.5s ease-out infinite;
 }
 
-/* Pointer-follow glow utility */
-.gr-spot-card {
-  position: relative;
-  overflow: hidden;
-}
 
-.gr-spot-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  background: radial-gradient(
-    260px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(245, 197, 24, 0.16),
-    transparent 65%
-  );
-}
-
-.gr-spot-card:hover::before {
-  opacity: 1;
-}
 
 /* Giant interactive footer wordmark */
 .gr-wordmark-letter {

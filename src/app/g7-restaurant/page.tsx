@@ -9,6 +9,7 @@ import {
   Compass,
   Home,
   Leaf,
+  MessageCircle,
   Phone,
   Plus,
   Search,
@@ -87,6 +88,7 @@ export default function G7RestaurantPage() {
   const [vegOnly, setVegOnly] = useState(false);
   const [jainOnly, setJainOnly] = useState(false);
   const [activeCategorySheet, setActiveCategorySheet] = useState<string | null>(null);
+  const [dayPart, setDayPart] = useState<'all' | 'morning' | 'noon' | 'evening' | 'sweet'>('all');
 
   const [customizingItem, setCustomizingItem] = useState<MenuItemDTO | null>(null);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
@@ -180,14 +182,34 @@ export default function G7RestaurantPage() {
   }, [menuItems]);
 
   const categories = useMemo(() => {
-    const map = new Map<string, { name: string; count: number; image: string }>();
+    const map = new Map<string, { name: string; count: number; image: string; courses: Set<string> }>();
     for (const item of menuItems) {
+      const course = (item.course || '').toLowerCase();
       const prev = map.get(item.category);
-      if (prev) prev.count += 1;
-      else map.set(item.category, { name: item.category, count: 1, image: item.image });
+      if (prev) {
+        prev.count += 1;
+        if (course) prev.courses.add(course);
+      } else {
+        map.set(item.category, {
+          name: item.category,
+          count: 1,
+          image: item.image,
+          courses: new Set(course ? [course] : []),
+        });
+      }
     }
-    return Array.from(map.values());
-  }, [menuItems]);
+    const all = Array.from(map.values());
+    if (dayPart === 'all') return all;
+    const matchers: Record<string, string[]> = {
+      morning: ['breakfast', 'beverage'],
+      noon: ['main', 'rice', 'bread', 'box'],
+      evening: ['starter', 'beverage'],
+      sweet: ['dessert', 'beverage'],
+    };
+    const allowed = matchers[dayPart] || [];
+    const filtered = all.filter((c) => allowed.some((a) => c.courses.has(a)));
+    return filtered.length > 0 ? filtered : all;
+  }, [menuItems, dayPart]);
 
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -302,7 +324,7 @@ export default function G7RestaurantPage() {
       </AnimatePresence>
 
       {/* 1. Sticky Frosted Restaurant Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white/88 backdrop-blur-md border-b border-[#ebe6dc]">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-[#ebe6dc]">
         <div className="bg-[#173212] text-[#f3dc9f] text-[11px] px-4 py-1.5 flex items-center justify-between">
           <span className="inline-flex items-center gap-2 font-medium">
             <span className="w-2 h-2 rounded-full bg-[#4ade80] animate-pulse" />
@@ -613,6 +635,37 @@ export default function G7RestaurantPage() {
             </span>
           </button>
 
+          {/* Day-Part Menu Moment Switcher (Asha's renderDay rhythm) */}
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            {[
+              { id: 'all', label: 'All Moments', sub: 'Full Day' },
+              { id: 'morning', label: 'Morning Tiffins', sub: '7–11 AM' },
+              { id: 'noon', label: 'Royal Noon', sub: 'Biryani & Mains' },
+              { id: 'evening', label: 'Evening Grill', sub: 'Small Plates' },
+              { id: 'sweet', label: 'Sweet Finales', sub: 'Desserts & Chai' },
+            ].map((dp) => {
+              const active = dayPart === dp.id;
+              return (
+                <button
+                  key={dp.id}
+                  type="button"
+                  onClick={() => setDayPart(dp.id as typeof dayPart)}
+                  className={cn(
+                    'px-4 py-2 rounded-full border text-left transition-all whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-2',
+                    active
+                      ? 'bg-[#173212] text-[#f3dc9f] border-[#173212] shadow-md'
+                      : 'bg-white text-[#173212] border-[#ebe6dc] hover:border-[#bf8d30]'
+                  )}
+                >
+                  <span className="text-xs font-semibold">{dp.label}</span>
+                  <span className={cn('text-[10px]', active ? 'text-[#f5c518]' : 'text-[#6d6a62]')}>
+                    {dp.sub}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
           {/* Editorial Vertical 3:4 Photo Category Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {categories.map((cat) => (
@@ -632,7 +685,7 @@ export default function G7RestaurantPage() {
                   src={cat.image}
                   alt={cat.name}
                   loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700"
+                  className="w-full h-full object-cover group-hover:scale-[1.08] transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-b from-[#0f170e]/75 via-transparent to-[#0f170e]/75" />
                 <div className="absolute top-5 left-5 right-5">
@@ -722,6 +775,17 @@ export default function G7RestaurantPage() {
           Call
         </a>
       </nav>
+
+      {/* Floating WhatsApp Concierge Button */}
+      <a
+        href="https://wa.me/919491708080?text=Hi%20G7%20Restaurant%2C%20I%20would%20like%20help%20with%20a%20food%20order%20or%20table%20reservation."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat on WhatsApp"
+        className="fixed left-4 bottom-20 md:bottom-6 z-30 w-12 h-12 rounded-full bg-[#1f8a4c] hover:bg-[#176c3a] text-white shadow-xl flex items-center justify-center transition-transform hover:scale-110 border-2 border-white/80"
+      >
+        <MessageCircle className="w-5 h-5" />
+      </a>
 
       {/* Ask Chef Raghavan Peeking Host */}
       <ChefHostMascot message={chefMessage} onPickSuggestion={handleChefMood} />

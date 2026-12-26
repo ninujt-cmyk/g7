@@ -156,7 +156,7 @@ export function SpiceMapSection({
             <div className="absolute inset-0 rounded-[36px] bg-[radial-gradient(circle_at_50%_45%,rgba(228,187,103,0.16),rgba(23,50,18,0.6)_75%)] border border-[#e4bb67]/30 shadow-[0_32px_60px_-20px_rgba(0,0,0,0.55)] overflow-hidden">
               <svg
                 viewBox="0 0 100 112"
-                className="w-full h-full p-3"
+                className="w-full h-full"
                 aria-label="Interactive Spice Map of India"
               >
                 <defs>
@@ -225,7 +225,7 @@ export function SpiceMapSection({
                     key={region.id}
                     type="button"
                     onClick={() => setActiveRegion(region)}
-                    style={{ left: `${region.x}%`, top: `${region.y * 0.89}%` }}
+                    style={{ left: `${region.x}%`, top: `${(region.y / 112) * 100}%` }}
                     className="absolute -translate-x-1/2 -translate-y-1/2 group cursor-pointer focus:outline-none z-10"
                     aria-label={`Select ${region.name}`}
                   >
