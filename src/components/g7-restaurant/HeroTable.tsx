@@ -1,32 +1,31 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight, ShoppingBag, UtensilsCrossed } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowRight, ShoppingBag } from 'lucide-react';
 import { formatINR, type MenuItemDTO } from '@/lib/food-ordering';
 import { HERO_TICKER } from './g7-restaurant-data';
 
 interface HeroTableProps {
   menuItems: MenuItemDTO[];
-  onSelectDish: (item: MenuItemDTO, originRect?: DOMRect) => void;
+  onSelectDish: (item: MenuItemDTO) => void;
   onJumpToMenu: () => void;
   onJumpToBanquet: () => void;
   cartCount: number;
 }
 
 /**
- * Full-bleed overhead plate positions matching Asha's Kitchen's .h3-table
- * Large borderless round plates spilling organically across the diagonal cream/turmeric tablecloth.
+ * Exact 12-piece overhead table choreography from Asha's Kitchen (.hero3 / #h3Table)
+ * 8 clickable real dish plates + 4 floating botanical/cutlery garnishes.
  */
-const PLATE_SLOTS = [
-  { key: 'biryani', match: 'biryani', x: '25%', y: '26%', size: 'clamp(155px, 16.5vw, 245px)', rot: -8, depth: 1.0, label: 'Dum Biryani' },
-  { key: 'gongura', match: 'lamb', x: '76%', y: '20%', size: 'clamp(132px, 14vw, 208px)', rot: 12, depth: 0.72, label: 'Rayalaseema Chops' },
-  { key: 'dosa', match: 'dosa', x: '60%', y: '54%', size: 'clamp(170px, 18.5vw, 270px)', rot: -13, depth: 0.92, label: 'Ghee Podi Dosa' },
-  { key: 'idli', match: 'idli', x: '22%', y: '74%', size: 'clamp(134px, 14.5vw, 212px)', rot: 8, depth: 0.82, label: 'Idli Trio' },
-  { key: 'dal', match: 'dal g7', x: '84%', y: '72%', size: 'clamp(124px, 13vw, 195px)', rot: -6, depth: 0.65, label: 'Royal Dal G7' },
-  { key: 'coffee', match: 'kaapi', x: '52%', y: '20%', size: 'clamp(84px, 8.5vw, 126px)', rot: 4, depth: 1.25, label: 'Filter Kaapi' },
-  { key: 'rasmalai', match: 'rasmalai', x: '48%', y: '80%', size: 'clamp(92px, 9.5vw, 136px)', rot: 9, depth: 1.12, label: 'Rasmalai' },
-  { key: 'chutney', match: 'mezze', x: '13%', y: '51%', size: 'clamp(84px, 8.5vw, 124px)', rot: -4, depth: 0.96, label: 'Mezze Board' },
+const DISH_SLOTS = [
+  { key: 'biryani',  match: 'biryani',  x: 31, y: 30, w: 30, r: -8,  z: 1.0, spin: 14,  d: 0.05 },
+  { key: 'gongura',  match: 'lamb',     x: 78, y: 18, w: 24, r: 14,  z: 0.7, spin: -18, d: 0.18 },
+  { key: 'dosa',     match: 'dosa',     x: 63, y: 58, w: 33, r: -16, z: 0.9, spin: 10,  d: 0.30 },
+  { key: 'idli',     match: 'idli',     x: 28, y: 80, w: 26, r: 8,   z: 0.8, spin: -12, d: 0.42 },
+  { key: 'dal',      match: 'dal g7',   x: 93, y: 80, w: 24, r: -6,  z: 0.6, spin: 16,  d: 0.54 },
+  { key: 'coffee',   match: 'kaapi',    x: 56, y: 22, w: 14, r: 0,   z: 1.2, spin: 24,  d: 0.64 },
+  { key: 'rasmalai', match: 'rasmalai', x: 52, y: 90, w: 15, r: 10,  z: 1.1, spin: -20, d: 0.74 },
+  { key: 'chutney',  match: 'mezze',    x: 19, y: 56, w: 14, r: 0,   z: 0.9, spin: 12,  d: 0.82 },
 ];
 
 export function HeroTable({
@@ -35,13 +34,15 @@ export function HeroTable({
   onJumpToMenu,
   onJumpToBanquet,
 }: HeroTableProps) {
-  const [pointer, setPointer] = useState({ x: 0, y: 0 });
-  const [hoveredPlate, setHoveredPlate] = useState<string | null>(null);
+  const heroRef = useRef<HTMLElement | null>(null);
+  const [peekIndex, setPeekIndex] = useState<number>(-1);
+  const [hoveredKey, setHoveredKey] = useState<string | null>(null);
+  const [tableReady, setTableReady] = useState(false);
 
   const tablePlates = useMemo(() => {
     if (menuItems.length === 0) return [];
     const used = new Set<string>();
-    return PLATE_SLOTS.map((slot, idx) => {
+    return DISH_SLOTS.map((slot, idx) => {
       const matched =
         menuItems.find(
           (m) =>
@@ -56,225 +57,227 @@ export function HeroTable({
     });
   }, [menuItems]);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setPointer({
-      x: (e.clientX - rect.left) / rect.width - 0.5,
-      y: (e.clientY - rect.top) / rect.height - 0.5,
-    });
-  };
+  // Trigger landing drop-in animation once dishes are ready
+  useEffect(() => {
+    if (tablePlates.length === 0) return;
+    const t = setTimeout(() => setTableReady(true), 80);
+    return () => clearTimeout(t);
+  }, [tablePlates.length]);
+
+  // Exact heroPeek() tour: cycles dish pills automatically starting at 3.2s
+  useEffect(() => {
+    if (tablePlates.length === 0) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.innerWidth <= 820) return;
+
+    let idx = 0;
+    let stepTimer: ReturnType<typeof setTimeout>;
+    const startTimer = setTimeout(function step() {
+      if (idx >= tablePlates.length) {
+        setPeekIndex(-1);
+        return;
+      }
+      setPeekIndex(idx++);
+      stepTimer = setTimeout(step, 1700);
+    }, 3200);
+
+    return () => {
+      clearTimeout(startTimer);
+      clearTimeout(stepTimer);
+    };
+  }, [tablePlates.length]);
+
+  // Live CSS-var physics for smooth 60fps mouse parallax + scroll rotation/lift
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+
+    const onScroll = () => {
+      const vh = window.innerHeight || 900;
+      const sy = Math.max(0, Math.min(1.2, window.scrollY / vh));
+      el.style.setProperty('--sy', sy.toFixed(4));
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      const rect = el.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width - 0.5;
+      const py = (e.clientY - rect.top) / rect.height - 0.5;
+      el.style.setProperty('--px', px.toFixed(4));
+      el.style.setProperty('--py', py.toFixed(4));
+    };
+
+    const onPointerLeave = () => {
+      el.style.setProperty('--px', '0');
+      el.style.setProperty('--py', '0');
+    };
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    el.addEventListener('pointermove', onPointerMove, { passive: true });
+    el.addEventListener('pointerleave', onPointerLeave, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      el.removeEventListener('pointermove', onPointerMove);
+      el.removeEventListener('pointerleave', onPointerLeave);
+    };
+  }, []);
 
   return (
-    <section
-      id="top"
-      onMouseMove={handleMouseMove}
-      onMouseLeave={() => setPointer({ x: 0, y: 0 })}
-      className="gr-hero gr-grain pt-[102px] min-h-[min(calc(100vh-8px),900px)] flex flex-col justify-between"
-    >
-      {/* Rotated Diagonal Cream & Turmeric Tablecloth */}
-      <div className="gr-cloth" aria-hidden="true" />
+    <section ref={heroRef} id="top" className="gr-hero3">
+      {/* Diagonal Cream & Turmeric Tablecloth */}
+      <div className="gr-h3-cloth" aria-hidden="true" />
 
-      {/* Main Magazine Split */}
-      <div className="relative z-10 w-full flex-1 flex flex-col lg:flex-row items-stretch">
-        {/* Left Editorial Column (exact Asha proportions: ~42%, big serif 108px) */}
-        <div className="relative z-20 w-full lg:w-[44%] flex flex-col justify-center px-5 sm:px-10 lg:pl-[clamp(24px,5vw,88px)] lg:pr-8 pt-12 pb-10 lg:py-16">
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.26em] text-[#6a4a00]"
-          >
-            Heirloom Indian Dining · Yerpedu, Tirupati
-          </motion.p>
+      {/* Left Editorial Column — exact Asha .h3-text proportions */}
+      <div className="gr-h3-text">
+        <p className="gr-h3-kicker">
+          Heirloom Indian Dining · Yerpedu, Tirupati
+        </p>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.08 }}
-            className="gr-serif font-medium text-[#173212] tracking-[-0.028em] leading-[0.92] mt-5 mb-6"
-            style={{ fontSize: 'clamp(3.5rem, 6.2vw, 6.75rem)' }}
-          >
-            Every plate,
-            <br />
-            from its{' '}
-            <em className="italic font-medium text-[#173212]">own home.</em>
-          </motion.h1>
+        <h1 className="gr-h3-title">
+          Every plate,
+          <br />
+          from its <em>own home.</em>
+        </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.16 }}
-            className="text-[15.5px] sm:text-[17px] text-[#4a3a10] leading-[1.6] max-w-[34em]"
-          >
-            Dum biryani sealed and slow-cooked, dosas off a hot tawa, Andhra curries with stone-ground Guntur spice. Recipes carried across South India, cooked fresh every day in pure A2 ghee.
-          </motion.p>
+        <p className="gr-h3-lede">
+          Dum biryani sealed and slow-cooked, dosas off a hot tawa, Andhra curries with fresh gongura &amp; Guntur spice. Recipes carried across South India, cooked fresh here every day in pure A2 ghee.
+        </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.24 }}
-            className="flex flex-wrap items-center gap-3 mt-8"
-          >
-            <button
-              type="button"
-              onClick={onJumpToMenu}
-              className="inline-flex items-center gap-2 h-12 px-7 rounded-full bg-[#173212] text-[#f6f2ea] hover:bg-[#2c4a2c] text-sm font-semibold shadow-[0_14px_30px_-10px_rgba(23,50,18,0.55)] transition-all cursor-pointer active:scale-95"
-            >
-              See the menu
-              <ArrowRight className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={onJumpToBanquet}
-              className="inline-flex items-center gap-2 h-12 px-6 rounded-full bg-white/55 hover:bg-white/90 text-[#173212] border border-[#173212]/25 backdrop-blur-sm text-sm font-semibold transition-all cursor-pointer"
-            >
-              Banquet &amp; catering
-            </button>
-          </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.32 }}
-            className="mt-6 inline-flex items-center gap-2 text-xs sm:text-[13px] font-medium text-[#4a3a10]"
-          >
-            <ShoppingBag className="w-4 h-4 text-[#173212]" />
-            <span>In-room dining, highway pickup at Merlapaka &amp; local delivery</span>
-          </motion.p>
+        <div className="gr-h3-ctas">
+          <button type="button" onClick={onJumpToMenu} className="gr-btn">
+            See the menu
+            <ArrowRight className="w-4 h-4" />
+          </button>
+          <button type="button" onClick={onJumpToBanquet} className="gr-btn gr-btn--line">
+            Banquet &amp; catering
+          </button>
         </div>
 
-        {/* Right Full-Bleed Overhead Dining Table (Desktop) */}
-        <div className="hidden lg:block relative flex-1 min-h-[560px]">
-          {/* Subtle floating spice herb accents (SVG botanical details) */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 120 120"
-            className="w-16 h-16 absolute left-[40%] top-[8%] text-[#b8382b] opacity-85 pointer-events-none drop-shadow-md"
-            style={{
-              transform: `translate(${pointer.x * -32}px, ${pointer.y * -24}px) rotate(-28deg)`,
-              transition: 'transform 0.25s ease-out',
-            }}
-          >
-            <path d="M98 22 C74 34, 48 56, 20 92 C40 80, 68 62, 102 32 Z" fill="currentColor" />
-            <path d="M98 24 C104 16, 110 12, 114 8" stroke="#2c4a2c" strokeWidth="3" strokeLinecap="round" fill="none" />
-          </svg>
+        <p className="gr-h3-order">
+          <ShoppingBag className="w-[17px] h-[17px] shrink-0 text-[#173212]" />
+          <span>In-room dining · Merlapaka pickup · Local delivery</span>
+        </p>
 
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 120 120"
-            className="w-20 h-20 absolute right-[6%] top-[42%] text-[#2f5418] opacity-90 pointer-events-none drop-shadow-md"
-            style={{
-              transform: `translate(${pointer.x * -28}px, ${pointer.y * -20}px) rotate(22deg)`,
-              transition: 'transform 0.25s ease-out',
-            }}
-          >
-            <ellipse cx="42" cy="40" rx="18" ry="8" transform="rotate(-35 42 40)" fill="currentColor" />
-            <ellipse cx="70" cy="56" rx="18" ry="8" transform="rotate(-25 70 56)" fill="#4c7a2b" />
-            <ellipse cx="52" cy="76" rx="17" ry="7.5" transform="rotate(-55 52 76)" fill="currentColor" />
-            <path d="M22 96 Q56 62 94 26" stroke="#173212" strokeWidth="2.5" fill="none" />
-          </svg>
-
-          {tablePlates.map(({ slot, item }, index) => {
-            if (!item) return null;
-            const px = pointer.x * -28 * slot.depth;
-            const py = pointer.y * -20 * slot.depth;
-            const isHov = hoveredPlate === item.id;
-
-            return (
-              <motion.button
-                key={`${slot.key}-${item.id}`}
-                type="button"
-                onClick={(e) => onSelectDish(item, e.currentTarget.getBoundingClientRect())}
-                onMouseEnter={() => setHoveredPlate(item.id)}
-                onMouseLeave={() => setHoveredPlate(null)}
-                initial={{ opacity: 0, scale: 0.76, rotate: slot.rot - 16 }}
-                animate={{
-                  opacity: 1,
-                  scale: isHov ? 1.09 : 1,
-                  rotate: isHov ? slot.rot * 0.2 : slot.rot,
-                  x: px,
-                  y: py,
-                }}
-                transition={{
-                  opacity: { delay: 0.08 + index * 0.06, duration: 0.55 },
-                  scale: { type: 'spring', stiffness: 300, damping: 24 },
-                  rotate: { type: 'spring', stiffness: 220, damping: 22 },
-                  x: { type: 'spring', stiffness: 110, damping: 20 },
-                  y: { type: 'spring', stiffness: 110, damping: 20 },
-                }}
-                style={{
-                  left: slot.x,
-                  top: slot.y,
-                  width: slot.size,
-                  height: slot.size,
-                  zIndex: isHov ? 30 : 10 + index,
-                }}
-                aria-label={`Open ${item.name}`}
-                className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full cursor-pointer group focus:outline-none"
-              >
-                {/* Borderless realistic overhead plate with deep natural table shadow */}
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  className="w-full h-full rounded-full object-cover shadow-[0_26px_42px_-14px_rgba(32,20,0,0.62)] ring-[3px] ring-[#fffdf6]/85"
-                />
-                {/* Floating hover tag */}
-                <span
-                  className={`absolute -bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap px-3.5 py-1 rounded-full text-[11px] font-semibold shadow-xl transition-all duration-200 flex items-center gap-1.5 ${
-                    isHov
-                      ? 'bg-[#173212] text-[#f3dc9f] opacity-100 translate-y-0'
-                      : 'bg-white/95 text-[#173212] opacity-0 group-hover:opacity-100 translate-y-1'
-                  }`}
-                >
-                  <UtensilsCrossed className="w-3 h-3 text-[#f5c518]" />
-                  {slot.label} · {formatINR(item.price)}
-                </span>
-              </motion.button>
-            );
-          })}
-
-          <span className="absolute bottom-4 right-6 z-40 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md text-[10px] font-semibold uppercase tracking-[0.2em] text-[#173212] shadow-sm pointer-events-none">
-            Tap any dish on the table
-          </span>
-        </div>
-
-        {/* Mobile / Tablet Plate Collage */}
-        <div className="lg:hidden relative px-5 pb-10">
-          <div className="grid grid-cols-3 gap-3 items-center">
-            {tablePlates.slice(0, 6).map(({ slot, item }, idx) => {
-              if (!item) return null;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => onSelectDish(item)}
-                  className="relative flex flex-col items-center cursor-pointer"
-                  style={{ transform: `rotate(${idx % 2 === 0 ? -4 : 5}deg)` }}
-                >
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    className="w-full aspect-square rounded-full object-cover shadow-[0_14px_26px_-10px_rgba(32,20,0,0.55)] ring-2 ring-white/85"
-                  />
-                  <span className="mt-1.5 px-2 py-0.5 rounded-full bg-[#173212] text-[#f3dc9f] text-[9.5px] font-semibold max-w-full truncate">
-                    {slot.label}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        <p className="gr-h3-hint">Tap any dish on the table</p>
       </div>
 
-      {/* Bottom Infinite Marquee Ticker */}
-      <div className="relative z-20 bg-[#173212] text-[#f3dc9f] py-3 border-t border-[#bf8d30]/40 overflow-hidden">
+      {/* Right Full-Bleed Table (position: absolute; width: 64%; right: 0; top: 0; bottom: 50px) */}
+      <div
+        className={`gr-h3-table ${tableReady ? 'is-in' : ''}`}
+        id="h3Table"
+      >
+        {/* 8 Interactive Real Dish Plates (no white avatar rings — warm sunlit table shadows!) */}
+        {tablePlates.map(({ slot, item }, idx) => {
+          if (!item) return null;
+          const isPeek = peekIndex === idx && hoveredKey === null;
+          const isHov = hoveredKey === slot.key;
+
+          return (
+            <button
+              key={slot.key}
+              type="button"
+              onClick={() => onSelectDish(item)}
+              onMouseEnter={() => {
+                setHoveredKey(slot.key);
+                setPeekIndex(-1);
+              }}
+              onMouseLeave={() => setHoveredKey(null)}
+              aria-label={`Open ${item.name} (${formatINR(item.price)})`}
+              className={`gr-pc ${isPeek ? 'is-peek' : ''} ${isHov ? 'is-hov' : ''}`}
+              style={
+                {
+                  '--x': `${slot.x}%`,
+                  '--y': `${slot.y}%`,
+                  '--w': `${slot.w}%`,
+                  '--r': `${slot.r}deg`,
+                  '--z': slot.z,
+                  '--spin': slot.spin,
+                  '--d': `${slot.d}s`,
+                } as React.CSSProperties
+              }
+            >
+              <img src={item.image} alt={item.name} className="gr-plate-img" />
+              {/* Centered counter-rotating pill label (.pl) */}
+              <span className="gr-pl">
+                <em>{item.name.split(' ').slice(0, 3).join(' ')}</em>
+                <b>{formatINR(item.price)}</b>
+              </span>
+            </button>
+          );
+        })}
+
+        {/* 4 Floating Garnish Accents (lime, curryleaf, chilli, brass spoon) matching Asha depth 1.3–1.6 */}
+        <i
+          aria-hidden="true"
+          className="gr-pc gr-g"
+          style={{ '--x': '40%', '--y': '58%', '--w': '9.5%', '--r': '20deg', '--z': 1.5, '--spin': -40, '--d': '0.9s' } as React.CSSProperties}
+        >
+          <svg viewBox="0 0 100 100" className="w-full h-auto gr-garnish-svg">
+            <circle cx="50" cy="50" r="44" fill="#d9c63b" />
+            <circle cx="50" cy="50" r="38" fill="#faf4c0" />
+            <circle cx="50" cy="50" r="33" fill="#c6d63b" />
+            {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
+              <line key={deg} x1="50" y1="50" x2={50 + 34 * Math.cos((deg * Math.PI) / 180)} y2={50 + 34 * Math.sin((deg * Math.PI) / 180)} stroke="#faf4c0" strokeWidth="3.5" />
+            ))}
+            <circle cx="50" cy="50" r="5" fill="#faf4c0" />
+          </svg>
+        </i>
+
+        <i
+          aria-hidden="true"
+          className="gr-pc gr-g"
+          style={{ '--x': '93%', '--y': '42%', '--w': '13.5%', '--r': '30deg', '--z': 1.4, '--spin': 30, '--d': '0.96s' } as React.CSSProperties}
+        >
+          <svg viewBox="0 0 120 120" className="w-full h-auto gr-garnish-svg">
+            <path d="M18 98 Q56 64 98 20" stroke="#1e3d12" strokeWidth="4" strokeLinecap="round" fill="none" />
+            <ellipse cx="42" cy="56" rx="20" ry="9" transform="rotate(-35 42 56)" fill="#2f5a1b" />
+            <ellipse cx="64" cy="40" rx="18" ry="8" transform="rotate(-30 64 40)" fill="#3f7324" />
+            <ellipse cx="66" cy="70" rx="19" ry="8.5" transform="rotate(15 66 70)" fill="#2f5a1b" />
+            <ellipse cx="86" cy="48" rx="17" ry="7.5" transform="rotate(20 86 48)" fill="#4c7a2b" />
+            <ellipse cx="94" cy="24" rx="13" ry="6" transform="rotate(-40 94 24)" fill="#4c7a2b" />
+          </svg>
+        </i>
+
+        <i
+          aria-hidden="true"
+          className="gr-pc gr-g"
+          style={{ '--x': '44%', '--y': '8%', '--w': '12%', '--r': '-30deg', '--z': 1.6, '--spin': -26, '--d': '1.02s' } as React.CSSProperties}
+        >
+          <svg viewBox="0 0 120 60" className="w-full h-auto gr-garnish-svg">
+            <path d="M100 18 C72 24, 42 30, 12 44 C38 42, 74 36, 102 28 C108 26, 107 17, 100 18 Z" fill="#b8382b" />
+            <path d="M98 20 C74 26, 48 31, 24 40" stroke="#e35a44" strokeWidth="2.5" strokeLinecap="round" fill="none" opacity="0.7" />
+            <path d="M103 22 C110 18, 115 12, 117 8" stroke="#2f5418" strokeWidth="4" strokeLinecap="round" fill="none" />
+          </svg>
+        </i>
+
+        <i
+          aria-hidden="true"
+          className="gr-pc gr-g"
+          style={{ '--x': '74%', '--y': '94%', '--w': '14%', '--r': '-24deg', '--z': 1.3, '--spin': 22, '--d': '1.08s' } as React.CSSProperties}
+        >
+          <svg viewBox="0 0 160 50" className="w-full h-auto gr-garnish-svg">
+            <defs>
+              <linearGradient id="brassSpoon" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#f3dc9f" />
+                <stop offset="50%" stopColor="#bf8d30" />
+                <stop offset="100%" stopColor="#7a5313" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="32" cy="25" rx="26" ry="15" fill="url(#brassSpoon)" />
+            <ellipse cx="31" cy="24" rx="18" ry="9" fill="#96681f" opacity="0.45" />
+            <path d="M56 22 L148 19 C155 19, 155 31, 148 31 L56 28 Z" fill="url(#brassSpoon)" />
+          </svg>
+        </i>
+      </div>
+
+      {/* Crisp WHITE Editorial Ticker matching Asha's Kitchen override */}
+      <div className="gr-hero-ticker">
         <div className="gr-ticker-track">
           {[...HERO_TICKER, ...HERO_TICKER].map((word, idx) => (
-            <span
-              key={`${word}-${idx}`}
-              className="inline-flex items-center gap-6 px-6 text-[11.5px] font-semibold tracking-[0.26em] uppercase whitespace-nowrap"
-            >
-              <span>{word}</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#f5c518]" />
+            <span key={`${word}-${idx}`} className="gr-ticker-item">
+              {word}
+              <i>·</i>
             </span>
           ))}
         </div>

@@ -325,16 +325,16 @@ export default function G7RestaurantPage() {
 
       {/* 1. Sticky Frosted Restaurant Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-[#ebe6dc]">
-        <div className="bg-[#173212] text-[#f3dc9f] text-[11px] px-4 py-1.5 flex items-center justify-between">
+        <div className="bg-[#faf8f4] border-b border-[#ebe6dc] text-[#4b4840] text-[11px] px-4 sm:px-8 h-8 flex items-center justify-between">
           <span className="inline-flex items-center gap-2 font-medium">
-            <span className="w-2 h-2 rounded-full bg-[#4ade80] animate-pulse" />
-            Open Now · Lotus Kitchen 24/7 · Merlapaka Toll Plaza
+            <span className="w-1.5 h-1.5 rounded-full bg-[#1f8a4c] animate-pulse" />
+            Open now · Lotus Kitchen 24/7 · Merlapaka Toll Plaza
           </span>
           <a
             href="tel:+919491708080"
-            className="hidden sm:inline-flex items-center gap-1.5 hover:text-white transition-colors"
+            className="hidden sm:inline-flex items-center gap-1.5 text-[#173212] font-medium hover:text-[#96681f] transition-colors"
           >
-            <Phone className="w-3 h-3" />
+            <Phone className="w-3 h-3 text-[#96681f]" />
             +91 94917 08080
           </a>
         </div>
