@@ -28,7 +28,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
 import { FssaiMark, JainChip, SpiceMeter } from '@/components/ordering/DietaryBadge';
-import { DishCustomizeModal } from '@/components/ordering/DishCustomizeModal';
+import { G7DishSheet } from '@/components/g7-restaurant/G7DishSheet';
 import { CartDrawer } from '@/components/ordering/CartDrawer';
 import { CheckoutModal } from '@/components/ordering/CheckoutModal';
 import { ActiveOrderBanner } from '@/components/ordering/ActiveOrderBanner';
@@ -903,10 +903,12 @@ export default function G7RestaurantPage() {
         }}
       />
 
-      <DishCustomizeModal
+      <G7DishSheet
         item={customizingItem}
+        allItems={menuItems}
         open={Boolean(customizingItem)}
         onOpenChange={(open) => !open && setCustomizingItem(null)}
+        onSwitchDish={(nextDish) => setCustomizingItem(nextDish)}
       />
       <CartDrawer
         upsellItems={menuItems}
