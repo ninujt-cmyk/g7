@@ -107,10 +107,10 @@ export function DiningCard({
           </Button>
 
           {/* Rating */}
-          {restaurant.rating && restaurant.rating > 0 && (
+          {(restaurant as any).rating > 0 && (
             <div className="absolute bottom-4 left-4 bg-black/70 text-white px-3 py-1 rounded-full flex items-center gap-1 text-sm">
               <Star className="h-4 w-4 fill-g7-gold text-g7-gold" />
-              <span className="font-medium">{restaurant.rating}</span>
+              <span className="font-medium">{(restaurant as any).rating}</span>
             </div>
           )}
         </div>
@@ -153,7 +153,7 @@ export function DiningCard({
               </div>
               <div className="flex items-center gap-2">
                 <MapPin className="h-4 w-4 text-g7-gold" />
-                <span>{restaurant.location}</span>
+                <span>{(restaurant as any).location || 'G7 Hotels'}</span>
               </div>
             </div>
 

@@ -16,6 +16,10 @@ import {
   Check,
   Crown,
   Sparkles,
+  ShoppingBag,
+  BedDouble,
+  Leaf,
+  Clock,
 } from 'lucide-react';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -77,20 +81,29 @@ const featuredRooms = [
 
 const diningHighlights = [
   {
-    id: '1',
-    name: 'The Golden Fork',
-    cuisine: ['Modern European', 'Fusion'],
-    description: 'Award-winning fine dining with innovative cuisine and impeccable service.',
-    image: '/images/dining/fine-dining.jpg',
+    id: 'golden-leaf',
+    name: 'The Golden Leaf',
+    cuisine: ['Indian', 'Mughlai', 'Rayalaseema'],
+    description: 'Signature royal fine dining featuring heirloom Srikalahasti spices, slow-braised classics & celebration boxes.',
+    image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80',
     priceRange: '$$$$',
     featured: true,
   },
   {
-    id: '2',
-    name: 'Terrace Grill',
-    cuisine: ['Grill', 'Steakhouse'],
-    description: 'Al fresco dining with stunning views and premium grilled selections.',
-    image: '/images/dining/fine-dining.jpg',
+    id: 'lotus-cafe',
+    name: 'Lotus All-Day Cafe',
+    cuisine: ['South Indian', 'Satvik', 'Continental'],
+    description: '24/7 bright cafe serving organic ghee podi dosas, Tirupati-style Satvik thalis & artisanal filter kaapi.',
+    image: 'https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?auto=format&fit=crop&w=1000&q=80',
+    priceRange: '$$',
+    featured: true,
+  },
+  {
+    id: 'deccan-sky',
+    name: 'Deccan Sky Grill',
+    cuisine: ['Wood-Fired Grill', 'Tapas', 'Elixirs'],
+    description: 'Rooftop lounge overlooking Merlapaka hills with smoky skewers, mezze boards & botanical spritzes.',
+    image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80',
     priceRange: '$$$',
     featured: true,
   },
@@ -316,7 +329,7 @@ export default function HomePage() {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-7 max-w-6xl mx-auto">
             {diningHighlights.map((restaurant, index) => (
               <motion.div
                 key={restaurant.id}
@@ -353,17 +366,50 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="text-center mt-12">
-            <Button
-              asChild
-              variant="outline"
-              className="border-g7-gold text-g7-gold hover:bg-g7-gold hover:text-g7-charcoal"
-            >
-              <Link href="/dining">
-                Explore All Restaurants
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
+          {/* Direct Online Ordering Spotlight */}
+          <div className="mt-14 max-w-5xl mx-auto rounded-3xl border border-g7-gold/40 bg-g7-charcoal-light/90 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-2xl">
+            <div className="space-y-2">
+              <div className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.18em] text-g7-gold font-semibold">
+                <Sparkles className="w-3.5 h-3.5" />
+                Order Direct · Zero Markups
+              </div>
+              <h3 className="font-serif text-2xl sm:text-3xl text-g7-ivory">
+                Craving G7 Cuisine Right Now?
+              </h3>
+              <div className="flex flex-wrap gap-2 pt-1 text-xs text-g7-ivory/80">
+                <Link href="/order?mode=room" className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/10 hover:bg-g7-gold hover:text-g7-charcoal transition-colors">
+                  <BedDouble className="w-3.5 h-3.5" /> In-Room
+                </Link>
+                <Link href="/order?mode=pickup" className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/10 hover:bg-g7-gold hover:text-g7-charcoal transition-colors">
+                  <Clock className="w-3.5 h-3.5" /> Highway Pickup
+                </Link>
+                <Link href="/order?diet=jain" className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-g7-emerald/80 hover:bg-g7-emerald text-white transition-colors">
+                  <Leaf className="w-3.5 h-3.5" /> Satvik &amp; Jain
+                </Link>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <Button
+                asChild
+                className="bg-g7-gold text-g7-charcoal hover:bg-g7-gold-light rounded-full px-7 h-12 font-semibold"
+              >
+                <Link href="/order">
+                  <ShoppingBag className="mr-2 h-4 w-4" />
+                  Order Food Online
+                </Link>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                className="border-g7-gold/60 text-g7-gold hover:bg-g7-gold hover:text-g7-charcoal rounded-full px-6 h-12"
+              >
+                <Link href="/dining">
+                  All Restaurants
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+            </div>
           </div>
         </div>
       </section>

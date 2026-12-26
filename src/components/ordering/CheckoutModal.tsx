@@ -66,6 +66,7 @@ export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
     tipAmount,
     getSubtotal,
     clearCart,
+    addRecentOrderNumber,
   } = useFoodCartStore();
 
   const [guestName, setGuestName] = useState('');
@@ -186,6 +187,7 @@ export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
       }
 
       const orderNumber = result.data.orderNumber;
+      addRecentOrderNumber(orderNumber);
       clearCart();
       onOpenChange(false);
 

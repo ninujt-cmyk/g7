@@ -1,14 +1,19 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
+  CheckCircle2,
   ChefHat,
   Clock,
   ExternalLink,
+  Minus,
+  Plus,
   RefreshCw,
   Search,
   UtensilsCrossed,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -36,6 +41,31 @@ const NEXT_STATUS: Partial<Record<FoodOrderStatus, FoodOrderStatus>> = {
   OUT_FOR_DELIVERY: 'COMPLETED',
 };
 
+function playKitchenChime() {
+  try {
+    const AudioCtx =
+      window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const now = ctx.currentTime;
+    [880, 1174.66].forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+      gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.14 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.55);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + idx * 0.14);
+      osc.stop(now + idx * 0.14 + 0.6);
+    });
+  } catch {
+    // Browser blocked autoplay audio before interaction
+  }
+}
+
 export default function AdminOrdersPage() {
   const [orders, setOrders] = useState<FoodOrderDTO[]>([]);
   const [menuItems, setMenuItems] = useState<MenuItemDTO[]>([]);
@@ -43,6 +73,13 @@ export default function AdminOrdersPage() {
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
+  const [soundEnabled, setSoundEnabled] = useState(true);
+
+  const knownOrderIdsRef = useRef<Set<string> | null>(null);
+  const soundEnabledRef = useRef(true);
+  useEffect(() => {
+    soundEnabledRef.current = soundEnabled;
+  }, [soundEnabled]);
 
   const loadOrders = async (silent = false) => {
     if (!silent) setLoading(true);
@@ -54,7 +91,23 @@ export default function AdminOrdersPage() {
       ]);
       const oJson = await oRes.json();
       const mJson = await mRes.json();
-      if (oJson.success) setOrders(oJson.data);
+      if (oJson.success) {
+        const incoming: FoodOrderDTO[] = oJson.data;
+        if (knownOrderIdsRef.current !== null) {
+          const newCount = incoming.filter(
+            (o) => !knownOrderIdsRef.current!.has(o.id)
+          ).length;
+          if (newCount > 0) {
+            if (soundEnabledRef.current) playKitchenChime();
+            toast({
+              title: `${newCount} new order${newCount > 1 ? 's' : ''} received!`,
+              description: 'Scroll top of queue to confirm and start preparing.',
+            });
+          }
+        }
+        knownOrderIdsRef.current = new Set(incoming.map((o) => o.id));
+        setOrders(incoming);
+      }
       if (mJson.success) setMenuItems(mJson.data);
     } catch (err) {
       console.error('Admin load error:', err);
@@ -70,30 +123,34 @@ export default function AdminOrdersPage() {
     return () => clearInterval(interval);
   }, []);
 
-  const updateOrderStatus = async (
+  const patchOrder = async (
     orderNumber: string,
-    nextStatus: FoodOrderStatus
+    payload: {
+      status?: FoodOrderStatus;
+      paymentStatus?: 'PENDING' | 'PAID';
+      estimatedMinutes?: number;
+    },
+    successTitle?: string
   ) => {
     try {
       const res = await fetch(`/api/orders/${orderNumber}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status: nextStatus }),
+        body: JSON.stringify(payload),
       });
       const json = await res.json();
       if (json.success) {
         setOrders((prev) =>
           prev.map((o) => (o.orderNumber === orderNumber ? json.data : o))
         );
-        toast({
-          title: `${orderNumber} updated`,
-          description: `Status set to ${ORDER_STATUS_META[nextStatus].label}`,
-        });
+        if (successTitle) {
+          toast({ title: orderNumber, description: successTitle });
+        }
       }
     } catch {
       toast({
         title: 'Update failed',
-        description: 'Could not update status. Retry in a moment.',
+        description: 'Could not update order. Retry in a moment.',
         variant: 'destructive',
       });
     }
@@ -165,7 +222,31 @@ export default function AdminOrdersPage() {
               Live Culinary Orders
             </h1>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setSoundEnabled((prev) => {
+                  const next = !prev;
+                  if (next) playKitchenChime();
+                  return next;
+                });
+              }}
+              className={cn(
+                'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border text-xs font-semibold cursor-pointer transition-colors',
+                soundEnabled
+                  ? 'bg-g7-emerald text-white border-g7-emerald'
+                  : 'bg-white text-g7-charcoal/70 border-g7-ivory-dark'
+              )}
+              title="Toggle new order chime alert"
+            >
+              {soundEnabled ? (
+                <Volume2 className="w-3.5 h-3.5" />
+              ) : (
+                <VolumeX className="w-3.5 h-3.5" />
+              )}
+              {soundEnabled ? 'Bell On' : 'Muted'}
+            </button>
             <button
               type="button"
               onClick={() => loadOrders(true)}
@@ -267,7 +348,11 @@ export default function AdminOrdersPage() {
                   No orders in this queue
                 </p>
                 <p className="text-sm text-g7-charcoal/60">
-                  Place a test order from <Link href="/order" className="underline text-g7-gold-dark">/order</Link> to see it appear here live.
+                  Place a test order from{' '}
+                  <Link href="/order" className="underline text-g7-gold-dark">
+                    /order
+                  </Link>{' '}
+                  to see it chime and appear here live.
                 </p>
               </div>
             ) : (
@@ -278,6 +363,7 @@ export default function AdminOrdersPage() {
                     o.status === 'READY' && o.fulfillmentType === 'DELIVERY'
                       ? 'OUT_FOR_DELIVERY'
                       : defaultNext;
+                  const isPaid = o.paymentStatus === 'PAID';
                   return (
                     <div
                       key={o.id}
@@ -299,6 +385,16 @@ export default function AdminOrdersPage() {
                               <Badge className="bg-g7-charcoal text-g7-gold text-[10px]">
                                 {ORDER_STATUS_META[o.status].label}
                               </Badge>
+                              <Badge
+                                className={cn(
+                                  'text-[10px]',
+                                  isPaid
+                                    ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+                                    : 'bg-amber-100 text-amber-800 border-amber-200'
+                                )}
+                              >
+                                {o.paymentStatus}
+                              </Badge>
                             </div>
                             <p className="text-xs text-g7-charcoal/65 mt-1">
                               {o.guestName} · {o.guestPhone}
@@ -310,10 +406,41 @@ export default function AdminOrdersPage() {
                             <p className="font-semibold text-base text-g7-charcoal">
                               {formatINR(o.totalAmount)}
                             </p>
-                            <p className="text-[10px] text-g7-charcoal/50 flex items-center justify-end gap-1">
-                              <Clock className="w-3 h-3" />
-                              {o.estimatedMinutes}m ETA
-                            </p>
+                            {/* Quick ETA stepper */}
+                            <div className="inline-flex items-center gap-1 mt-1 bg-g7-ivory rounded-full px-1.5 py-0.5 border border-g7-ivory-dark">
+                              <button
+                                type="button"
+                                title="Reduce ETA by 5m"
+                                onClick={() =>
+                                  patchOrder(
+                                    o.orderNumber,
+                                    { estimatedMinutes: Math.max(5, o.estimatedMinutes - 5) },
+                                    `ETA updated to ${Math.max(5, o.estimatedMinutes - 5)} mins`
+                                  )
+                                }
+                                className="w-4 h-4 flex items-center justify-center rounded-full hover:bg-g7-gold/30 cursor-pointer"
+                              >
+                                <Minus className="w-2.5 h-2.5" />
+                              </button>
+                              <span className="text-[10px] font-semibold text-g7-charcoal flex items-center gap-0.5 px-1">
+                                <Clock className="w-2.5 h-2.5 text-g7-gold-dark" />
+                                {o.estimatedMinutes}m
+                              </span>
+                              <button
+                                type="button"
+                                title="Add 10m to ETA"
+                                onClick={() =>
+                                  patchOrder(
+                                    o.orderNumber,
+                                    { estimatedMinutes: Math.min(180, o.estimatedMinutes + 10) },
+                                    `ETA updated to ${Math.min(180, o.estimatedMinutes + 10)} mins`
+                                  )
+                                }
+                                className="w-4 h-4 flex items-center justify-center rounded-full hover:bg-g7-gold/30 cursor-pointer"
+                              >
+                                <Plus className="w-2.5 h-2.5" />
+                              </button>
+                            </div>
                           </div>
                         </div>
 
@@ -343,19 +470,39 @@ export default function AdminOrdersPage() {
                       </div>
 
                       <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-g7-ivory-dark">
-                        <Link
-                          href={`/order/track/${o.orderNumber}`}
-                          className="text-xs font-medium text-g7-gold-dark hover:underline inline-flex items-center gap-1"
-                        >
-                          Guest Tracker
-                          <ExternalLink className="w-3 h-3" />
-                        </Link>
+                        <div className="flex items-center gap-3">
+                          <Link
+                            href={`/order/track/${o.orderNumber}`}
+                            className="text-xs font-medium text-g7-gold-dark hover:underline inline-flex items-center gap-1"
+                          >
+                            Guest Tracker
+                            <ExternalLink className="w-3 h-3" />
+                          </Link>
+                          {!isPaid && o.status !== 'CANCELLED' && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                patchOrder(
+                                  o.orderNumber,
+                                  { paymentStatus: 'PAID' },
+                                  'Payment marked as PAID'
+                                )
+                              }
+                              className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:underline cursor-pointer"
+                            >
+                              <CheckCircle2 className="w-3.5 h-3.5" />
+                              Mark Paid
+                            </button>
+                          )}
+                        </div>
 
                         <div className="flex items-center gap-2">
                           {o.status !== 'COMPLETED' && o.status !== 'CANCELLED' && (
                             <button
                               type="button"
-                              onClick={() => updateOrderStatus(o.orderNumber, 'CANCELLED')}
+                              onClick={() =>
+                                patchOrder(o.orderNumber, { status: 'CANCELLED' }, 'Order cancelled')
+                              }
                               className="px-3 py-1.5 rounded-full text-xs border border-rose-200 text-rose-700 hover:bg-rose-50 cursor-pointer"
                             >
                               Cancel
@@ -365,7 +512,11 @@ export default function AdminOrdersPage() {
                             <button
                               type="button"
                               onClick={() =>
-                                updateOrderStatus(o.orderNumber, nextForDelivery)
+                                patchOrder(
+                                  o.orderNumber,
+                                  { status: nextForDelivery },
+                                  `Status set to ${ORDER_STATUS_META[nextForDelivery].label}`
+                                )
                               }
                               className="px-4 py-1.5 rounded-full text-xs font-semibold bg-g7-gold text-g7-charcoal hover:bg-g7-gold-light cursor-pointer"
                             >

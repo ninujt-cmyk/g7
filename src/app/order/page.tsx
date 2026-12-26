@@ -24,6 +24,8 @@ import { DishCustomizeModal } from '@/components/ordering/DishCustomizeModal';
 import { CartDrawer } from '@/components/ordering/CartDrawer';
 import { FloatingCartBar } from '@/components/ordering/FloatingCartBar';
 import { CheckoutModal } from '@/components/ordering/CheckoutModal';
+import { CravingMoodRail, type MoodTile } from '@/components/ordering/CravingMoodRail';
+import { ActiveOrderBanner } from '@/components/ordering/ActiveOrderBanner';
 import type {
   FulfillmentType,
   MenuItemDTO,
@@ -47,6 +49,7 @@ function OrderOnlineContent() {
   const [jainOnly, setJainOnly] = useState(false);
   const [glutenFreeOnly, setGlutenFreeOnly] = useState(false);
   const [bestsellerOnly, setBestsellerOnly] = useState(false);
+  const [activeMoodId, setActiveMoodId] = useState<string | null>(null);
 
   const [customizingItem, setCustomizingItem] = useState<MenuItemDTO | null>(null);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
@@ -194,11 +197,70 @@ function OrderOnlineContent() {
     setBestsellerOnly(false);
     setSearchQuery('');
     setSelectedCategory('all');
+    setActiveMoodId(null);
   };
+
+  const handleSelectMood = (tile: MoodTile) => {
+    if (activeMoodId === tile.id) {
+      resetFilters();
+      return;
+    }
+    setActiveMoodId(tile.id);
+    setSelectedRestaurantId('all');
+    setSelectedCategory(tile.action.category || 'all');
+    setVegOnly(Boolean(tile.action.vegOnly));
+    setJainOnly(Boolean(tile.action.jainOnly));
+    setBestsellerOnly(Boolean(tile.action.bestsellerOnly));
+    setGlutenFreeOnly(false);
+    setSearchQuery(tile.action.search || '');
+    const menuEl = document.getElementById('g7-menu-browser');
+    if (menuEl) menuEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const menuJsonLd = useMemo(() => {
+    if (restaurants.length === 0) return null;
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'FoodEstablishment',
+      name: 'G7 Hotels Dining & Culinary',
+      url: 'https://www.g7hotels.in/order',
+      telephone: '+919491708080',
+      servesCuisine: ['Indian', 'Rayalaseema', 'South Indian', 'Mughlai', 'Continental', 'Satvik'],
+      priceRange: '₹₹–₹₹₹₹',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Merlapaka Toll Plaza, Yerpedu',
+        addressLocality: 'Srikalahasti',
+        addressRegion: 'Andhra Pradesh',
+        postalCode: '517619',
+        addressCountry: 'IN',
+      },
+      hasMenu: {
+        '@type': 'Menu',
+        name: 'G7 Hotels Online Ordering Menu',
+        hasMenuItem: menuItems.slice(0, 15).map((item) => ({
+          '@type': 'MenuItem',
+          name: item.name,
+          description: item.description,
+          offers: {
+            '@type': 'Offer',
+            price: item.price,
+            priceCurrency: 'INR',
+          },
+        })),
+      },
+    };
+  }, [restaurants, menuItems]);
 
   return (
     <div className="min-h-screen flex flex-col bg-g7-ivory">
       <Header />
+      {menuJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(menuJsonLd) }}
+        />
+      )}
 
       {/* Editorial Hero */}
       <section className="relative pt-32 pb-24 sm:pt-36 sm:pb-28 overflow-hidden bg-g7-charcoal text-g7-ivory">
@@ -270,6 +332,9 @@ function OrderOnlineContent() {
 
       {/* Main Content */}
       <main className="flex-1 container mx-auto px-4 pb-28 space-y-12">
+        {/* Live Active / Recent Order Banner */}
+        <ActiveOrderBanner />
+
         {/* Promo Strip */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {[
@@ -293,6 +358,9 @@ function OrderOnlineContent() {
             </div>
           ))}
         </div>
+
+        {/* Explore by Mood & Craving */}
+        <CravingMoodRail activeMoodId={activeMoodId} onSelectMood={handleSelectMood} />
 
         {/* Kitchen / Outlet Selector */}
         {restaurants.length > 0 && (
@@ -418,7 +486,7 @@ function OrderOnlineContent() {
                 Chef’s Signature Spotlight
               </h2>
             </div>
-            <div className="flex gap-4 overflow-x-auto pb-3 -mx-4 px-4 snap-x">
+            <div className="flex gap-4 overflow-x-auto no-scrollbar pb-3 -mx-4 px-4 snap-x">
               {featuredItems.map((item) => (
                 <div key={item.id} className="snap-start">
                   <FeaturedDishCard
@@ -432,7 +500,7 @@ function OrderOnlineContent() {
         )}
 
         {/* Sticky Filter & Category Rail */}
-        <section className="sticky top-[72px] z-30 bg-g7-ivory/95 backdrop-blur-md py-3 -mx-4 px-4 border-y border-g7-gold/20 space-y-3">
+        <section id="g7-menu-browser" className="sticky top-[72px] z-30 scroll-mt-20 bg-g7-ivory/95 backdrop-blur-md py-3 -mx-4 px-4 border-y border-g7-gold/20 space-y-3">
           <div className="flex flex-col lg:flex-row lg:items-center gap-3">
             {/* Search Input */}
             <div className="relative flex-1 max-w-md">
@@ -456,7 +524,7 @@ function OrderOnlineContent() {
             </div>
 
             {/* Dietary Toggles */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-0.5">
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
               {/* Pure Veg Toggle */}
               <label className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-g7-ivory-dark cursor-pointer shrink-0 shadow-sm">
                 <span className="w-3.5 h-3.5 rounded-[3px] border-[1.5px] border-emerald-700 inline-flex items-center justify-center">
@@ -526,7 +594,7 @@ function OrderOnlineContent() {
           </div>
 
           {/* Category Pill Rail */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-0.5">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
             <button
               type="button"
               onClick={() => setSelectedCategory('all')}

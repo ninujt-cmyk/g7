@@ -33,6 +33,7 @@ interface FoodCartState {
   promoCode: string;
   tipAmount: number;
   isCartOpen: boolean;
+  recentOrderNumbers: string[];
 
   addItem: (input: AddItemInput) => void;
   incrementItem: (cartKey: string) => void;
@@ -54,6 +55,7 @@ interface FoodCartState {
   setPromoCode: (code: string) => void;
   setTipAmount: (tip: number) => void;
   setCartOpen: (open: boolean) => void;
+  addRecentOrderNumber: (orderNumber: string) => void;
 }
 
 export const useFoodCartStore = create<FoodCartState>()(
@@ -70,6 +72,7 @@ export const useFoodCartStore = create<FoodCartState>()(
       promoCode: '',
       tipAmount: 0,
       isCartOpen: false,
+      recentOrderNumbers: [],
 
       addItem: ({
         item,
@@ -204,6 +207,13 @@ export const useFoodCartStore = create<FoodCartState>()(
       setPromoCode: (code) => set({ promoCode: code.toUpperCase() }),
       setTipAmount: (tip) => set({ tipAmount: tip }),
       setCartOpen: (open) => set({ isCartOpen: open }),
+      addRecentOrderNumber: (orderNumber) =>
+        set((state) => ({
+          recentOrderNumbers: [
+            orderNumber,
+            ...state.recentOrderNumbers.filter((n) => n !== orderNumber),
+          ].slice(0, 6),
+        })),
     }),
     {
       name: 'g7-food-cart-v1',
@@ -219,6 +229,7 @@ export const useFoodCartStore = create<FoodCartState>()(
         cutleryRequested: state.cutleryRequested,
         promoCode: state.promoCode,
         tipAmount: state.tipAmount,
+        recentOrderNumbers: state.recentOrderNumbers,
       }),
     }
   )
