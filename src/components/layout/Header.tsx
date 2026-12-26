@@ -13,6 +13,7 @@ import {
   Calendar,
   ChevronDown,
   Globe,
+  ShoppingBag,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -32,6 +33,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
+import { useFoodCartStore } from '@/store/foodCartStore';
 
 /**
  * G7 Hotels Header Component
@@ -60,6 +62,7 @@ const navigationItems = [
     description: 'Exquisite culinary experiences',
     image: '/images/dining/restaurant-hero.jpg',
     children: [
+      { label: 'Order Food Online', href: '/order' },
       { label: 'All Restaurants', href: '/dining' },
       { label: 'Fine Dining', href: '/dining?type=fine-dining' },
       { label: 'Casual Dining', href: '/dining?type=casual' },
@@ -129,7 +132,14 @@ const secondaryNav = [
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [cartCount, setCartCount] = useState(0);
   const pathname = usePathname();
+  const items = useFoodCartStore((s) => s.items);
+  const setCartOpen = useFoodCartStore((s) => s.setCartOpen);
+
+  useEffect(() => {
+    setCartCount(items.reduce((sum, i) => sum + i.quantity, 0));
+  }, [items]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -333,6 +343,47 @@ export function Header() {
                 <Search className="h-5 w-5" />
               </Button>
 
+              {/* Food Order Bag */}
+              {pathname.startsWith('/order') || pathname.startsWith('/dining/') ? (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => setCartOpen(true)}
+                  aria-label="Open food order bag"
+                  className={cn(
+                    'relative transition-colors',
+                    isScrolled ? 'text-g7-ivory hover:text-g7-gold' : 'text-g7-charcoal hover:text-g7-gold'
+                  )}
+                >
+                  <ShoppingBag className="h-5 w-5" />
+                  {cartCount > 0 && (
+                    <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-g7-gold text-g7-charcoal text-[10px] font-bold flex items-center justify-center shadow">
+                      {cartCount}
+                    </span>
+                  )}
+                </Button>
+              ) : (
+                <Button
+                  asChild
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Order food online"
+                  className={cn(
+                    'relative transition-colors',
+                    isScrolled ? 'text-g7-ivory hover:text-g7-gold' : 'text-g7-charcoal hover:text-g7-gold'
+                  )}
+                >
+                  <Link href="/order">
+                    <ShoppingBag className="h-5 w-5" />
+                    {cartCount > 0 && (
+                      <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-g7-gold text-g7-charcoal text-[10px] font-bold flex items-center justify-center shadow">
+                        {cartCount}
+                      </span>
+                    )}
+                  </Link>
+                </Button>
+              )}
+
               {/* User Menu */}
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
@@ -459,13 +510,21 @@ function MobileMenu() {
 
   return (
     <div className="py-6">
-      {/* Quick Book CTA */}
-      <Link href="/booking">
-        <Button className="w-full bg-g7-gold text-g7-charcoal hover:bg-g7-gold-light mb-8">
-          <Calendar className="mr-2 h-4 w-4" />
-          Book Your Stay
-        </Button>
-      </Link>
+      {/* Quick CTAs */}
+      <div className="space-y-2.5 mb-8">
+        <Link href="/booking" className="block">
+          <Button className="w-full bg-g7-gold text-g7-charcoal hover:bg-g7-gold-light">
+            <Calendar className="mr-2 h-4 w-4" />
+            Book Your Stay
+          </Button>
+        </Link>
+        <Link href="/order" className="block">
+          <Button variant="outline" className="w-full border-g7-gold/60 text-g7-gold hover:bg-g7-gold hover:text-g7-charcoal">
+            <ShoppingBag className="mr-2 h-4 w-4" />
+            Order Food Online
+          </Button>
+        </Link>
+      </div>
 
       {/* Main Navigation */}
       <nav className="space-y-2">

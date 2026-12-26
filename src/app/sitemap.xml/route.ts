@@ -28,6 +28,7 @@ export async function GET() {
     '/journal',
     '/loyalty',
     '/offers',
+    '/order',
     '/press',
     '/privacy',
     '/register',

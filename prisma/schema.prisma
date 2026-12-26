@@ -39,6 +39,7 @@ model User {
   reviews         Review[]
   blogPosts       BlogPost[]
   contactForms    ContactForm[]
+  foodOrders      FoodOrder[]
 
   @@map("users")
 }
@@ -271,6 +272,7 @@ model Restaurant {
   // Relations
   tableBookings   TableBooking[]
   menuItems       MenuItem[]
+  foodOrderItems  FoodOrderItem[]
 
   @@index([featured])
   @@map("restaurants")
@@ -289,23 +291,38 @@ model MenuItem {
   name            String
   description     String
   price           Float
-  currency        String      @default("USD")
+  currency        String      @default("INR")
   category        String
+  course          String?     // starter, main, bread, rice, dessert, beverage, breakfast, box
   dietary         String      // JSON array of dietary types
   allergens       String?     // JSON array of allergens
+  tags            String?     // JSON array e.g. ["Bestseller", "Chef's Pick", "Signature"]
   image           String?
   featured        Boolean     @default(false)
-  spicy           Int?        // 1-3 scale
+  spicy           Int?        // 0-3 scale
   vegetarian      Boolean     @default(false)
+  isVeg           Boolean     @default(true)
+  isEgg           Boolean     @default(false)
+  isJainAvailable Boolean     @default(false)
+  prepTimeMinutes Int         @default(20)
+  calories        Int?
+  servingSize     String?     // e.g. "Serves 1-2", "350g"
+  variants        String?     // JSON array of {id, name, priceDelta}
+  addons          String?     // JSON array of {id, name, price, isVeg}
+  pairings        String?     // JSON array of suggested pairing labels
+  orderable       Boolean     @default(true)
   available       Boolean     @default(true)
   sortOrder       Int         @default(0)
   createdAt       DateTime    @default(now())
   updatedAt       DateTime    @updatedAt
 
   restaurant      Restaurant  @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  foodOrderItems  FoodOrderItem[]
 
   @@index([restaurantId])
   @@index([category])
+  @@index([featured])
+  @@index([available])
   @@map("menu_items")
 }
 
@@ -337,6 +354,114 @@ model TableBooking {
   @@index([restaurantId])
   @@index([date, time])
   @@map("table_bookings")
+}
+
+// ============================================================
+// ONLINE FOOD ORDERING
+// ============================================================
+
+model FoodOrder {
+  id                  String              @id @default(cuid())
+  orderNumber         String              @unique
+  userId              String?
+  fulfillmentType     OrderFulfillmentType @default(IN_ROOM)
+  status              FoodOrderStatus     @default(CONFIRMED)
+  paymentMethod       FoodPaymentMethod   @default(PAY_ON_DELIVERY)
+  paymentStatus       PaymentStatus       @default(PENDING)
+  paymentReference    String?
+
+  guestName           String
+  guestPhone          String
+  guestEmail          String?
+
+  roomNumber          String?
+  tableNumber         String?
+  deliveryAddress     String?
+  deliveryPincode     String?
+  deliveryLandmark    String?
+
+  isScheduled         Boolean             @default(false)
+  scheduledFor        String?
+  cutleryRequested    Boolean             @default(true)
+  specialInstructions String?
+
+  promoCode           String?
+  subtotal            Float
+  discount            Float               @default(0)
+  packagingFee        Float               @default(0)
+  deliveryFee         Float               @default(0)
+  gstAmount           Float               @default(0)
+  tipAmount           Float               @default(0)
+  totalAmount         Float
+  currency            String              @default("INR")
+  loyaltyPointsEarned Int                 @default(0)
+  estimatedMinutes    Int                 @default(30)
+
+  createdAt           DateTime            @default(now())
+  updatedAt           DateTime            @updatedAt
+
+  user                User?               @relation(fields: [userId], references: [id], onDelete: SetNull)
+  items               FoodOrderItem[]
+
+  @@index([orderNumber])
+  @@index([userId])
+  @@index([status])
+  @@index([fulfillmentType])
+  @@index([createdAt])
+  @@map("food_orders")
+}
+
+model FoodOrderItem {
+  id                  String      @id @default(cuid())
+  orderId             String
+  menuItemId          String?
+  restaurantId        String?
+  restaurantName      String
+  itemName            String
+  unitPrice           Float
+  variantName         String?
+  variantPriceDelta   Float       @default(0)
+  selectedAddons      String      // JSON array of {id, name, price}
+  quantity            Int
+  lineTotal           Float
+  spiceLevel          String?
+  dietaryNote         String?     // e.g. "Jain (No Onion/Garlic)"
+  specialNote         String?
+  isVeg               Boolean     @default(true)
+  image               String?
+
+  order               FoodOrder   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  menuItem            MenuItem?   @relation(fields: [menuItemId], references: [id], onDelete: SetNull)
+  restaurant          Restaurant? @relation(fields: [restaurantId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+  @@index([menuItemId])
+  @@index([restaurantId])
+  @@map("food_order_items")
+}
+
+enum OrderFulfillmentType {
+  IN_ROOM
+  PICKUP
+  DELIVERY
+  DINE_IN
+}
+
+enum FoodOrderStatus {
+  CONFIRMED
+  PREPARING
+  QUALITY_CHECK
+  READY
+  OUT_FOR_DELIVERY
+  COMPLETED
+  CANCELLED
+}
+
+enum FoodPaymentMethod {
+  UPI_RAZORPAY
+  CARD_RAZORPAY
+  CHARGE_TO_ROOM
+  PAY_ON_DELIVERY
 }
 
 // ============================================================
