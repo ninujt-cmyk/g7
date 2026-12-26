@@ -404,8 +404,8 @@ export default function HomePage() {
                 variant="outline"
                 className="border-g7-gold/60 text-g7-gold hover:bg-g7-gold hover:text-g7-charcoal rounded-full px-6 h-12"
               >
-                <Link href="/dining">
-                  All Restaurants
+                <Link href="/g7-restaurant">
+                  G7 Restaurant
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>

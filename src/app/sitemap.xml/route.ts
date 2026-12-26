@@ -23,6 +23,7 @@ export async function GET() {
     '/events/venues',
     '/experiences',
     '/faq',
+    '/g7-restaurant',
     '/gallery',
     '/help',
     '/journal',

@@ -1,0 +1,231 @@
+/* =========================================================================
+   G7 Restaurant — Magazine-Editorial Theme (inspired by Asha's Kitchen)
+   Scoped strictly under .g7-rest so global G7 Hotels pages stay untouched.
+   ========================================================================= */
+
+.g7-rest {
+  --gr-green: #173212;
+  --gr-green2: #1d3a1f;
+  --gr-green3: #2c4a2c;
+  --gr-ink: #0f170e;
+  --gr-spot: #0f1c0f;
+  --gr-gold: #bf8d30;
+  --gr-gold-d: #96681f;
+  --gr-gold-l: #e4bb67;
+  --gr-gold-xl: #f3dc9f;
+  --gr-intro: #dcae55;
+  --gr-turmeric-bg: #f5c518;
+  --gr-cream: #f6f2ea;
+  --gr-paper: #ffffff;
+  --gr-line: #ebe6dc;
+  --gr-text: #1f1e1a;
+  --gr-mute: #6d6a62;
+
+  /* Authentic Indian spice accents */
+  --gr-turmeric: #e2a11b;
+  --gr-chilli: #b8382b;
+  --gr-saffron: #e07b25;
+  --gr-leaf: #4c7a2b;
+  --gr-cardamom: #8a9f4a;
+  --gr-tamarind: #6e3d22;
+  --gr-rose: #b5566a;
+  --gr-veg: #1f8a4c;
+
+  --gr-serif: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
+  --gr-sans: var(--font-jost), 'Jost', 'Helvetica Neue', Arial, sans-serif;
+  --gr-pad: clamp(18px, 5vw, 88px);
+  --gr-r: 26px;
+  --gr-ease: cubic-bezier(.2, .8, .2, 1);
+  --gr-spring: cubic-bezier(.34, 1.4, .64, 1);
+
+  font-family: var(--gr-sans);
+  color: var(--gr-text);
+  background: var(--gr-paper);
+  overflow-x: clip;
+}
+
+.g7-rest .gr-serif {
+  font-family: var(--gr-serif);
+}
+
+/* Tactile paper grain overlay */
+.gr-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.28;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)' opacity='.45'/></svg>");
+}
+
+/* Sunlit Turmeric Yellow Hero with rotated cream tablecloth */
+.gr-hero {
+  position: relative;
+  background: var(--gr-turmeric-bg);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.gr-cloth {
+  position: absolute;
+  z-index: 0;
+  right: -18%;
+  top: -38%;
+  width: 64%;
+  height: 190%;
+  transform: rotate(26deg);
+  background: repeating-linear-gradient(
+    90deg,
+    #fffdf6 0 46px,
+    #f5c518 46px 92px
+  );
+  box-shadow: -30px 0 60px -30px rgba(120, 80, 0, 0.35);
+  pointer-events: none;
+}
+
+.gr-cloth::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.24;
+  mix-blend-mode: multiply;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(150, 110, 0, 0.14) 0 1px,
+    transparent 1px 12px
+  );
+}
+
+@media (max-width: 900px) {
+  .gr-cloth {
+    right: -35%;
+    top: 32%;
+    width: 140%;
+    height: 110%;
+    transform: rotate(18deg);
+  }
+}
+
+/* Marquee Ticker */
+@keyframes gr-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.gr-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: gr-marquee 34s linear infinite;
+}
+
+.gr-ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* Floating Animated Bees for Ghee Pantry Section */
+@keyframes gr-bee-drift-1 {
+  0%, 100% { transform: translate(0, 0) rotate(-6deg); }
+  25% { transform: translate(18px, -14px) rotate(10deg); }
+  50% { transform: translate(34px, -4px) rotate(-4deg); }
+  75% { transform: translate(12px, 12px) rotate(8deg); }
+}
+
+@keyframes gr-bee-drift-2 {
+  0%, 100% { transform: translate(0, 0) rotate(8deg); }
+  30% { transform: translate(-22px, -12px) rotate(-10deg); }
+  60% { transform: translate(-8px, -24px) rotate(6deg); }
+}
+
+@keyframes gr-bee-flap {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.35); }
+}
+
+.gr-bee-1 { animation: gr-bee-drift-1 6.8s ease-in-out infinite; }
+.gr-bee-2 { animation: gr-bee-drift-2 8.2s ease-in-out infinite; }
+.gr-bee-wing { animation: gr-bee-flap 0.14s linear infinite; transform-origin: center; }
+
+/* Hotspot pulse on Spice Map & Map Pin drop */
+@keyframes gr-pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.9; }
+  70% { transform: scale(2.15); opacity: 0; }
+  100% { transform: scale(2.15); opacity: 0; }
+}
+
+.gr-hotspot-ring::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 2px solid var(--gr-gold-l);
+  animation: gr-pulse-ring 2.2s var(--gr-ease) infinite;
+}
+
+@keyframes gr-pin-drop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.gr-pin-bounce {
+  animation: gr-pin-drop 2.6s var(--gr-ease) infinite;
+}
+
+/* Gentle steam wisps on spotlight */
+@keyframes gr-steam {
+  0% { transform: translateY(0) scale(0.9); opacity: 0; }
+  35% { opacity: 0.35; }
+  100% { transform: translateY(-60px) scale(1.35); opacity: 0; }
+}
+
+.gr-steam {
+  animation: gr-steam 4.5s ease-out infinite;
+}
+
+/* Pointer-follow glow utility */
+.gr-spot-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.gr-spot-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(245, 197, 24, 0.16),
+    transparent 65%
+  );
+}
+
+.gr-spot-card:hover::before {
+  opacity: 1;
+}
+
+/* Giant interactive footer wordmark */
+.gr-wordmark-letter {
+  display: inline-block;
+  transition: transform 0.35s var(--gr-spring), color 0.3s ease;
+}
+
+.gr-wordmark-letter:hover {
+  transform: translateY(-10px) scale(1.06);
+  color: var(--gr-gold-l);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .gr-ticker-track,
+  .gr-bee-1,
+  .gr-bee-2,
+  .gr-bee-wing,
+  .gr-hotspot-ring::after,
+  .gr-pin-bounce,
+  .gr-steam {
+    animation: none !important;
+  }
+}

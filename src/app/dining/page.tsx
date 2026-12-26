@@ -167,6 +167,16 @@ export default function DiningPage() {
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
               </Button>
+              <Button
+                asChild
+                variant="outline"
+                className="h-11 px-7 rounded-full border-g7-gold/60 text-g7-gold hover:bg-g7-gold hover:text-g7-charcoal font-medium"
+              >
+                <Link href="/g7-restaurant">
+                  Explore G7 Restaurant
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
               <p className="text-xs text-g7-ivory/65 text-center lg:text-right">
                 Use code <strong className="text-g7-gold">DIRECT10</strong> for 10% off orders above ₹999
               </p>
