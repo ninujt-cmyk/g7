@@ -14,7 +14,7 @@ import type { Testimonial } from '@/types';
  */
 
 interface TestimonialCarouselProps {
-  testimonials: Testimonial[];
+  testimonials?: Testimonial[];
   autoplay?: boolean;
   autoplayInterval?: number;
   showAvatars?: boolean;

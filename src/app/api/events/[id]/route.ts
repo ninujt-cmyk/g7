@@ -4,11 +4,12 @@ import { db } from '@/lib/db';
 // GET /api/events/[id] - Get a specific event
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     const event = await db.event.findUnique({
-      where: { id: params.id },
+      where: { id },
       include: {
         venue: true,
       },
@@ -50,13 +51,14 @@ export async function GET(
 // PATCH /api/events/[id] - Update an event
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     const body = await request.json();
 
     const existingEvent = await db.event.findUnique({
-      where: { id: params.id },
+      where: { id },
     });
 
     if (!existingEvent) {
@@ -92,7 +94,7 @@ export async function PATCH(
     if (body.contact !== undefined) updateData.contact = body.contact;
 
     const event = await db.event.update({
-      where: { id: params.id },
+      where: { id },
       data: updateData,
       include: {
         venue: true,
@@ -123,11 +125,12 @@ export async function PATCH(
 // DELETE /api/events/[id] - Delete an event
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     const existingEvent = await db.event.findUnique({
-      where: { id: params.id },
+      where: { id },
     });
 
     if (!existingEvent) {
@@ -144,7 +147,7 @@ export async function DELETE(
     }
 
     // Check if event is confirmed - prevent deletion
-    if (existingEvent.status === 'confirmed') {
+    if (existingEvent.status === 'CONFIRMED') {
       return NextResponse.json(
         {
           success: false,
@@ -158,7 +161,7 @@ export async function DELETE(
     }
 
     await db.event.delete({
-      where: { id: params.id },
+      where: { id },
     });
 
     return NextResponse.json({

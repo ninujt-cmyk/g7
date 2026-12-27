@@ -103,7 +103,7 @@ function RoomsPageContent() {
   
   // Filters state
   const [filters, setFilters] = useState<SearchFilters>({
-    type: searchParams.get('type') as any || undefined,
+    roomType: searchParams.get('type') ? [searchParams.get('type') as any] : undefined,
     view: undefined,
     priceRange: { min: 0, max: 5000 },
     adults: 2,
@@ -146,7 +146,7 @@ function RoomsPageContent() {
       }
       if (filters.sortBy) {
         params.append('sort', filters.sortBy);
-        params.append('order', filters.sortOrder);
+        params.append('order', filters.sortOrder ?? 'desc');
       }
 
       const response = await fetch(`/api/rooms?${params}`);

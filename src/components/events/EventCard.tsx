@@ -2,7 +2,6 @@
 
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Calendar, MapPin, Users, Clock, ArrowRight } from 'lucide-react';
 import { Event } from '@/types';
 import { format } from 'date-fns';
@@ -15,6 +14,7 @@ interface EventCardProps {
 export default function EventCard({ event, variant = 'grid' }: EventCardProps) {
   const isGrid = variant === 'grid';
   const isFeatured = variant === 'featured';
+  const eventTypeLabel = event.type.replace(/-/g, ' ');
 
   return (
     <div
@@ -22,29 +22,18 @@ export default function EventCard({ event, variant = 'grid' }: EventCardProps) {
         isFeatured ? 'md:col-span-2 lg:col-span-3' : ''
       } ${isGrid ? 'h-full flex flex-col' : 'flex flex-col md:flex-row'}`}
     >
-      {/* Image Section */}
+      {/* Visual Header */}
       <div
-        className={`relative overflow-hidden ${
+        className={`relative overflow-hidden bg-g7-emerald/10 flex items-center justify-center ${
           isGrid ? 'h-64' : isFeatured ? 'h-80' : 'h-48 md:h-auto md:w-1/3'
         }`}
       >
-        {event.images && event.images[0] ? (
-          <Image
-            src={event.images[0]}
-            alt={event.title}
-            fill
-            className="object-cover group-hover:scale-105 transition-transform duration-500"
-          />
-        ) : (
-          <div className="w-full h-full bg-g7-emerald/10 flex items-center justify-center">
-            <MapPin className="w-12 h-12 text-g7-emerald/30" />
-          </div>
-        )}
-        
+        <MapPin className="w-12 h-12 text-g7-emerald/30" />
+
         {/* Type Badge */}
         <div className="absolute top-4 left-4">
-          <span className="px-3 py-1 bg-g7-gold text-white text-sm font-medium rounded-full">
-            {event.type}
+          <span className="px-3 py-1 bg-g7-gold text-white text-sm font-medium rounded-full capitalize">
+            {eventTypeLabel}
           </span>
         </div>
 
@@ -64,22 +53,20 @@ export default function EventCard({ event, variant = 'grid' }: EventCardProps) {
       </div>
 
       {/* Content Section */}
-      <div className={`p-6 flex flex-col ${isGrid ? 'flex-grow' : 'flex-grow'}`}>
+      <div className="p-6 flex flex-col flex-grow">
         <h3
           className={`font-serif text-2xl md:text-3xl text-g7-charcoal mb-2 group-hover:text-g7-gold transition-colors ${
             isFeatured ? 'text-3xl md:text-4xl' : ''
           }`}
         >
-          {event.title}
+          {event.name}
         </h3>
 
         <p className="text-g7-emerald/80 mb-4 text-sm uppercase tracking-wider font-medium">
-          {event.category}
+          {eventTypeLabel}
         </p>
 
-        <p
-          className={`text-gray-600 mb-4 line-clamp-${isFeatured ? '3' : '2'}`}
-        >
+        <p className={`text-gray-600 mb-4 ${isFeatured ? 'line-clamp-3' : 'line-clamp-2'}`}>
           {event.description}
         </p>
 
@@ -91,14 +78,14 @@ export default function EventCard({ event, variant = 'grid' }: EventCardProps) {
               <span>{format(new Date(event.date), 'MMMM dd, yyyy')}</span>
             </div>
           )}
-          
-          {event.venue && (
+
+          {event.venueName && (
             <div className="flex items-center text-sm text-gray-600">
               <MapPin className="w-4 h-4 mr-2 text-g7-gold" />
-              <span>{event.venue}</span>
+              <span>{event.venueName}</span>
             </div>
           )}
-          
+
           {event.startTime && (
             <div className="flex items-center text-sm text-gray-600">
               <Clock className="w-4 h-4 mr-2 text-g7-gold" />
@@ -108,24 +95,21 @@ export default function EventCard({ event, variant = 'grid' }: EventCardProps) {
               </span>
             </div>
           )}
-          
-          {event.capacity && (
+
+          {event.expectedGuests > 0 && (
             <div className="flex items-center text-sm text-gray-600">
               <Users className="w-4 h-4 mr-2 text-g7-gold" />
-              <span>Capacity: {event.capacity} guests</span>
+              <span>Expected Guests: {event.expectedGuests}</span>
             </div>
           )}
         </div>
 
-        {/* Price */}
-        {event.price && (
+        {/* Estimated Budget */}
+        {event.estimatedBudget && (
           <div className="mb-6">
             <span className="text-g7-gold text-lg font-semibold">
-              {event.currency || 'INR'} {event.price.toLocaleString()}
+              {event.currency || 'INR'} {event.estimatedBudget.toLocaleString()}
             </span>
-            {event.pricePer && (
-              <span className="text-gray-600 text-sm ml-2">/ {event.pricePer}</span>
-            )}
           </div>
         )}
 
@@ -138,9 +122,9 @@ export default function EventCard({ event, variant = 'grid' }: EventCardProps) {
             View Details
             <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
           </Link>
-          
-          {event.available && (
-            <span className="text-sm text-green-600 font-medium">Available</span>
+
+          {event.status === 'confirmed' && (
+            <span className="text-sm text-green-600 font-medium">Confirmed</span>
           )}
         </div>
       </div>

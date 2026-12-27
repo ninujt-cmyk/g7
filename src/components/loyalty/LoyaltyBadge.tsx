@@ -152,7 +152,7 @@ export function LoyaltyBadge({
                 style={{ backgroundColor: `${config.color}20` }}
               >
                 <span style={{ color: config.color }}>
-                  {React.cloneElement(config.icon as React.ReactElement, {
+                  {React.cloneElement(config.icon as React.ReactElement<any>, {
                     className: 'h-6 w-6',
                   })}
                 </span>
@@ -219,7 +219,7 @@ export function LoyaltyBadge({
     >
       {/* Decorative Elements */}
       <div className="absolute top-0 right-0 w-32 h-32 opacity-10">
-        {React.cloneElement(config.icon as React.ReactElement, {
+        {React.cloneElement(config.icon as React.ReactElement<any>, {
           className: 'h-full w-full',
           style: { color: config.color },
         })}
@@ -234,7 +234,7 @@ export function LoyaltyBadge({
               style={{ backgroundColor: `${config.color}20` }}
             >
               <span style={{ color: config.color }}>
-                {React.cloneElement(config.icon as React.ReactElement, {
+                {React.cloneElement(config.icon as React.ReactElement<any>, {
                   className: 'h-8 w-8',
                 })}
               </span>
@@ -342,7 +342,7 @@ export function TierProgress({
           <LoyaltyBadge tier={currentTier} showLabel={false} size="sm" />
           <span className="font-medium text-gray-900">{currentConfig.name}</span>
         </div>
-        {nextConfig && (
+        {nextConfig && nextTier && (
           <div className="flex items-center gap-2">
             <span className="font-medium text-gray-900">{nextConfig.name}</span>
             <LoyaltyBadge tier={nextTier} showLabel={false} size="sm" />

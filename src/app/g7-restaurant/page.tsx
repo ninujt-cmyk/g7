@@ -85,7 +85,6 @@ export default function G7RestaurantPage() {
   const [cartCount, setCartCount] = useState(0);
 
   const [searchQuery, setSearchQuery] = useState('');
-  const [vegOnly, setVegOnly] = useState(false);
   const [jainOnly, setJainOnly] = useState(false);
   const [activeCategorySheet, setActiveCategorySheet] = useState<string | null>(null);
   const [dayPart, setDayPart] = useState<'all' | 'morning' | 'noon' | 'evening' | 'sweet'>('all');
@@ -235,10 +234,9 @@ export default function G7RestaurantPage() {
         : activeCategorySheet === '__SATVIK__'
         ? satvikItems
         : menuItems.filter((m) => m.category === activeCategorySheet);
-    if (vegOnly) list = list.filter((m) => m.isVeg);
     if (jainOnly) list = list.filter((m) => m.isJainAvailable);
     return list;
-  }, [activeCategorySheet, menuItems, satvikItems, vegOnly, jainOnly]);
+  }, [activeCategorySheet, menuItems, satvikItems, jainOnly]);
 
   const handleQuickAdd = (item: MenuItemDTO, originEl?: HTMLElement | null) => {
     if (!item.available) return;
@@ -263,14 +261,12 @@ export default function G7RestaurantPage() {
   const handleChefMood = (mood: 'satvik' | 'spicy' | 'sweet') => {
     if (mood === 'satvik') {
       setJainOnly(true);
-      setVegOnly(true);
       setActiveCategorySheet('__SATVIK__');
       setChefMessage('Our Satvik & Jain kitchen prepares pure onion-free, garlic-free plates.');
     } else if (mood === 'spicy') {
       jumpTo('spotlight');
       setChefMessage(`Try ${spotlightDish?.name || 'our Andhra specialty'} — authentic Guntur chilli warmth!`);
     } else {
-      setVegOnly(false);
       setJainOnly(false);
       setActiveCategorySheet('Ice Cream');
       setChefMessage('Save room for our 100% eggless Pista & Mango Ice Creams!');
@@ -604,7 +600,6 @@ export default function G7RestaurantPage() {
           <button
             type="button"
             onClick={() => {
-              setVegOnly(true);
               setJainOnly(true);
               setActiveCategorySheet('__SATVIK__');
             }}
@@ -675,7 +670,6 @@ export default function G7RestaurantPage() {
                 type="button"
                 whileHover={{ y: -5 }}
                 onClick={() => {
-                  setVegOnly(false);
                   setJainOnly(false);
                   setActiveCategorySheet(cat.name);
                   setChefMessage(`Exploring ${cat.name} — tap any plate to customize spice, portion & Jain prep.`);
@@ -814,14 +808,12 @@ export default function G7RestaurantPage() {
             </SheetDescription>
 
             <div className="flex flex-wrap items-center gap-3 pt-3">
-              <label className="inline-flex items-center gap-2 text-xs text-white cursor-pointer">
-                <Switch
-                  checked={vegOnly}
-                  onCheckedChange={setVegOnly}
-                  className="scale-75 data-[state=checked]:bg-[#4ade80]"
-                />
-                Pure Veg
-              </label>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 border border-[#4ade80]/50 text-[11px] font-semibold text-[#bbf7d0]">
+                <span className="w-2.5 h-2.5 rounded-[2px] border border-[#4ade80] bg-white inline-flex items-center justify-center">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-700" />
+                </span>
+                100% Pure Veg Kitchen
+              </span>
               <label className="inline-flex items-center gap-2 text-xs text-white cursor-pointer">
                 <Switch
                   checked={jainOnly}

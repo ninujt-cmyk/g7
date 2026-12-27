@@ -108,7 +108,13 @@ export async function GET(request: NextRequest) {
     
     // Apply promo code if provided
     let discount = 0;
-    let promoApplied = null;
+    let promoApplied: {
+      code: string | null;
+      name: string;
+      type: string;
+      value: number;
+      discountAmount: number;
+    } | null = null;
     
     if (promoCode) {
       // Check for valid promo code

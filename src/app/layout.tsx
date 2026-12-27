@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Cormorant_Garamond, Jost } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
@@ -27,7 +27,14 @@ const jost = Jost({
   weight: ["400", "500", "600"],
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.g7hotels.in"),
   title: "G7 Hotels | Luxury Hotels & Fine Dining - Experience Timeless Elegance",
   description: "Discover unparalleled luxury at G7 Hotels. Experience world-class accommodations, exquisite fine dining, spa & wellness, and curated experiences. Book your unforgettable stay today.",
   keywords: [
@@ -59,7 +66,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/og-image.jpg",
+        url: "/images/hero/hero-1.jpg",
         width: 1200,
         height: 630,
         alt: "G7 Hotels - Luxury Experience",
@@ -70,13 +77,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "G7 Hotels | Luxury Hotels & Fine Dining",
     description: "Experience timeless luxury at G7 Hotels. World-class accommodations, exquisite dining, and unforgettable experiences await.",
-    images: ["/images/og-image.jpg"],
+    images: ["/images/hero/hero-1.jpg"],
     creator: "@g7hotels",
-  },
-  viewport: {
-    width: "device-width",
-    initialScale: 1,
-    maximumScale: 5,
   },
 };
 

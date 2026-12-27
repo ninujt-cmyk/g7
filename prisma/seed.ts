@@ -494,12 +494,12 @@ async function main() {
         order: 1,
       },
       {
-        title: 'The Golden Leaf Interior Setting',
-        description: 'Exquisite fine dining setup inside The Golden Leaf featuring rich crystal lighting.',
+        title: 'G7 Pure Veg Spice House Dining Hall',
+        description: 'Serene family dining inside G7 Pure Veg Spice House serving 100% vegetarian classics.',
         image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80',
         category: 'Dining',
-        tags: JSON.stringify(['Restaurant', 'Fine Dining', 'Interior']),
-        alt: 'Luxury dining tables at The Golden Leaf restaurant',
+        tags: JSON.stringify(['Restaurant', 'Pure Veg', 'Interior']),
+        alt: 'Pure Veg dining tables at G7 Pure Veg Spice House',
         order: 2,
       }
     ]

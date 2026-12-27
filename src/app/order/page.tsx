@@ -17,7 +17,6 @@ import {
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Input } from '@/components/ui/input';
-import { Switch } from '@/components/ui/switch';
 import { FulfillmentSelector } from '@/components/ordering/FulfillmentSelector';
 import { DishCard, FeaturedDishCard } from '@/components/ordering/DishCard';
 import { DishCustomizeModal } from '@/components/ordering/DishCustomizeModal';
@@ -525,20 +524,15 @@ function OrderOnlineContent() {
 
             {/* Dietary Toggles */}
             <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-              {/* Pure Veg Toggle */}
-              <label className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-g7-ivory-dark cursor-pointer shrink-0 shadow-sm">
-                <span className="w-3.5 h-3.5 rounded-[3px] border-[1.5px] border-emerald-700 inline-flex items-center justify-center">
+              {/* 100% Pure Veg Certification Pill */}
+              <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-emerald-50 border border-emerald-700/30 shrink-0 shadow-sm">
+                <span className="w-3.5 h-3.5 rounded-[3px] border-[1.5px] border-emerald-700 bg-white inline-flex items-center justify-center">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-700" />
                 </span>
-                <span className="text-xs font-semibold text-g7-charcoal whitespace-nowrap">
-                  Pure Veg
+                <span className="text-xs font-semibold text-emerald-900 whitespace-nowrap">
+                  100% Pure Veg
                 </span>
-                <Switch
-                  checked={vegOnly}
-                  onCheckedChange={setVegOnly}
-                  className="scale-75 data-[state=checked]:bg-emerald-700"
-                />
-              </label>
+              </span>
 
               <button
                 type="button"

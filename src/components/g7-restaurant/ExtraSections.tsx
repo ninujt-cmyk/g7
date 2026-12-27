@@ -525,7 +525,7 @@ export function WaysToOrderSection({
     {
       small: 'Dine in style',
       title: 'Book a table',
-      desc: 'Reserve crystal-lit fine dining at The Golden Leaf.',
+      desc: 'Reserve a serene family table at G7 Pure Veg Spice House.',
       cta: 'Reserve now',
       img: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80',
       href: '/booking',

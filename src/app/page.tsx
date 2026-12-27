@@ -5,7 +5,6 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import {
   UtensilsCrossed,
-  Spa,
   Calendar,
   Star,
   Award,
@@ -81,30 +80,30 @@ const featuredRooms = [
 
 const diningHighlights = [
   {
-    id: 'golden-leaf',
-    name: 'The Golden Leaf',
-    cuisine: ['Indian', 'Mughlai', 'Rayalaseema'],
-    description: 'Signature royal fine dining featuring heirloom Srikalahasti spices, slow-braised classics & celebration boxes.',
-    image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80',
-    priceRange: '$$$$',
+    id: 'g7-tiffins-kitchen',
+    name: 'G7 Tiffins & Morning Kitchen',
+    cuisine: ['South Indian', 'Pure Veg', 'Satvik'],
+    description: 'Hot idlies, crispy ghee karam dosas, mini tiffins & wholesome midday Satvik thalis from 6:00 AM.',
+    image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=1000&q=80',
+    priceRange: '₹',
     featured: true,
   },
   {
-    id: 'lotus-cafe',
-    name: 'Lotus All-Day Cafe',
-    cuisine: ['South Indian', 'Satvik', 'Continental'],
-    description: '24/7 bright cafe serving organic ghee podi dosas, Tirupati-style Satvik thalis & artisanal filter kaapi.',
-    image: 'https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?auto=format&fit=crop&w=1000&q=80',
-    priceRange: '$$',
+    id: 'g7-spice-house',
+    name: 'G7 Pure Veg Spice House',
+    cuisine: ['North Indian', 'Andhra Pure Veg', 'Indo-Chinese'],
+    description: 'Signature Pure Veg dining hall serving soups, crispy starters, tandoor breads, paneer & kaju curries, and dum biryanis.',
+    image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=1000&q=80',
+    priceRange: '₹₹',
     featured: true,
   },
   {
-    id: 'deccan-sky',
-    name: 'Deccan Sky Grill',
-    cuisine: ['Wood-Fired Grill', 'Tapas', 'Elixirs'],
-    description: 'Rooftop lounge overlooking Merlapaka hills with smoky skewers, mezze boards & botanical spritzes.',
-    image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80',
-    priceRange: '$$$',
+    id: 'g7-beverages-creamery',
+    name: 'G7 Beverages & Creamery',
+    cuisine: ['24/7 Beverages', 'Fresh Juices', 'Ice Cream'],
+    description: 'Round-the-clock filter coffee, masala tea, cold-pressed fresh fruit juices, lassi & 100% eggless scoops.',
+    image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1000&q=80',
+    priceRange: '₹',
     featured: true,
   },
 ];
@@ -325,7 +324,7 @@ export default function HomePage() {
               Exquisite Dining Experiences
             </h2>
             <p className="text-g7-ivory/70 text-lg max-w-2xl mx-auto">
-              From fine dining to casual elegance, our restaurants offer culinary journeys that delight the senses.
+              100% Pure Vegetarian kitchens — Taste | Trust | Purity, in every bowl.
             </p>
           </motion.div>
 
@@ -356,8 +355,8 @@ export default function HomePage() {
                     </div>
                     <h3 className="font-serif text-2xl text-g7-ivory mb-3">{restaurant.name}</h3>
                     <p className="text-g7-ivory/70 mb-4">{restaurant.description}</p>
-                    <Link href="/dining" className="inline-flex items-center text-g7-gold hover:text-g7-gold-light transition-colors">
-                      Reserve a Table
+                    <Link href="/g7-restaurant" className="inline-flex items-center text-g7-gold hover:text-g7-gold-light transition-colors">
+                      Explore Pure Veg Menu
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </Link>
                   </CardContent>

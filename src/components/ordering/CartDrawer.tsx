@@ -157,7 +157,7 @@ export function CartDrawer({
               Your bag awaits
             </h3>
             <p className="text-sm text-g7-charcoal/65 max-w-[260px] mb-6 leading-relaxed">
-              Explore signature dishes from The Golden Leaf, Lotus All-Day Cafe & Deccan Sky Grill.
+              Explore 100% Pure Veg dishes from G7 Tiffins & Morning Kitchen, G7 Pure Veg Spice House & G7 Beverages & Creamery.
             </p>
             <Link
               href="/order"

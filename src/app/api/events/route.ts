@@ -99,40 +99,32 @@ export async function POST(request: NextRequest) {
         endTime: body.endTime,
         expectedGuests: parseInt(body.expectedGuests),
         description: body.description || '',
-        requirements: body.requirements || [],
-        catering: body.catering || { required: false },
-        accommodation: body.accommodation || { required: false },
-        status: body.status || 'pending',
+        requirements: JSON.stringify(body.requirements || []),
+        cateringRequired: Boolean(body.catering?.required),
+        cateringType: body.catering?.type || null,
+        dietary: body.catering?.dietary ? JSON.stringify(body.catering.dietary) : null,
+        accommodationRequired: Boolean(body.accommodation?.required),
+        roomsNeeded: body.accommodation?.roomsNeeded ?? null,
+        status: (body.status || 'PENDING').toUpperCase(),
         estimatedBudget: body.estimatedBudget ? parseFloat(body.estimatedBudget) : null,
         currency: body.currency || 'INR',
-        contact: {
-          title: body.contact.title || 'Mr',
-          firstName: body.contact.firstName,
-          lastName: body.contact.lastName,
-          email: body.contact.email,
-          phone: body.contact.phone,
-          country: body.contact.country || 'India',
-          specialRequests: body.contact.specialRequests,
-        },
+        contactTitle: body.contact.title || 'Mr',
+        contactFirstName: body.contact.firstName,
+        contactLastName: body.contact.lastName,
+        contactEmail: body.contact.email,
+        contactPhone: body.contact.phone,
       },
       include: {
         venue: true,
       },
     });
 
-    // Generate confirmation number
     const confirmationNumber = `EVT-${String(event.id).slice(-6).toUpperCase()}`;
-    await db.event.update({
-      where: { id: event.id },
-      data: { confirmationNumber },
-    });
-
-    event.confirmationNumber = confirmationNumber;
 
     return NextResponse.json(
       {
         success: true,
-        data: event,
+        data: { ...event, confirmationNumber },
         message: 'Event created successfully',
       },
       { status: 201 }

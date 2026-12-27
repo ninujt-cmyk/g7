@@ -556,8 +556,8 @@ export function mapRestaurant(row: any, includeMenu = false): RestaurantDTO {
       : null,
     featured: Boolean(row.featured),
     tableBookingEnabled: Boolean(row.tableBookingEnabled),
-    rating: row.name.includes('Golden Leaf') ? 4.9 : row.name.includes('Lotus') ? 4.7 : 4.8,
-    reviewCount: row.name.includes('Golden Leaf') ? 312 : row.name.includes('Lotus') ? 428 : 196,
+    rating: row.name.includes('Tiffins') || row.name.includes('Beverages') ? 4.9 : 4.8,
+    reviewCount: row.name.includes('Tiffins') ? 412 : row.name.includes('Spice House') ? 368 : 289,
     dishCount: Array.isArray(row.menuItems) ? row.menuItems.length : row._count?.menuItems,
     menuItems: includeMenu && Array.isArray(row.menuItems)
       ? row.menuItems.map((m: any) => mapMenuItem(m, row.name))

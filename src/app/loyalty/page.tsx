@@ -227,7 +227,7 @@ export default function LoyaltyPage() {
               />
               <div className="mt-6 p-4 bg-g7-gold/10 rounded-lg">
                 <p className="text-sm text-g7-charcoal/80">
-                  <strong className="text-g7-charcoal">{pointsToNextTier - currentPoints.toLocaleString()} points</strong> more to unlock Platinum benefits
+                  <strong className="text-g7-charcoal">{(pointsToNextTier - currentPoints).toLocaleString()} points</strong> more to unlock Platinum benefits
                 </p>
               </div>
             </Card>

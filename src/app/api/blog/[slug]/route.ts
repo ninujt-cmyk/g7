@@ -4,11 +4,12 @@ import { db } from '@/lib/db';
 // GET /api/blog/[slug] - Get a specific blog post by slug
 export async function GET(
   request: NextRequest,
-  { params }: { params: { slug: string } }
+  { params }: { params: Promise<{ slug: string }> }
 ) {
   try {
+    const { slug } = await params;
     const post = await db.blogPost.findUnique({
-      where: { slug: params.slug },
+      where: { slug },
     });
 
     if (!post) {
@@ -47,13 +48,14 @@ export async function GET(
 // PATCH /api/blog/[slug] - Update a blog post
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { slug: string } }
+  { params }: { params: Promise<{ slug: string }> }
 ) {
   try {
+    const { slug } = await params;
     const body = await request.json();
 
     const existingPost = await db.blogPost.findUnique({
-      where: { slug: params.slug },
+      where: { slug },
     });
 
     if (!existingPost) {
@@ -87,11 +89,19 @@ export async function PATCH(
         updateData.publishedAt = new Date();
       }
     }
-    if (body.author) updateData.author = body.author;
-    if (body.seo) updateData.seo = body.seo;
+    if (body.author) {
+      if (body.author.name !== undefined) updateData.authorName = body.author.name;
+      if (body.author.avatar !== undefined) updateData.authorAvatar = body.author.avatar;
+      if (body.author.bio !== undefined) updateData.authorBio = body.author.bio;
+    }
+    if (body.seo) {
+      if (body.seo.metaTitle !== undefined) updateData.metaTitle = body.seo.metaTitle;
+      if (body.seo.metaDescription !== undefined) updateData.metaDescription = body.seo.metaDescription;
+      if (body.seo.keywords !== undefined) updateData.keywords = JSON.stringify(body.seo.keywords);
+    }
 
     const post = await db.blogPost.update({
-      where: { slug: params.slug },
+      where: { slug },
       data: updateData,
     });
 
@@ -119,11 +129,12 @@ export async function PATCH(
 // DELETE /api/blog/[slug] - Delete a blog post
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { slug: string } }
+  { params }: { params: Promise<{ slug: string }> }
 ) {
   try {
+    const { slug } = await params;
     const existingPost = await db.blogPost.findUnique({
-      where: { slug: params.slug },
+      where: { slug },
     });
 
     if (!existingPost) {
@@ -140,7 +151,7 @@ export async function DELETE(
     }
 
     await db.blogPost.delete({
-      where: { slug: params.slug },
+      where: { slug },
     });
 
     return NextResponse.json({

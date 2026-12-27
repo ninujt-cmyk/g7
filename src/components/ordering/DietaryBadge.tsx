@@ -5,7 +5,7 @@ import { Flame, Leaf, Sparkles } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 /**
- * FSSAI-compliant Veg / Non-Veg / Egg indicator square emblem
+ * FSSAI-compliant Pure Veg indicator square emblem (G7 Restaurant is 100% Pure Veg)
  */
 export function FssaiMark({
   isVeg,
