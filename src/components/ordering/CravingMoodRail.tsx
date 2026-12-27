@@ -31,7 +31,7 @@ const MOOD_TILES: MoodTile[] = [
     id: 'satvik',
     label: 'Satvik & Jain',
     subtitle: 'No Onion · No Garlic',
-    image: 'https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?auto=format&fit=crop&w=600&q=80',
+    image: '/images/dishes/south-thali.webp',
     action: { jainOnly: true, vegOnly: true },
   },
   {
@@ -52,7 +52,7 @@ const MOOD_TILES: MoodTile[] = [
     id: 'feast',
     label: 'Celebration Box',
     subtitle: 'Complete Family Feast',
-    image: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=600&q=80',
+    image: '/images/dishes/veg-biryani.webp',
     action: { category: 'Celebration Boxes' },
   },
   {

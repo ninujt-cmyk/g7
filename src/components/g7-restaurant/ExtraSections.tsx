@@ -68,7 +68,7 @@ export function SpotlightSection({
 
   const heroImg =
     dish?.image ||
-    'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1600&q=80';
+    '/images/dishes/south-thali.webp';
 
   return (
     <section
@@ -341,7 +341,7 @@ export function PantryShopSection({
         <div className="lg:col-span-5 relative">
           <div className="relative rounded-[32px] overflow-hidden bg-gradient-to-br from-[#fff6dc] via-[#f6e9c7] to-[#f5c518]/45 border border-[#e8dfc9] p-4 shadow-xl">
             <img
-              src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=900&q=80"
+              src="/images/dishes/veg-biryani.webp"
               alt="G7 A2 Ghee & Celebration Hampers"
               className="w-full h-[360px] object-cover rounded-[24px]"
             />
@@ -503,7 +503,7 @@ export function WaysToOrderSection({
       title: 'Express pickup',
       desc: 'Pre-order for Merlapaka Toll Plaza and skip the wait.',
       cta: 'Pre-order now',
-      img: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=800&q=80',
+      img: '/images/dishes/veg-biryani.webp',
       action: () => onSelectMode('PICKUP'),
     },
     {

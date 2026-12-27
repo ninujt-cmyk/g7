@@ -93,7 +93,7 @@ const diningHighlights = [
     name: 'G7 Pure Veg Spice House',
     cuisine: ['North Indian', 'Andhra Pure Veg', 'Indo-Chinese'],
     description: 'Signature Pure Veg dining hall serving soups, crispy starters, tandoor breads, paneer & kaju curries, and dum biryanis.',
-    image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=1000&q=80',
+    image: '/images/dishes/paneer-butter-masala.webp',
     priceRange: '₹₹',
     featured: true,
   },

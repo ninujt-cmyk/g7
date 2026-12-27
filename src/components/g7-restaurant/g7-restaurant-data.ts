@@ -130,7 +130,7 @@ export const JOURNEY_STEPS = [
     kicker: '100% Pure Vegetarian',
     title: 'Pure kitchens built on Taste, Trust & Purity.',
     text: 'Every single dish — from 6 AM idlies to late-night noodles and eggless ice creams — is prepared strictly vegetarian in our clean, dedicated kitchens.',
-    image: 'https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?auto=format&fit=crop&w=1000&q=80',
+    image: '/images/dishes/south-thali.webp',
   },
   {
     num: '02',
@@ -144,7 +144,7 @@ export const JOURNEY_STEPS = [
     kicker: 'Fresh Market Produce',
     title: 'Farm paneer, button mushrooms & garden greens.',
     text: 'Crisp cauliflower, baby corn, fresh spinach, plump peas, and soft daily-made paneer form the colorful heart of every curry, starter, and wok bowl.',
-    image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=1000&q=80',
+    image: '/images/dishes/paneer-butter-masala.webp',
   },
   {
     num: '04',

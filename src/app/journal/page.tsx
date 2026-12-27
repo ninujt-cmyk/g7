@@ -93,7 +93,7 @@ const blogPosts = [
     },
     category: 'dining',
     tags: ['Cooking', 'Indian Cuisine', 'Chef Tips'],
-    featuredImage: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=800&h=600&fit=crop',
+    featuredImage: '/images/dishes/paneer-butter-masala.webp',
     gallery: [],
     publishedAt: new Date('2024-01-08'),
     updatedAt: new Date('2024-01-08'),

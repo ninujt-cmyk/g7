@@ -405,7 +405,7 @@ async function main() {
         shortDescription: 'Flat ₹150 off on your first order above ₹799.',
         type: 'DINING',
         images: JSON.stringify([
-          'https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=1200&q=80'
+          '/images/dishes/veg-biryani.webp'
         ]),
         startDate: new Date(),
         endDate: dateIn1Year,
@@ -423,7 +423,7 @@ async function main() {
         shortDescription: '15% off orders above ₹1,999.',
         type: 'DINING',
         images: JSON.stringify([
-          'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80'
+          '/images/dishes/south-thali.webp'
         ]),
         startDate: new Date(),
         endDate: dateIn1Year,

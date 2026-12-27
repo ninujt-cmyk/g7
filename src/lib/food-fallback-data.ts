@@ -22,8 +22,8 @@ export const FALLBACK_RESTAURANTS: RestaurantDTO[] = [
       "Lunch"
     ],
     "images": [
-      "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?auto=format&fit=crop&w=900&q=80"
+      "/images/dishes/masala-dosa.webp",
+      "/images/dishes/south-thali.webp"
     ],
     "capacity": 120,
     "openingHours": {
@@ -72,8 +72,8 @@ export const FALLBACK_RESTAURANTS: RestaurantDTO[] = [
       "Dinner"
     ],
     "images": [
-      "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=900&q=80"
+      "/images/dishes/paneer-butter-masala.webp",
+      "/images/dishes/veg-biryani.webp"
     ],
     "capacity": 110,
     "openingHours": {
@@ -122,8 +122,8 @@ export const FALLBACK_RESTAURANTS: RestaurantDTO[] = [
       "Round The Clock"
     ],
     "images": [
-      "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=80"
+      "/images/dishes/filter-coffee.webp",
+      "/images/dishes/pomegranate-juice.webp"
     ],
     "capacity": 60,
     "openingHours": {
@@ -179,7 +179,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Pure Veg"
     ],
-    "image": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/idli.webp",
     "featured": false,
     "spicy": 0,
     "vegetarian": true,
@@ -221,7 +221,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Bestseller"
     ],
-    "image": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/idli-vada.webp",
     "featured": true,
     "spicy": 1,
     "vegetarian": true,
@@ -265,7 +265,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Light"
     ],
-    "image": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/upma.webp",
     "featured": false,
     "spicy": 1,
     "vegetarian": true,
@@ -310,7 +310,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Classic"
     ],
-    "image": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/pongal.webp",
     "featured": true,
     "spicy": 1,
     "vegetarian": true,
@@ -353,7 +353,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "High Protein"
     ],
-    "image": "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/pesarattu.webp",
     "featured": false,
     "spicy": 1,
     "vegetarian": true,
@@ -394,7 +394,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Regional"
     ],
-    "image": "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/pesarattu.webp",
     "featured": false,
     "spicy": 1,
     "vegetarian": true,
@@ -436,7 +436,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Popular"
     ],
-    "image": "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/uttapam.webp",
     "featured": false,
     "spicy": 1,
     "vegetarian": true,
@@ -480,7 +480,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Pure Veg"
     ],
-    "image": "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/uttapam.webp",
     "featured": false,
     "spicy": 0,
     "vegetarian": true,
@@ -525,7 +525,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Kids Favorite"
     ],
-    "image": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/idli.webp",
     "featured": true,
     "spicy": 1,
     "vegetarian": true,
@@ -568,7 +568,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Classic"
     ],
-    "image": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/sambar-vada.webp",
     "featured": false,
     "spicy": 1,
     "vegetarian": true,
@@ -613,7 +613,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Comfort"
     ],
-    "image": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/sambar-idli.webp",
     "featured": false,
     "spicy": 1,
     "vegetarian": true,
@@ -654,7 +654,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Morning Hit"
     ],
-    "image": "https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/poori.webp",
     "featured": false,
     "spicy": 1,
     "vegetarian": true,
@@ -700,7 +700,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Pure Veg"
     ],
-    "image": "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/plain-dosa.webp",
     "featured": false,
     "spicy": 0,
     "vegetarian": true,
@@ -758,7 +758,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Popular"
     ],
-    "image": "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/plain-dosa.webp",
     "featured": false,
     "spicy": 1,
     "vegetarian": true,
@@ -816,7 +816,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Bestseller"
     ],
-    "image": "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/masala-dosa.webp",
     "featured": true,
     "spicy": 1,
     "vegetarian": true,
@@ -878,7 +878,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Signature"
     ],
-    "image": "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/ghee-dosa.webp",
     "featured": true,
     "spicy": 0,
     "vegetarian": true,
@@ -939,7 +939,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Soft & Fluffy"
     ],
-    "image": "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/set-dosa.webp",
     "featured": false,
     "spicy": 0,
     "vegetarian": true,
@@ -1000,7 +1000,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Extra Crisp"
     ],
-    "image": "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/ghee-dosa.webp",
     "featured": false,
     "spicy": 0,
     "vegetarian": true,
@@ -1062,7 +1062,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
       "Chef's Pick",
       "Signature"
     ],
-    "image": "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/masala-dosa.webp",
     "featured": true,
     "spicy": 3,
     "vegetarian": true,
@@ -1124,7 +1124,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
       "House Special",
       "Bestseller"
     ],
-    "image": "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/masala-dosa.webp",
     "featured": true,
     "spicy": 2,
     "vegetarian": true,
@@ -1184,7 +1184,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Crispy Lace"
     ],
-    "image": "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/rava-dosa.webp",
     "featured": false,
     "spicy": 1,
     "vegetarian": true,
@@ -1243,7 +1243,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Popular"
     ],
-    "image": "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/rava-dosa.webp",
     "featured": false,
     "spicy": 1,
     "vegetarian": true,
@@ -1302,7 +1302,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Hearty"
     ],
-    "image": "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/rava-dosa.webp",
     "featured": false,
     "spicy": 1,
     "vegetarian": true,
@@ -1363,7 +1363,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Loaded"
     ],
-    "image": "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/masala-dosa.webp",
     "featured": true,
     "spicy": 2,
     "vegetarian": true,
@@ -1422,7 +1422,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Fusion Hit"
     ],
-    "image": "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/ghee-dosa.webp",
     "featured": false,
     "spicy": 2,
     "vegetarian": true,
@@ -1484,7 +1484,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
       "Bestseller",
       "Value Feast"
     ],
-    "image": "https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/mini-tiffin.webp",
     "featured": true,
     "spicy": 1,
     "vegetarian": true,
@@ -1529,7 +1529,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Classic"
     ],
-    "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/tomato-soup.webp",
     "featured": false,
     "spicy": 0,
     "vegetarian": true,
@@ -1573,7 +1573,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Bestseller"
     ],
-    "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/sweet-corn-soup.webp",
     "featured": true,
     "spicy": 0,
     "vegetarian": true,
@@ -1614,7 +1614,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Crowd Favorite"
     ],
-    "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/manchow-soup.webp",
     "featured": false,
     "spicy": 2,
     "vegetarian": true,
@@ -1656,7 +1656,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Tangy & Spicy"
     ],
-    "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/hot-sour-soup.webp",
     "featured": false,
     "spicy": 2,
     "vegetarian": true,
@@ -1699,7 +1699,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Wellness"
     ],
-    "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/lemon-coriander-soup.webp",
     "featured": true,
     "spicy": 1,
     "vegetarian": true,
@@ -1743,7 +1743,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Light"
     ],
-    "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/sweet-corn-soup.webp",
     "featured": false,
     "spicy": 0,
     "vegetarian": true,
@@ -1788,7 +1788,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
       "Bestseller",
       "Satvik Option"
     ],
-    "image": "https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/south-thali.webp",
     "featured": true,
     "spicy": 2,
     "vegetarian": true,
@@ -1843,7 +1843,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Complete Meal"
     ],
-    "image": "https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/north-thali.webp",
     "featured": true,
     "spicy": 2,
     "vegetarian": true,
@@ -1900,7 +1900,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
       "Chef's Pick",
       "Signature"
     ],
-    "image": "https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/south-thali.webp",
     "featured": true,
     "spicy": 2,
     "vegetarian": true,
@@ -1956,7 +1956,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Simple"
     ],
-    "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/plain-rice.webp",
     "featured": false,
     "spicy": 0,
     "vegetarian": true,
@@ -1997,7 +1997,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Comfort"
     ],
-    "image": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/sambar-rice.webp",
     "featured": false,
     "spicy": 1,
     "vegetarian": true,
@@ -2042,7 +2042,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Cooling Classic"
     ],
-    "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/curd-rice.webp",
     "featured": true,
     "spicy": 0,
     "vegetarian": true,
@@ -2087,7 +2087,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Side"
     ],
-    "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/plain-curd.webp",
     "featured": false,
     "spicy": 0,
     "vegetarian": true,
@@ -2136,7 +2136,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Bestseller"
     ],
-    "image": "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/gobi-manchurian.webp",
     "featured": true,
     "spicy": 2,
     "vegetarian": true,
@@ -2181,7 +2181,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Crispy"
     ],
-    "image": "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/baby-corn-manchurian.webp",
     "featured": false,
     "spicy": 2,
     "vegetarian": true,
@@ -2227,7 +2227,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Andhra Favorite"
     ],
-    "image": "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/gobi-65.webp",
     "featured": true,
     "spicy": 3,
     "vegetarian": true,
@@ -2276,7 +2276,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
       "Bestseller",
       "Spicy"
     ],
-    "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/paneer-65.webp",
     "featured": true,
     "spicy": 3,
     "vegetarian": true,
@@ -2323,7 +2323,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Popular"
     ],
-    "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/chilli-paneer.webp",
     "featured": false,
     "spicy": 2,
     "vegetarian": true,
@@ -2370,7 +2370,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Crowd Hit"
     ],
-    "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/chilli-paneer.webp",
     "featured": true,
     "spicy": 2,
     "vegetarian": true,
@@ -2415,7 +2415,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Savory"
     ],
-    "image": "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/mushroom-chilly.webp",
     "featured": false,
     "spicy": 2,
     "vegetarian": true,
@@ -2460,7 +2460,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Spicy"
     ],
-    "image": "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/gobi-65.webp",
     "featured": false,
     "spicy": 3,
     "vegetarian": true,
@@ -2505,7 +2505,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Popular"
     ],
-    "image": "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/mushroom-chilly.webp",
     "featured": false,
     "spicy": 2,
     "vegetarian": true,
@@ -2552,7 +2552,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Chef's Pick"
     ],
-    "image": "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/mushroom-chilly.webp",
     "featured": true,
     "spicy": 2,
     "vegetarian": true,
@@ -2600,7 +2600,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Crispy Snack"
     ],
-    "image": "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/paneer-pakoda.webp",
     "featured": false,
     "spicy": 1,
     "vegetarian": true,
@@ -2648,7 +2648,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Royal Crunch"
     ],
-    "image": "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/kaju-pakoda.webp",
     "featured": true,
     "spicy": 2,
     "vegetarian": true,
@@ -2696,7 +2696,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Wholesome"
     ],
-    "image": "https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/chapathi.webp",
     "featured": false,
     "spicy": 0,
     "vegetarian": true,
@@ -2737,7 +2737,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Flaky Classic"
     ],
-    "image": "https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/parotta.webp",
     "featured": true,
     "spicy": 0,
     "vegetarian": true,
@@ -2777,7 +2777,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Oil-Free"
     ],
-    "image": "https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/pulka.webp",
     "featured": false,
     "spicy": 0,
     "vegetarian": true,
@@ -2815,7 +2815,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Tandoor"
     ],
-    "image": "https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/roti.webp",
     "featured": false,
     "spicy": 0,
     "vegetarian": true,
@@ -2855,7 +2855,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Popular"
     ],
-    "image": "https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/butter-roti.webp",
     "featured": false,
     "spicy": 0,
     "vegetarian": true,
@@ -2896,7 +2896,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Tandoor"
     ],
-    "image": "https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/naan.webp",
     "featured": false,
     "spicy": 0,
     "vegetarian": true,
@@ -2938,7 +2938,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Bestseller"
     ],
-    "image": "https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/naan.webp",
     "featured": true,
     "spicy": 0,
     "vegetarian": true,
@@ -2981,7 +2981,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Soft"
     ],
-    "image": "https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/kulcha.webp",
     "featured": false,
     "spicy": 0,
     "vegetarian": true,
@@ -3024,7 +3024,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Rich"
     ],
-    "image": "https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/kulcha.webp",
     "featured": false,
     "spicy": 0,
     "vegetarian": true,
@@ -3065,7 +3065,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Hearty Combo"
     ],
-    "image": "https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/chole-bhature.webp",
     "featured": true,
     "spicy": 1,
     "vegetarian": true,
@@ -3111,7 +3111,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
       "Bestseller",
       "Signature"
     ],
-    "image": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/paneer-butter-masala.webp",
     "featured": true,
     "spicy": 1,
     "vegetarian": true,
@@ -3176,7 +3176,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Homestyle"
     ],
-    "image": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/matar-paneer.webp",
     "featured": false,
     "spicy": 1,
     "vegetarian": true,
@@ -3239,7 +3239,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Rich"
     ],
-    "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/mushroom-masala.webp",
     "featured": false,
     "spicy": 2,
     "vegetarian": true,
@@ -3305,7 +3305,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Chef's Pick"
     ],
-    "image": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/paneer-tikka-masala.webp",
     "featured": true,
     "spicy": 2,
     "vegetarian": true,
@@ -3370,7 +3370,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Bestseller"
     ],
-    "image": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/kadai-paneer.webp",
     "featured": true,
     "spicy": 2,
     "vegetarian": true,
@@ -3433,7 +3433,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Classic"
     ],
-    "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/mixed-veg-curry.webp",
     "featured": false,
     "spicy": 2,
     "vegetarian": true,
@@ -3496,7 +3496,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Savory"
     ],
-    "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/mushroom-masala.webp",
     "featured": false,
     "spicy": 2,
     "vegetarian": true,
@@ -3559,7 +3559,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Family Hit"
     ],
-    "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/mixed-veg-curry.webp",
     "featured": false,
     "spicy": 1,
     "vegetarian": true,
@@ -3622,7 +3622,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Spicy"
     ],
-    "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/veg-kolhapuri.webp",
     "featured": false,
     "spicy": 3,
     "vegetarian": true,
@@ -3685,7 +3685,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Homestyle"
     ],
-    "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/gobi-masala.webp",
     "featured": false,
     "spicy": 1,
     "vegetarian": true,
@@ -3751,7 +3751,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Comfort"
     ],
-    "image": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/dal-fry.webp",
     "featured": false,
     "spicy": 1,
     "vegetarian": true,
@@ -3816,7 +3816,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Bestseller"
     ],
-    "image": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/dal-tadka.webp",
     "featured": true,
     "spicy": 2,
     "vegetarian": true,
@@ -3882,7 +3882,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Royal Rich"
     ],
-    "image": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/kaju-curry.webp",
     "featured": true,
     "spicy": 1,
     "vegetarian": true,
@@ -3948,7 +3948,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Signature"
     ],
-    "image": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/kaju-curry.webp",
     "featured": true,
     "spicy": 1,
     "vegetarian": true,
@@ -4011,7 +4011,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Crunchy"
     ],
-    "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/mixed-veg-curry.webp",
     "featured": false,
     "spicy": 2,
     "vegetarian": true,
@@ -4074,7 +4074,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Tangy"
     ],
-    "image": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/chana-masala.webp",
     "featured": false,
     "spicy": 2,
     "vegetarian": true,
@@ -4137,7 +4137,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Light"
     ],
-    "image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/green-peas-masala.webp",
     "featured": false,
     "spicy": 1,
     "vegetarian": true,
@@ -4203,7 +4203,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Wellness"
     ],
-    "image": "https://images.unsplash.com/photo-1645177628172-a94c1f96e6db?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/palak-paneer.webp",
     "featured": true,
     "spicy": 1,
     "vegetarian": true,
@@ -4268,7 +4268,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Showstopper"
     ],
-    "image": "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/veg-sizzler.webp",
     "featured": true,
     "spicy": 2,
     "vegetarian": true,
@@ -4331,7 +4331,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Classic"
     ],
-    "image": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/fried-rice.webp",
     "featured": false,
     "spicy": 1,
     "vegetarian": true,
@@ -4373,7 +4373,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Popular"
     ],
-    "image": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/fried-rice.webp",
     "featured": false,
     "spicy": 1,
     "vegetarian": true,
@@ -4415,7 +4415,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Savory"
     ],
-    "image": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/fried-rice.webp",
     "featured": false,
     "spicy": 1,
     "vegetarian": true,
@@ -4459,7 +4459,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Bestseller"
     ],
-    "image": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/fried-rice.webp",
     "featured": true,
     "spicy": 1,
     "vegetarian": true,
@@ -4501,7 +4501,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Crunchy"
     ],
-    "image": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/fried-rice.webp",
     "featured": false,
     "spicy": 1,
     "vegetarian": true,
@@ -4543,7 +4543,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Spicy Hit"
     ],
-    "image": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/schezwan-rice.webp",
     "featured": false,
     "spicy": 3,
     "vegetarian": true,
@@ -4588,7 +4588,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Rich Crunch"
     ],
-    "image": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/ghee-rice.webp",
     "featured": false,
     "spicy": 1,
     "vegetarian": true,
@@ -4632,7 +4632,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Bestseller"
     ],
-    "image": "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/veg-biryani.webp",
     "featured": true,
     "spicy": 2,
     "vegetarian": true,
@@ -4696,7 +4696,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
       "Chef's Pick",
       "Signature"
     ],
-    "image": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/paneer-biryani.webp",
     "featured": true,
     "spicy": 2,
     "vegetarian": true,
@@ -4758,7 +4758,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Aromatic"
     ],
-    "image": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/paneer-biryani.webp",
     "featured": false,
     "spicy": 2,
     "vegetarian": true,
@@ -4821,7 +4821,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Mild & Fragrant"
     ],
-    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/veg-pulao.webp",
     "featured": false,
     "spicy": 1,
     "vegetarian": true,
@@ -4866,7 +4866,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Classic"
     ],
-    "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/jeera-rice.webp",
     "featured": false,
     "spicy": 0,
     "vegetarian": true,
@@ -4909,7 +4909,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Comfort"
     ],
-    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/ghee-rice.webp",
     "featured": true,
     "spicy": 0,
     "vegetarian": true,
@@ -4952,7 +4952,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Loaded"
     ],
-    "image": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/fried-rice.webp",
     "featured": false,
     "spicy": 1,
     "vegetarian": true,
@@ -4994,7 +4994,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Street Classic"
     ],
-    "image": "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/veg-noodles.webp",
     "featured": false,
     "spicy": 1,
     "vegetarian": true,
@@ -5035,7 +5035,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Savory"
     ],
-    "image": "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/veg-noodles.webp",
     "featured": false,
     "spicy": 1,
     "vegetarian": true,
@@ -5079,7 +5079,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Popular"
     ],
-    "image": "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/veg-noodles.webp",
     "featured": false,
     "spicy": 1,
     "vegetarian": true,
@@ -5121,7 +5121,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Crunchy"
     ],
-    "image": "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/veg-noodles.webp",
     "featured": false,
     "spicy": 1,
     "vegetarian": true,
@@ -5163,7 +5163,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Spicy Hit"
     ],
-    "image": "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/schezwan-noodles.webp",
     "featured": false,
     "spicy": 3,
     "vegetarian": true,
@@ -5208,7 +5208,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "24/7 Classic"
     ],
-    "image": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/masala-chai.webp",
     "featured": false,
     "spicy": 0,
     "vegetarian": true,
@@ -5252,7 +5252,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
       "Bestseller",
       "24/7"
     ],
-    "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/filter-coffee.webp",
     "featured": true,
     "spicy": 0,
     "vegetarian": true,
@@ -5293,7 +5293,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Wholesome"
     ],
-    "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/warm-milk.webp",
     "featured": false,
     "spicy": 0,
     "vegetarian": true,
@@ -5332,7 +5332,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Wellness"
     ],
-    "image": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/green-tea.webp",
     "featured": false,
     "spicy": 0,
     "vegetarian": true,
@@ -5372,7 +5372,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Refreshing"
     ],
-    "image": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/lemon-tea.webp",
     "featured": false,
     "spicy": 0,
     "vegetarian": true,
@@ -5412,7 +5412,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Bold"
     ],
-    "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/black-coffee.webp",
     "featured": false,
     "spicy": 0,
     "vegetarian": true,
@@ -5452,7 +5452,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Comfort"
     ],
-    "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/boost-coffee.webp",
     "featured": false,
     "spicy": 0,
     "vegetarian": true,
@@ -5491,7 +5491,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Chilled"
     ],
-    "image": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/lemon-juice.webp",
     "featured": false,
     "spicy": 0,
     "vegetarian": true,
@@ -5530,7 +5530,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Summer Hit"
     ],
-    "image": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/watermelon-juice.webp",
     "featured": false,
     "spicy": 0,
     "vegetarian": true,
@@ -5569,7 +5569,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Pure Fruit"
     ],
-    "image": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/mosambi-juice.webp",
     "featured": false,
     "spicy": 0,
     "vegetarian": true,
@@ -5608,7 +5608,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Vitamin C"
     ],
-    "image": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/orange-juice.webp",
     "featured": false,
     "spicy": 0,
     "vegetarian": true,
@@ -5647,7 +5647,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Tropical"
     ],
-    "image": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/pineapple-juice.webp",
     "featured": false,
     "spicy": 0,
     "vegetarian": true,
@@ -5687,7 +5687,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
       "Bestseller",
       "Pure"
     ],
-    "image": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/pomegranate-juice.webp",
     "featured": true,
     "spicy": 0,
     "vegetarian": true,
@@ -5727,7 +5727,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Creamy"
     ],
-    "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/sapota-juice.webp",
     "featured": false,
     "spicy": 0,
     "vegetarian": true,
@@ -5768,7 +5768,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Refreshing"
     ],
-    "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/lassi.webp",
     "featured": true,
     "spicy": 0,
     "vegetarian": true,
@@ -5812,7 +5812,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Eggless"
     ],
-    "image": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/vanilla-ice-cream.webp",
     "featured": false,
     "spicy": 0,
     "vegetarian": true,
@@ -5865,7 +5865,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Popular"
     ],
-    "image": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/butterscotch-ice-cream.webp",
     "featured": true,
     "spicy": 0,
     "vegetarian": true,
@@ -5919,7 +5919,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Fruity"
     ],
-    "image": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/blackcurrant-ice-cream.webp",
     "featured": false,
     "spicy": 0,
     "vegetarian": true,
@@ -5972,7 +5972,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Eggless"
     ],
-    "image": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/strawberry-ice-cream.webp",
     "featured": false,
     "spicy": 0,
     "vegetarian": true,
@@ -6025,7 +6025,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Seasonal Hit"
     ],
-    "image": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/mango-ice-cream.webp",
     "featured": true,
     "spicy": 0,
     "vegetarian": true,
@@ -6078,7 +6078,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Kids Hit"
     ],
-    "image": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/chocolate-ice-cream.webp",
     "featured": true,
     "spicy": 0,
     "vegetarian": true,
@@ -6131,7 +6131,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
     "tags": [
       "Royal Scoop"
     ],
-    "image": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=80",
+    "image": "/images/dishes/pista-ice-cream.webp",
     "featured": true,
     "spicy": 0,
     "vegetarian": true,
