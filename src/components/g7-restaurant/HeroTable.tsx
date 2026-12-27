@@ -18,14 +18,14 @@ interface HeroTableProps {
  * 8 clickable real dish plates + 4 floating botanical/cutlery garnishes.
  */
 const DISH_SLOTS = [
-  { key: 'biryani',  match: 'biryani',  x: 31, y: 30, w: 30, r: -8,  z: 1.0, spin: 14,  d: 0.05 },
-  { key: 'gongura',  match: 'lamb',     x: 78, y: 18, w: 24, r: 14,  z: 0.7, spin: -18, d: 0.18 },
-  { key: 'dosa',     match: 'dosa',     x: 63, y: 58, w: 33, r: -16, z: 0.9, spin: 10,  d: 0.30 },
-  { key: 'idli',     match: 'idli',     x: 28, y: 80, w: 26, r: 8,   z: 0.8, spin: -12, d: 0.42 },
-  { key: 'dal',      match: 'dal g7',   x: 93, y: 80, w: 24, r: -6,  z: 0.6, spin: 16,  d: 0.54 },
-  { key: 'coffee',   match: 'kaapi',    x: 56, y: 22, w: 14, r: 0,   z: 1.2, spin: 24,  d: 0.64 },
-  { key: 'rasmalai', match: 'rasmalai', x: 52, y: 90, w: 15, r: 10,  z: 1.1, spin: -20, d: 0.74 },
-  { key: 'chutney',  match: 'mezze',    x: 19, y: 56, w: 14, r: 0,   z: 0.9, spin: 12,  d: 0.82 },
+  { key: 'biryani',  match: 'paneer biryani',       x: 31, y: 30, w: 30, r: -8,  z: 1.0, spin: 14,  d: 0.05 },
+  { key: 'thali',    match: 'g7 spl. thali',        x: 78, y: 18, w: 24, r: 14,  z: 0.7, spin: -18, d: 0.18 },
+  { key: 'dosa',     match: 'ghee karam dosa',      x: 63, y: 58, w: 33, r: -16, z: 0.9, spin: 10,  d: 0.30 },
+  { key: 'idli',     match: 'idly (1) + vada',      x: 28, y: 80, w: 26, r: 8,   z: 0.8, spin: -12, d: 0.42 },
+  { key: 'paneer',   match: 'paneer butter masala', x: 93, y: 80, w: 24, r: -6,  z: 0.6, spin: 16,  d: 0.54 },
+  { key: 'coffee',   match: 'coffee',               x: 56, y: 22, w: 14, r: 0,   z: 1.2, spin: 24,  d: 0.64 },
+  { key: 'pista',    match: 'pista ice cream',      x: 52, y: 90, w: 15, r: 10,  z: 1.1, spin: -20, d: 0.74 },
+  { key: 'gobi',     match: 'gobi manchurian',      x: 19, y: 56, w: 14, r: 0,   z: 0.9, spin: 12,  d: 0.82 },
 ];
 
 export function HeroTable({
@@ -131,7 +131,7 @@ export function HeroTable({
       {/* Left Editorial Column — exact Asha .h3-text proportions */}
       <div className="gr-h3-text">
         <p className="gr-h3-kicker">
-          Heirloom Indian Dining · Yerpedu, Tirupati
+          100% Pure Veg · Taste | Trust | Purity
         </p>
 
         <h1 className="gr-h3-title">
@@ -141,7 +141,7 @@ export function HeroTable({
         </h1>
 
         <p className="gr-h3-lede">
-          Dum biryani sealed and slow-cooked, dosas off a hot tawa, Andhra curries with fresh gongura &amp; Guntur spice. Recipes carried across South India, cooked fresh here every day in pure A2 ghee.
+          Taste, trust &amp; purity in every bowl. Crispy ghee karam dosas, royal paneer curries, wholesome South &amp; North Indian thalis, biryanis, wok noodles, and 24/7 coffee &amp; juices.
         </p>
 
         <div className="gr-h3-ctas">

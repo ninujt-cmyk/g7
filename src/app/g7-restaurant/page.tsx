@@ -159,7 +159,8 @@ export default function G7RestaurantPage() {
 
   const spotlightDish = useMemo(
     () =>
-      menuItems.find((m) => m.name.toLowerCase().includes('rayalaseema')) ||
+      menuItems.find((m) => m.name.toLowerCase().includes('ghee karam dosa')) ||
+      menuItems.find((m) => m.name.toLowerCase().includes('paneer 65')) ||
       menuItems.find((m) => m.spicy >= 2) ||
       menuItems[0],
     [menuItems]
@@ -173,10 +174,10 @@ export default function G7RestaurantPage() {
   const pantryItems = useMemo(() => {
     const preferred = menuItems.filter(
       (m) =>
-        m.course === 'box' ||
-        m.name.toLowerCase().includes('kaapi') ||
-        m.name.toLowerCase().includes('ghee') ||
-        m.name.toLowerCase().includes('rasmalai')
+        m.name.toLowerCase().includes('g7 spl.') ||
+        m.name.toLowerCase().includes('mini tiffin') ||
+        m.name.toLowerCase().includes('kaju paneer') ||
+        m.name.toLowerCase().includes('pomegranate')
     );
     return preferred.length >= 4 ? preferred : menuItems.slice(0, 4);
   }, [menuItems]);
@@ -271,8 +272,8 @@ export default function G7RestaurantPage() {
     } else {
       setVegOnly(false);
       setJainOnly(false);
-      setActiveCategorySheet('Desserts');
-      setChefMessage('Save room for Saffron Rose Rasmalai Tres Leches!');
+      setActiveCategorySheet('Ice Cream');
+      setChefMessage('Save room for our 100% eggless Pista & Mango Ice Creams!');
     }
   };
 
@@ -328,7 +329,7 @@ export default function G7RestaurantPage() {
         <div className="bg-[#faf8f4] border-b border-[#ebe6dc] text-[#4b4840] text-[11px] px-4 sm:px-8 h-8 flex items-center justify-between">
           <span className="inline-flex items-center gap-2 font-medium">
             <span className="w-1.5 h-1.5 rounded-full bg-[#1f8a4c] animate-pulse" />
-            Open now · Lotus Kitchen 24/7 · Merlapaka Toll Plaza
+            100% Pure Veg · Taste | Trust | Purity · Beverages 24/7
           </span>
           <a
             href="tel:+919491708080"
@@ -359,7 +360,7 @@ export default function G7RestaurantPage() {
                   G7 Restaurant
                 </p>
                 <p className="text-[9px] uppercase tracking-[0.22em] text-[#96681f] font-semibold mt-0.5">
-                  Every Plate From Home
+                  Pure Veg · In Every Bowl
                 </p>
               </div>
             </a>
@@ -541,7 +542,7 @@ export default function G7RestaurantPage() {
               <Input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={`Search all ${menuItems.length} dishes: dosa, biryani, vegan…`}
+                placeholder={`Search all ${menuItems.length} pure veg dishes: dosa, paneer, thali…`}
                 className="pl-11 pr-10 h-12 rounded-full bg-[#f6f2ea] border-[#ebe6dc] focus-visible:ring-[#bf8d30] text-sm"
               />
               {searchQuery && (

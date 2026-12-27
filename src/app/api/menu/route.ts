@@ -70,7 +70,11 @@ export async function GET(request: NextRequest) {
     });
 
     if (rows.length > 0 || (await db.menuItem.count()) > 0) {
-      let items = rows.map((row) => mapMenuItem(row, row.restaurant?.name));
+      const ingByName = new Map(FALLBACK_MENU_ITEMS.map((f) => [f.name.toLowerCase(), f.ingredientKeys]));
+      let items: MenuItemDTO[] = rows.map((row) => {
+        const dto = mapMenuItem(row, row.restaurant?.name);
+        return { ...dto, ingredientKeys: ingByName.get(dto.name.toLowerCase()) };
+      });
       if (query) {
         items = filterMenuItems(items, {
           restaurantId: null,

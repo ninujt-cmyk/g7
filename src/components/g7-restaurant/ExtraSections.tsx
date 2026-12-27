@@ -101,7 +101,7 @@ export function SpotlightSection({
             This week’s spotlight
           </p>
           <h2 className="gr-serif text-4xl sm:text-6xl font-medium text-white leading-[0.98]">
-            {dish?.name || 'Rayalaseema Royal Lamb Chops'}
+            {dish?.name || 'Ghee Karam Dosa'}
           </h2>
           <p className="text-sm sm:text-base text-[#f6f2ea]/82 leading-relaxed">
             {dish?.description ||
@@ -1006,7 +1006,7 @@ export function RestaurantWordmarkFooter() {
               </div>
             </div>
             <p className="text-xs leading-relaxed">
-              Heirloom Rayalaseema, Satvik Temple Cuisine &amp; Royal Indian fine dining in Srikalahasti, AP.
+              100% Pure Veg · Taste | Trust | Purity — In Every Bowl. Srikalahasti, Tirupati Corridor.
             </p>
           </div>
           <div className="space-y-2">

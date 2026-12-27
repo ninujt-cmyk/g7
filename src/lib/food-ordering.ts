@@ -59,6 +59,7 @@ export interface MenuItemDTO {
   variants: DishVariant[];
   addons: DishAddon[];
   pairings: string[];
+  ingredientKeys?: string[];
   orderable: boolean;
   available: boolean;
   sortOrder: number;
@@ -516,6 +517,7 @@ export function mapMenuItem(row: any, restaurantName = ''): MenuItemDTO {
     variants: parseJsonSafe<DishVariant[]>(row.variants, []),
     addons: parseJsonSafe<DishAddon[]>(row.addons, []),
     pairings: parseJsonSafe<string[]>(row.pairings, []),
+    ingredientKeys: Array.isArray(row.ingredientKeys) ? row.ingredientKeys : undefined,
     orderable: row.orderable !== undefined ? Boolean(row.orderable) : true,
     available: row.available !== undefined ? Boolean(row.available) : true,
     sortOrder: row.sortOrder || 0,

@@ -14,72 +14,10 @@ import {
 import { cn } from '@/lib/utils';
 import { useFoodCartStore } from '@/store/foodCartStore';
 import { toast } from '@/hooks/use-toast';
-
-interface IngredientInfo {
-  id: string;
-  label: string;
-  color: string;
-  accent: string;
-  note: string;
-  emoji: string;
-}
-
-const INGREDIENT_BANK: Record<string, IngredientInfo> = {
-  batter:   { id: 'batter',   label: 'Fermented Batter', color: '#f3f1ea', accent: '#c9c2b2', note: 'Heirloom rice and urad dal soaked & stone-ground, naturally fermented overnight for crisp edges and soft lift.', emoji: '🥣' },
-  ghee:     { id: 'ghee',     label: 'A2 Desi Ghee',     color: '#f8e6b6', accent: '#e2a11b', note: 'Small-batch bilona cow ghee from Rayalaseema farms — nutty, golden, and rich in warm aroma.', emoji: '🧈' },
-  podi:     { id: 'podi',     label: 'Curry-Leaf Podi',  color: '#6b7d39', accent: '#3d5220', note: 'Stone-roasted lentils, wild Srikalahasti curry leaves, and mild red spice — pure umami dust.', emoji: '🌿' },
-  chilli:   { id: 'chilli',   label: 'Guntur Chilli',    color: '#fbe6e1', accent: '#b8382b', note: 'Sun-cured Andhra Sannam chilies prized for vibrant warmth and a sweet berry-like finish.', emoji: '🌶️' },
-  turmeric: { id: 'turmeric', label: 'Turmeric',         color: '#fff0b8', accent: '#e2a11b', note: 'Freshly ground golden rhizome bringing earthy brightness and natural healing warmth.', emoji: '✨' },
-  mustard:  { id: 'mustard',  label: 'Mustard Seeds',    color: '#ede7da', accent: '#4f4030', note: 'Popped hot in ghee at the start of every tadka to release crisp, nutty depth.', emoji: '⚫' },
-  curry:    { id: 'curry',    label: 'Curry Leaves',     color: '#e2efd6', accent: '#4c7a2b', note: 'Fresh citrusy sprigs plucked daily — unmistakable perfume of every South Indian kitchen.', emoji: '🍃' },
-  saffron:  { id: 'saffron',  label: 'Kashmiri Saffron', color: '#fff3e6', accent: '#e07b25', note: 'Hand-picked Pampore gold threads steeped in warm milk for luminous floral richness.', emoji: '🌼' },
-  basmati:  { id: 'basmati',  label: 'Aged Basmati',     color: '#faf6ee', accent: '#c9b896', note: 'Two-year aged long-grain rice that steams feathery-light inside dough-sealed dum handis.', emoji: '🍚' },
-  cardamom: { id: 'cardamom', label: 'Green Cardamom',   color: '#eef0e2', accent: '#8a9f4a', note: 'Fragrant Idukki pods lending delicate eucalyptus sweetness to biryanis, kaapi & desserts.', emoji: '🫛' },
-  rose:     { id: 'rose',     label: 'Kannauj Rose',     color: '#fbeaf0', accent: '#b5566a', note: 'Hydro-distilled damask rose petals for delicate perfume without artificial syrup.', emoji: '🌹' },
-  coffee:   { id: 'coffee',   label: 'Chikmagalur Roast',color: '#efe6dc', accent: '#5a3a22', note: 'Single-estate shade-grown arabica slow-dripped through traditional brass filters.', emoji: '☕' },
-  onion:    { id: 'onion',    label: 'Caramel Shallots', color: '#f6e9ec', accent: '#8a4a6e', note: 'Sweet local shallots browned slowly for silky body and crisp golden birista garnish.', emoji: '🧅' },
-  tamarind: { id: 'tamarind', label: 'Aged Tamarind',    color: '#efe2d8', accent: '#6e3d22', note: 'Tangy orchard pulp giving Andhra curries and pulihora their signature bright finish.', emoji: '🫙' },
-  garlic:   { id: 'garlic',   label: 'Roasted Garlic',   color: '#f7f3eb', accent: '#b9b096', note: 'Slow-toasted cloves mellowed into sweet buttery warmth for bold marinades and naan.', emoji: '🧄' },
-  coconut:  { id: 'coconut',  label: 'Fresh Coconut',    color: '#f6f7f2', accent: '#9cc58e', note: 'Grated daily for cool, velvety chutneys that balance Guntur chilli heat effortlessly.', emoji: '🥥' },
-  nuts:     { id: 'nuts',     label: 'Toasted Cashews',  color: '#fbf3e4', accent: '#c99a45', note: 'Lightly roasted Andhra cashews & pistachios bringing creamy crunch and royal sheen.', emoji: '🥜' },
-  herb:     { id: 'herb',     label: 'Mint & Coriander', color: '#e6f2e2', accent: '#2f7a32', note: 'Garden-fresh cooling herbs folded into layers of biryani, raita, and marinades.', emoji: '🌱' },
-  cocoa:    { id: 'cocoa',    label: '70% Dark Cocoa',   color: '#ebe2dc', accent: '#4a2e22', note: 'Single-origin bittersweet couverture baked just until the center flows molten.', emoji: '🍫' },
-  pepper:   { id: 'pepper',   label: 'Tellicherry Pepper',color: '#ecebe6', accent: '#3d3b33', note: 'Late-harvest Malabar berries cracked coarse for bright, piney spice heat.', emoji: '🫚' },
-};
-
-function getDishIngredients(item: MenuItemDTO): IngredientInfo[] {
-  const txt = `${item.name} ${item.description} ${item.category}`.toLowerCase();
-  const picks: string[] = [];
-
-  if (txt.includes('dosa') || txt.includes('idli')) {
-    picks.push('batter', 'ghee', 'podi', 'coconut', 'mustard', 'curry');
-  } else if (txt.includes('biryani')) {
-    picks.push('basmati', 'saffron', 'onion', 'herb', 'cardamom', 'ghee');
-  } else if (txt.includes('lamb') || txt.includes('nihari') || txt.includes('prawn') || txt.includes('chicken')) {
-    picks.push('chilli', 'garlic', 'turmeric', 'pepper', 'curry', 'ghee');
-  } else if (txt.includes('satvik') || txt.includes('thali')) {
-    picks.push('ghee', 'tamarind', 'curry', 'coconut', 'mustard', 'nuts');
-  } else if (txt.includes('kaapi') || txt.includes('coffee')) {
-    picks.push('coffee', 'cardamom', 'ghee', 'coconut');
-  } else if (txt.includes('rasmalai') || txt.includes('lassi')) {
-    picks.push('saffron', 'rose', 'cardamom', 'nuts', 'ghee');
-  } else if (txt.includes('chocolate') || txt.includes('fondant')) {
-    picks.push('cocoa', 'nuts', 'coffee', 'cardamom');
-  } else if (txt.includes('dal') || txt.includes('paneer') || txt.includes('galouti')) {
-    picks.push('ghee', 'turmeric', 'chilli', 'cardamom', 'nuts', 'herb');
-  } else if (txt.includes('naan') || txt.includes('bread')) {
-    picks.push('garlic', 'ghee', 'herb', 'mustard');
-  } else if (txt.includes('mezze') || txt.includes('quinoa') || txt.includes('burrata')) {
-    picks.push('herb', 'pepper', 'garlic', 'nuts', 'turmeric');
-  } else {
-    picks.push('turmeric', 'chilli', 'curry', 'mustard', 'ghee', 'herb');
-  }
-
-  return picks
-    .slice(0, 6)
-    .map((k) => INGREDIENT_BANK[k])
-    .filter(Boolean);
-}
+import {
+  resolveDishIngredients,
+  type IngredientAsset,
+} from '@/lib/ingredient-resolver';
 
 function getOriginLabel(item: MenuItemDTO): string {
   const t = `${item.name} ${item.description}`.toLowerCase();
@@ -87,7 +25,7 @@ function getOriginLabel(item: MenuItemDTO): string {
   if (t.includes('nellore')) return 'NELLORE COAST · ANDHRA';
   if (t.includes('tirupati') || t.includes('srikalahasti') || t.includes('satvik')) return 'SRIKALAHASTI · TIRUPATI';
   if (t.includes('kumbakonam')) return 'KUMBAKONAM · TAMIL NADU';
-  if (t.includes('biryani') || t.includes('nihari')) return 'HYDERABAD & DECCAN';
+  if (t.includes('biryani') || t.includes('pulao')) return 'HYDERABAD & DECCAN';
   if (t.includes('galouti') || t.includes('dal g7')) return 'LUCKNOW & AWADH';
   if (t.includes('saffron') || t.includes('rasmalai')) return 'KASHMIR & ROYAL INDIA';
   if (t.includes('harissa') || t.includes('mezze') || t.includes('burrata') || t.includes('risotto')) return 'GLOBAL GRILL & CAFE';
@@ -96,12 +34,12 @@ function getOriginLabel(item: MenuItemDTO): string {
 
 function getNewToItCopy(item: MenuItemDTO): string {
   const t = `${item.name}`.toLowerCase();
-  if (t.includes('dosa')) return 'A golden, paper-crisp rice-and-lentil crepe finished in pure A2 ghee and dusted with aromatic spiced lentil podi.';
+  if (t.includes('dosa')) return 'A golden, paper-crisp rice-and-lentil crepe cooked hot on a cast-iron tawa, served with fresh chutney and sambar.';
   if (t.includes('biryani')) return 'Fragrant aged basmati layered with marinated herbs, saffron milk, and slow-steamed beneath a flaky sealed crust.';
   if (t.includes('satvik') || t.includes('thali')) return 'A wholesome, balanced South Indian feast platter prepared strictly without onion or garlic — bright, soothing, and pure.';
-  if (t.includes('lamb')) return 'Succulent bone-in lamb chops rubbed with smoky Guntur spices and flame-seared in a traditional clay tandoor.';
+  if (t.includes('paneer 65') || t.includes('gobi 65')) return 'Crisp golden South Indian bites tossed hot with Guntur red chilli, curry leaves, and zesty lemon.';
   if (t.includes('dal')) return 'Creamy whole black lentils simmered overnight on gentle embers and finished with white butter and warm tomato.';
-  if (t.includes('rasmalai')) return 'Pillowy milk-cheese dumplings soaked in chilled saffron rabri with crushed pistachio and delicate rose perfume.';
+  if (t.includes('ice cream')) return 'Rich, velvety 100% eggless cream scoop churned smooth for pure nostalgic delight.';
   if (t.includes('kaapi')) return 'South India’s iconic brass-filter coffee decoction poured high with frothy organic A2 farm milk.';
   return item.description;
 }
@@ -129,7 +67,7 @@ export function G7DishSheet({
 }: G7DishSheetProps) {
   const addItem = useFoodCartStore((s) => s.addItem);
 
-  const [activeIngr, setActiveIngr] = useState<IngredientInfo | null>(null);
+  const [activeIngr, setActiveIngr] = useState<IngredientAsset | null>(null);
   const [selectedVariant, setSelectedVariant] = useState<DishVariant | null>(null);
   const [selectedAddons, setSelectedAddons] = useState<SelectedAddon[]>([]);
   const [spiceLevel, setSpiceLevel] = useState<'Mild' | 'Medium' | 'Guntur Fiery'>('Medium');
@@ -163,7 +101,7 @@ export function G7DishSheet({
     };
   }, [open, onOpenChange]);
 
-  const ingredients = useMemo(() => (item ? getDishIngredients(item) : []), [item]);
+  const ingredients = useMemo(() => (item ? resolveDishIngredients(item, 6) : []), [item]);
 
   const pairingDishes = useMemo(() => {
     if (!item) return [];
@@ -265,10 +203,10 @@ export function G7DishSheet({
                 >
                   {ingredients.map((ing, i) => {
                     const isDown = i % 2 === 1;
-                    const isOn = activeIngr?.id === ing.id;
+                    const isOn = activeIngr?.key === ing.key;
                     return (
                       <button
-                        key={ing.id}
+                        key={ing.key}
                         type="button"
                         onClick={() => setActiveIngr(isOn ? null : ing)}
                         className={cn(
@@ -287,7 +225,7 @@ export function G7DishSheet({
                               : 'text-[#3a3a33] group-hover:text-[#173212]'
                           )}
                         >
-                          {ing.label}
+                          {ing.name}
                         </motion.span>
 
                         <motion.span
@@ -317,12 +255,15 @@ export function G7DishSheet({
                             damping: 20,
                           }}
                           style={{
-                            backgroundColor: ing.color,
                             borderColor: isOn ? '#173212' : ing.accent,
                           }}
-                          className="w-11 h-11 sm:w-12 sm:h-12 rounded-full border-2 flex items-center justify-center text-lg sm:text-xl shadow-[5px_7px_10px_-3px_rgba(0,0,0,0.22)] shrink-0"
+                          className="w-12 h-12 sm:w-[54px] sm:h-[54px] rounded-full border-2 overflow-hidden bg-white shadow-[5px_8px_12px_-4px_rgba(0,0,0,0.28)] shrink-0 p-[2px]"
                         >
-                          <span aria-hidden="true">{ing.emoji}</span>
+                          <img
+                            src={ing.image}
+                            alt={ing.name}
+                            className="w-full h-full object-cover rounded-full"
+                          />
                         </motion.span>
                       </button>
                     );
@@ -332,7 +273,7 @@ export function G7DishSheet({
                 {/* Interactive Ingredient Explanation Box (.ingr-note) */}
                 <AnimatePresence mode="wait">
                   <motion.div
-                    key={activeIngr?.id || 'hint'}
+                    key={activeIngr?.key || 'hint'}
                     initial={{ opacity: 0, y: 4 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -4 }}
@@ -341,7 +282,7 @@ export function G7DishSheet({
                   >
                     {activeIngr ? (
                       <>
-                        <b className="text-[#173212]">{activeIngr.label}:</b>{' '}
+                        <b className="text-[#173212]">{activeIngr.name}:</b>{' '}
                         {activeIngr.note}
                       </>
                     ) : (
@@ -380,11 +321,9 @@ export function G7DishSheet({
                   <span className="gr-serif text-2xl font-semibold text-[#173212]">
                     {formatINR(item.price)}
                   </span>
-                  {item.isVeg && (
-                    <span className="text-[10px] font-bold uppercase tracking-[0.12em] px-2.5 py-0.5 rounded bg-[#1f8a4c] text-white">
-                      VEG
-                    </span>
-                  )}
+                  <span className="text-[10px] font-bold uppercase tracking-[0.12em] px-2.5 py-0.5 rounded bg-[#1f8a4c] text-white">
+                    PURE VEG
+                  </span>
                   {item.isJainAvailable && (
                     <span className="text-[10px] font-bold uppercase tracking-[0.12em] px-2.5 py-0.5 rounded bg-[#eef6e8] text-[#173212] border border-[#cfe3c6]">
                       SATVIK / JAIN

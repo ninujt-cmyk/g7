@@ -93,7 +93,7 @@ export function G7RestaurantIntro() {
             />
 
             <p className="text-[11px] font-semibold tracking-[0.38em] uppercase text-[#173212]/75 mb-2">
-              G7 Hotels Presents
+              100% Pure Vegetarian
             </p>
             <h2
               className="text-4xl sm:text-6xl font-medium tracking-tight text-[#173212] leading-none mb-6"
@@ -126,7 +126,7 @@ export function G7RestaurantIntro() {
             </div>
 
             <p className="mt-6 text-[10px] tracking-[0.26em] uppercase text-[#173212]/65">
-              Every plate, from its own home
+              Pure Veg · Taste | Trust | Purity
             </p>
           </motion.div>
 

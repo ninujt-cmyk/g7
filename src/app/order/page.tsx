@@ -279,7 +279,7 @@ function OrderOnlineContent() {
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-g7-gold/15 border border-g7-gold/40 text-g7-gold text-xs uppercase tracking-[0.2em] font-semibold mb-5"
             >
               <Sparkles className="w-3.5 h-3.5" />
-              G7 Culinary · Direct Ordering
+              100% Pure Veg · Direct Ordering
             </motion.div>
 
             <motion.h1
@@ -508,7 +508,7 @@ function OrderOnlineContent() {
               <Input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search biryani, dosa, Satvik, lamb chops..."
+                placeholder="Search dosa, paneer, thali, biryani, coffee..."
                 className="pl-10 pr-9 h-10 rounded-full bg-white border-g7-gold/30 focus-visible:ring-g7-gold text-sm"
               />
               {searchQuery && (

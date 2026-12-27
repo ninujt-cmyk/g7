@@ -1,0 +1,378 @@
+{
+  "batter": {
+    "key": "batter",
+    "name": "Fermented Batter",
+    "note": "Heirloom rice and urad dal stone-ground and naturally fermented overnight for crisp edges.",
+    "image": "/images/ingredients/batter.webp",
+    "accent": "#c9c2b2",
+    "jainSafe": true
+  },
+  "rice": {
+    "key": "rice",
+    "name": "Basmati Rice",
+    "note": "Long-grain fragrant rice steamed fluffy for biryanis, pulao, and temple thalis.",
+    "image": "/images/ingredients/rice.webp",
+    "accent": "#c9b896",
+    "jainSafe": true
+  },
+  "babycorn": {
+    "key": "babycorn",
+    "name": "Baby Corn",
+    "note": "Sweet, crunchy young corn spears wok-tossed in tangy sauces or kadai masala.",
+    "image": "/images/ingredients/babycorn.webp",
+    "accent": "#e2b866",
+    "jainSafe": true
+  },
+  "potato": {
+    "key": "potato",
+    "name": "Potato",
+    "note": "Classic yellow-fleshed potatoes mashed gently with turmeric and mustard for Masala Dosa.",
+    "image": "/images/ingredients/potato.webp",
+    "accent": "#c99a45",
+    "jainSafe": false
+  },
+  "green-chilli": {
+    "key": "green-chilli",
+    "name": "Green Chillies",
+    "note": "Fresh grassy sparkle that lifts chutneys, sambar, fried rice, and stir-fries.",
+    "image": "/images/ingredients/green-chilli.webp",
+    "accent": "#4c7a2b",
+    "jainSafe": true
+  },
+  "mustard": {
+    "key": "mustard",
+    "name": "Mustard Seeds",
+    "note": "Tiny dark seeds crackled hot in ghee at the start of South Indian tadka.",
+    "image": "/images/ingredients/mustard.webp",
+    "accent": "#4f4030",
+    "jainSafe": true
+  },
+  "curry-leaves": {
+    "key": "curry-leaves",
+    "name": "Curry Leaves",
+    "note": "Wild citrusy sprigs plucked fresh — unmistakable aroma of every G7 dish.",
+    "image": "/images/ingredients/curry-leaves.webp",
+    "accent": "#4c7a2b",
+    "jainSafe": true
+  },
+  "coriander": {
+    "key": "coriander",
+    "name": "Fresh Coriander",
+    "note": "Cooling bright leaves finished fresh over lemon coriander soup, curries, and rice.",
+    "image": "/images/ingredients/coriander.webp",
+    "accent": "#2f7a32",
+    "jainSafe": true
+  },
+  "cashew": {
+    "key": "cashew",
+    "name": "Roasted Cashews",
+    "note": "Crunchy Andhra cashews ground creamy for Kaju Masala or fried golden for pakoda.",
+    "image": "/images/ingredients/cashew.webp",
+    "accent": "#c99a45",
+    "jainSafe": true
+  },
+  "cumin": {
+    "key": "cumin",
+    "name": "Cumin Seeds",
+    "note": "Warm earthy jeera toasted in ghee for aromatic Jeera Rice and dal tadka.",
+    "image": "/images/ingredients/cumin.webp",
+    "accent": "#96681f",
+    "jainSafe": true
+  },
+  "cardamom": {
+    "key": "cardamom",
+    "name": "Green Cardamom",
+    "note": "Sweet aromatic pods enriching masala tea, biryanis, sweets, and lassi.",
+    "image": "/images/ingredients/cardamom.webp",
+    "accent": "#8a9f4a",
+    "jainSafe": true
+  },
+  "wheat": {
+    "key": "wheat",
+    "name": "Whole Wheat",
+    "note": "Freshly milled atta kneaded soft for pulkas, chapathi, poori, and layered parota.",
+    "image": "/images/ingredients/wheat.webp",
+    "accent": "#c9b896",
+    "jainSafe": true
+  },
+  "chocolate": {
+    "key": "chocolate",
+    "name": "Rich Cocoa",
+    "note": "Smooth bittersweet cocoa blended velvety for Chocolate Ice Cream.",
+    "image": "/images/ingredients/chocolate.webp",
+    "accent": "#4a2e22",
+    "jainSafe": true
+  },
+  "pistachio": {
+    "key": "pistachio",
+    "name": "Pistachio",
+    "note": "Roasted green pistachios bringing nutty richness to royal Pista Ice Cream.",
+    "image": "/images/ingredients/pistachio.webp",
+    "accent": "#8a9f4a",
+    "jainSafe": true
+  },
+  "paneer": {
+    "key": "paneer",
+    "name": "Fresh Paneer",
+    "note": "Soft, fresh cottage cheese made daily from pure milk — holds its shape in every curry.",
+    "image": "/images/ingredients/paneer.webp",
+    "accent": "#d6ccb1",
+    "jainSafe": true
+  },
+  "mushroom": {
+    "key": "mushroom",
+    "name": "Button Mushrooms",
+    "note": "Earthy, tender farm mushrooms tossed crisp with pepper, chilli, or rich masala.",
+    "image": "/images/ingredients/mushroom.webp",
+    "accent": "#a89882",
+    "jainSafe": false
+  },
+  "gobi": {
+    "key": "gobi",
+    "name": "Cauliflower",
+    "note": "Crisp garden florets golden-fried for signature Gobi 65 and Gobi Manchurian.",
+    "image": "/images/ingredients/gobi.webp",
+    "accent": "#cfd5c2",
+    "jainSafe": true
+  },
+  "onion": {
+    "key": "onion",
+    "name": "Red Onion",
+    "note": "Sweet red onions caramelized slow for biryanis, gravies, and crisp onion dosas.",
+    "image": "/images/ingredients/onion.webp",
+    "accent": "#8a4a6e",
+    "jainSafe": false
+  },
+  "tomato": {
+    "key": "tomato",
+    "name": "Ripe Tomato",
+    "note": "Juicy farm tomatoes forming the bright, tangy base of soups and royal gravies.",
+    "image": "/images/ingredients/tomato.webp",
+    "accent": "#b8382b",
+    "jainSafe": true
+  },
+  "garlic": {
+    "key": "garlic",
+    "name": "Garlic",
+    "note": "Slow-toasted golden cloves giving rich warmth to starters, breads, and stir-fries.",
+    "image": "/images/ingredients/garlic.webp",
+    "accent": "#d6ccb1",
+    "jainSafe": false
+  },
+  "ginger": {
+    "key": "ginger",
+    "name": "Fresh Ginger",
+    "note": "Bright, aromatic warmth that wakes up every soup, chutney, curry, and masala tea.",
+    "image": "/images/ingredients/ginger.webp",
+    "accent": "#c99a45",
+    "jainSafe": false
+  },
+  "red-chilli": {
+    "key": "red-chilli",
+    "name": "Guntur Red Chilli",
+    "note": "Andhra Pradesh’s prized sun-dried chilli delivering bold color and clean heat.",
+    "image": "/images/ingredients/red-chilli.webp",
+    "accent": "#b8382b",
+    "jainSafe": true
+  },
+  "turmeric": {
+    "key": "turmeric",
+    "name": "Turmeric",
+    "note": "Golden freshly ground rhizome prized for earthy warmth, color, and purity.",
+    "image": "/images/ingredients/turmeric.webp",
+    "accent": "#e2a11b",
+    "jainSafe": true
+  },
+  "coconut": {
+    "key": "coconut",
+    "name": "Fresh Coconut",
+    "note": "Grated white flesh ground fresh for velvety South Indian breakfast chutneys.",
+    "image": "/images/ingredients/coconut.webp",
+    "accent": "#9cc58e",
+    "jainSafe": true
+  },
+  "tamarind": {
+    "key": "tamarind",
+    "name": "Aged Tamarind",
+    "note": "Sweet-sour orchard pulp giving authentic tang to sambar and Andhra meals.",
+    "image": "/images/ingredients/tamarind.webp",
+    "accent": "#6e3d22",
+    "jainSafe": true
+  },
+  "ghee": {
+    "key": "ghee",
+    "name": "Pure Cow Ghee",
+    "note": "Golden clarified butter lending signature nutty richness to dosas, pongal & rice.",
+    "image": "/images/ingredients/ghee.webp",
+    "accent": "#e2a11b",
+    "jainSafe": true
+  },
+  "butter": {
+    "key": "butter",
+    "name": "Creamy Butter",
+    "note": "Smooth cultured butter folded into Paneer Butter Masala, naans, and dal.",
+    "image": "/images/ingredients/butter.webp",
+    "accent": "#e6c06e",
+    "jainSafe": true
+  },
+  "dal": {
+    "key": "dal",
+    "name": "Yellow Lentils",
+    "note": "Protein-rich split lentils simmered slow for comforting sambar, dal fry & tadka.",
+    "image": "/images/ingredients/dal.webp",
+    "accent": "#e2a11b",
+    "jainSafe": true
+  },
+  "chana": {
+    "key": "chana",
+    "name": "Chickpeas",
+    "note": "Nutty slow-braised kabuli chana pairing effortlessly with puffy Chola Poori.",
+    "image": "/images/ingredients/chana.webp",
+    "accent": "#c99a45",
+    "jainSafe": true
+  },
+  "peas": {
+    "key": "peas",
+    "name": "Green Peas",
+    "note": "Sweet plump garden peas featured in Matar Paneer, pulao, and fried rice.",
+    "image": "/images/ingredients/peas.webp",
+    "accent": "#4c7a2b",
+    "jainSafe": true
+  },
+  "spinach": {
+    "key": "spinach",
+    "name": "Fresh Spinach",
+    "note": "Vibrant iron-rich greens blanched silky for authentic emerald Palak Paneer.",
+    "image": "/images/ingredients/spinach.webp",
+    "accent": "#2f7a32",
+    "jainSafe": true
+  },
+  "pepper": {
+    "key": "pepper",
+    "name": "Black Pepper",
+    "note": "Coarsely cracked whole berries powering Pepper Mushroom and comforting pongal.",
+    "image": "/images/ingredients/pepper.webp",
+    "accent": "#3d3b33",
+    "jainSafe": true
+  },
+  "lemon": {
+    "key": "lemon",
+    "name": "Fresh Lemon",
+    "note": "Sun-ripened citrus squeezed bright over soups, juices, and crisp starters.",
+    "image": "/images/ingredients/lemon.webp",
+    "accent": "#e2b863",
+    "jainSafe": true
+  },
+  "corn": {
+    "key": "corn",
+    "name": "Sweet Corn",
+    "note": "Tender golden corn lending natural sweetness to our hearty Sweet Corn Soup.",
+    "image": "/images/ingredients/corn.webp",
+    "accent": "#e2a11b",
+    "jainSafe": true
+  },
+  "tea": {
+    "key": "tea",
+    "name": "Assam Tea Leaves",
+    "note": "Brisk, malty CTC tea leaves brewed fresh round-the-clock with farm milk.",
+    "image": "/images/ingredients/tea.webp",
+    "accent": "#6e3d22",
+    "jainSafe": true
+  },
+  "coffee": {
+    "key": "coffee",
+    "name": "Filter Coffee",
+    "note": "South Indian roasted coffee decoction served piping hot with frothy milk.",
+    "image": "/images/ingredients/coffee.webp",
+    "accent": "#5a3a22",
+    "jainSafe": true
+  },
+  "milk": {
+    "key": "milk",
+    "name": "Fresh Farm Milk",
+    "note": "Pure creamy milk used for curd, lassi, hot beverages, and rich ice creams.",
+    "image": "/images/ingredients/milk.webp",
+    "accent": "#d6ccb1",
+    "jainSafe": true
+  },
+  "mango": {
+    "key": "mango",
+    "name": "Ripe Mango",
+    "note": "Luscious tropical pulp swirled into thick, golden Mango Ice Cream.",
+    "image": "/images/ingredients/mango.webp",
+    "accent": "#e07b25",
+    "jainSafe": true
+  },
+  "pomegranate": {
+    "key": "pomegranate",
+    "name": "Pomegranate",
+    "note": "Ruby jewel arils cold-pressed fresh with zero added preservatives.",
+    "image": "/images/ingredients/pomegranate.webp",
+    "accent": "#b8382b",
+    "jainSafe": true
+  },
+  "mint": {
+    "key": "mint",
+    "name": "Garden Mint",
+    "note": "Refreshing herbal notes layered into dum biryanis, pulao, and chilled juices.",
+    "image": "/images/ingredients/mint.webp",
+    "accent": "#2f7a32",
+    "jainSafe": true
+  },
+  "orange": {
+    "key": "orange",
+    "name": "Sweet Orange",
+    "note": "Cold-pressed citrus bursting with natural vitamin C and bright aroma.",
+    "image": "/images/ingredients/orange.webp",
+    "accent": "#e07b25",
+    "jainSafe": true
+  },
+  "watermelon": {
+    "key": "watermelon",
+    "name": "Watermelon",
+    "note": "Chilled ruby summer melon pressed fresh with a hint of mint.",
+    "image": "/images/ingredients/watermelon.webp",
+    "accent": "#b8382b",
+    "jainSafe": true
+  },
+  "pineapple": {
+    "key": "pineapple",
+    "name": "Pineapple",
+    "note": "Sweet golden tropical pineapple blended smooth and refreshing.",
+    "image": "/images/ingredients/pineapple.webp",
+    "accent": "#e2a11b",
+    "jainSafe": true
+  },
+  "strawberry": {
+    "key": "strawberry",
+    "name": "Strawberry",
+    "note": "Fragrant rosy berries swirled into velvety Strawberry Ice Cream.",
+    "image": "/images/ingredients/strawberry.webp",
+    "accent": "#b5566a",
+    "jainSafe": true
+  },
+  "curd": {
+    "key": "curd",
+    "name": "Fresh Curd",
+    "note": "Cool house-set probiotic curd used for Curd Rice, Lassi, and Plain Curd.",
+    "image": "/images/ingredients/curd.webp",
+    "accent": "#d6ccb1",
+    "jainSafe": true
+  },
+  "vanilla": {
+    "key": "vanilla",
+    "name": "Vanilla Bean",
+    "note": "Aromatic Madagascar-style vanilla infused into classic creamy ice cream.",
+    "image": "/images/ingredients/vanilla.webp",
+    "accent": "#c9b896",
+    "jainSafe": true
+  },
+  "noodles": {
+    "key": "noodles",
+    "name": "Artisan Noodles",
+    "note": "Springy wheat noodles wok-tossed high-flame with crisp garden veggies.",
+    "image": "/images/ingredients/noodles.webp",
+    "accent": "#d6ccb1",
+    "jainSafe": true
+  }
+}
