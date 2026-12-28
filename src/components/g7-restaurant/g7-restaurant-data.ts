@@ -68,7 +68,7 @@ export const G7_HUB = {
   name: 'G7 Restaurant',
   sub: 'Merlapaka Toll Plaza · Srikalahasti',
   famousDish: 'G7 Spl. Dosa',
-  mapsDestination: 'G7 Hotels Merlapaka Toll Plaza Yerpedu Srikalahasti Andhra Pradesh',
+  mapsDestination: '13.699556,79.6131993',
 };
 
 export const NEARBY_PLACES: NearbyPlace[] = [

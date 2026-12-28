@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -764,12 +764,64 @@ export function TableQrModal({
 /* -------------------------------------------------------------------------- */
 /* 6. TRIVIA, STORY WITH SCRIPT MEANING CARD, REVIEWS (#trivia, #story)       */
 /* -------------------------------------------------------------------------- */
+const GOOGLE_MAPS_SHORT_URL = 'https://maps.app.goo.gl/ZTG5DtgHkzhs5imD8';
+
+interface LiveGoogleState {
+  live: boolean;
+  mapsUrl: string;
+  rating: number | null;
+  reviewCount: number | null;
+  reviews: Array<{
+    id: string;
+    authorName: string;
+    authorPhoto?: string;
+    rating: number;
+    text: string;
+    relativeTime: string;
+    googleUri?: string;
+  }>;
+}
+
+function GoogleBadgeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0" aria-hidden="true">
+      <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" />
+      <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z" />
+      <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z" />
+      <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z" />
+    </svg>
+  );
+}
+
 export function TriviaAndStorySection() {
   const [triviaIdx, setTriviaIdx] = useState(0);
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [joined, setJoined] = useState(false);
+  const [googleState, setGoogleState] = useState<LiveGoogleState>({
+    live: false,
+    mapsUrl: GOOGLE_MAPS_SHORT_URL,
+    rating: null,
+    reviewCount: null,
+    reviews: [],
+  });
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/google-reviews')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (active && data?.live) {
+          setGoogleState(data);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const fact = CULINARY_TRIVIA[triviaIdx];
+  const showingLiveGoogle = googleState.live && googleState.reviews.length > 0;
 
   return (
     <>
@@ -870,42 +922,107 @@ export function TriviaAndStorySection() {
           </div>
 
           <div id="reviews" className="space-y-8">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#96681f] mb-1">
-                  What guests say
+                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#96681f] mb-1 inline-flex items-center gap-2">
+                  <GoogleBadgeIcon />
+                  {showingLiveGoogle ? 'Verified 5-Star Google Reviews' : 'Guest Highlights · Find Us On Google Maps'}
                 </p>
                 <h3 className="gr-serif text-3xl sm:text-4xl text-[#173212] font-medium">
                   Loved by pilgrims, families &amp; gourmands.
                 </h3>
               </div>
-              <div className="flex items-center gap-1.5 text-sm font-semibold text-[#173212]">
-                <Star className="w-4 h-4 fill-[#f5c518] text-[#f5c518]" />
-                4.9 / 5 Guest Rating
+              <div className="flex flex-wrap items-center gap-2.5">
+                {showingLiveGoogle && googleState.rating && (
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#faf8f4] border border-[#e8dfc9] text-xs sm:text-sm font-bold text-[#173212]">
+                    <Star className="w-4 h-4 fill-[#f5c518] text-[#f5c518]" />
+                    {googleState.rating.toFixed(1)} / 5
+                    {googleState.reviewCount ? ` (${googleState.reviewCount} Google reviews)` : ''}
+                  </span>
+                )}
+                <a
+                  href={googleState.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#173212] hover:bg-[#2c4a2c] text-[#f5c518] text-xs font-semibold shadow-sm transition-colors"
+                >
+                  <GoogleBadgeIcon />
+                  Read All Reviews on Google
+                </a>
+                <a
+                  href={googleState.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#bf8d30]/60 bg-white hover:bg-[#fff8e1] text-[#173212] text-xs font-semibold transition-colors"
+                >
+                  <Star className="w-3.5 h-3.5 fill-[#f5c518] text-[#f5c518]" />
+                  Rate Us on Google
+                </a>
               </div>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-5">
-              {GUEST_REVIEWS.map((r) => (
-                <div
-                  key={r.name}
-                  className="rounded-[24px] bg-[#faf8f4] border border-[#ebe6dc] p-6 space-y-4"
-                >
-                  <div className="flex gap-0.5">
-                    {[...Array(r.rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-[#f5c518] text-[#f5c518]" />
-                    ))}
+            {showingLiveGoogle ? (
+              <div className="grid md:grid-cols-3 gap-5">
+                {googleState.reviews.map((r) => (
+                  <a
+                    key={r.id}
+                    href={r.googleUri || googleState.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-[24px] bg-[#faf8f4] hover:bg-white border border-[#ebe6dc] hover:border-[#bf8d30] p-6 space-y-4 transition-all shadow-sm hover:shadow-md flex flex-col justify-between"
+                  >
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <div className="flex gap-0.5">
+                          {[...Array(5)].map((_, i) => (
+                            <Star key={i} className="w-4 h-4 fill-[#f5c518] text-[#f5c518]" />
+                          ))}
+                        </div>
+                        <GoogleBadgeIcon />
+                      </div>
+                      <p className="text-sm text-[#1f1e1a] leading-relaxed">“{r.text}”</p>
+                    </div>
+                    <div className="pt-3 border-t border-[#ebe6dc] flex items-center gap-3">
+                      {r.authorPhoto && (
+                        <img
+                          src={r.authorPhoto}
+                          alt={r.authorName}
+                          loading="lazy"
+                          referrerPolicy="no-referrer"
+                          className="w-9 h-9 rounded-full object-cover shrink-0 border border-[#e8dfc9]"
+                        />
+                      )}
+                      <div className="min-w-0">
+                        <p className="font-semibold text-sm text-[#173212] truncate">{r.authorName}</p>
+                        <p className="text-xs text-[#6d6a62]">{r.relativeTime} · Verified Google</p>
+                      </div>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            ) : (
+              <div className="grid md:grid-cols-3 gap-5">
+                {GUEST_REVIEWS.map((r) => (
+                  <div
+                    key={r.name}
+                    className="rounded-[24px] bg-[#faf8f4] border border-[#ebe6dc] p-6 space-y-4"
+                  >
+                    <div className="flex gap-0.5">
+                      {[...Array(r.rating)].map((_, i) => (
+                        <Star key={i} className="w-4 h-4 fill-[#f5c518] text-[#f5c518]" />
+                      ))}
+                    </div>
+                    <p className="text-sm text-[#1f1e1a] leading-relaxed">“{r.quote}”</p>
+                    <div className="pt-2 border-t border-[#ebe6dc]">
+                      <p className="font-semibold text-sm text-[#173212]">{r.name}</p>
+                      <p className="text-xs text-[#6d6a62]">{r.tag}</p>
+                    </div>
                   </div>
-                  <p className="text-sm text-[#1f1e1a] leading-relaxed">“{r.quote}”</p>
-                  <div className="pt-2 border-t border-[#ebe6dc]">
-                    <p className="font-semibold text-sm text-[#173212]">{r.name}</p>
-                    <p className="text-xs text-[#6d6a62]">{r.tag}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
 
-            <div className="rounded-[28px] bg-[#173212] text-[#f6f2ea] p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="rounded-[28px] bg-[#173212] text-[#f6f2ea] p-6 sm:p-10 lg:pr-28 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
               <div>
                 <h3 className="gr-serif text-3xl text-white">We’d love to stay in touch.</h3>
                 <p className="text-sm text-[#f6f2ea]/75 mt-1">
@@ -1009,7 +1126,7 @@ export function VisitMapSection() {
         <div className="lg:col-span-7 relative min-h-[420px] rounded-[28px] overflow-hidden border border-[#ebe6dc] shadow-xl bg-[#f6f2ea]">
           <iframe
             title="G7 Hotels Restaurant Map"
-            src="https://maps.google.com/maps?q=Merlapaka%20Toll%20Plaza%20Yerpedu%20Srikalahasti%20Andhra%20Pradesh&t=&z=14&ie=UTF8&iwloc=&output=embed"
+            src="https://maps.google.com/maps?q=13.699556,79.6131993&t=&z=16&ie=UTF8&iwloc=&output=embed"
             className="absolute inset-0 w-full h-full border-0"
             loading="lazy"
           />
@@ -1055,7 +1172,7 @@ export function VisitMapSection() {
               </p>
             </div>
             <a
-              href="https://maps.google.com/?q=Merlapaka+Toll+Plaza+Yerpedu+Srikalahasti"
+              href="https://maps.app.goo.gl/ZTG5DtgHkzhs5imD8"
               target="_blank"
               rel="noopener noreferrer"
               className="px-4 py-2 rounded-full bg-[#173212] text-[#f3dc9f] text-xs font-semibold shrink-0 hover:bg-[#2c4a2c]"
