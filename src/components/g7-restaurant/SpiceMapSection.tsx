@@ -55,12 +55,18 @@ function PlaceIcon({ kind, className = 'w-4 h-4' }: { kind: NearbyPlace['kind'];
  * raised Abhaya Mudra blessing hand with expanding grace ripples, and lotus pedestal.
  */
 function VenkateswaraSanctum({ active }: { active: boolean }) {
+  // Exact portrait frame matching /images/venkateswara-swamy.webp (392×626 ≈ 0.626 aspect)
+  const archW = 19.4;
+  const archH = 31;
+  const x0 = -archW / 2;
+  const y0 = -15.6;
+
   return (
     <g transform="translate(18, 25)" aria-label="Lord Sri Venkateswara Swamy blessing from Tirumala">
       <defs>
-        <radialGradient id="divineAura" cx="50%" cy="46%" r="55%">
-          <stop offset="0%" stopColor="#ffe885" stopOpacity={active ? '0.68' : '0.45'} />
-          <stop offset="48%" stopColor="#f5c518" stopOpacity={active ? '0.28' : '0.16'} />
+        <radialGradient id="divineAura" cx="50%" cy="44%" r="58%">
+          <stop offset="0%" stopColor="#ffe885" stopOpacity={active ? '0.78' : '0.52'} />
+          <stop offset="46%" stopColor="#f5c518" stopOpacity={active ? '0.32' : '0.18'} />
           <stop offset="100%" stopColor="#f5c518" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="templeGold" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -68,39 +74,44 @@ function VenkateswaraSanctum({ active }: { active: boolean }) {
           <stop offset="50%" stopColor="#f2be22" />
           <stop offset="100%" stopColor="#9e6d12" />
         </linearGradient>
-        <linearGradient id="robeGold" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#f5c518" />
-          <stop offset="65%" stopColor="#c98b14" />
-          <stop offset="100%" stopColor="#6e3f07" />
-        </linearGradient>
+        <radialGradient id="aartiGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#fff6c2" stopOpacity="0.65" />
+          <stop offset="55%" stopColor="#f5b726" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="#f5b726" stopOpacity="0" />
+        </radialGradient>
+        <clipPath id="swamyArchClip">
+          <path
+            d={`M ${x0 + 0.5} ${y0 + archH - 0.6} L ${x0 + 0.5} ${y0 + 10.6} C ${x0 + 0.5} ${y0 + 3.2}, -4.6 ${y0 + 0.4}, 0 ${y0 + 0.4} C 4.6 ${y0 + 0.4}, ${-x0 - 0.5} ${y0 + 3.2}, ${-x0 - 0.5} ${y0 + 10.6} L ${-x0 - 0.5} ${y0 + archH - 0.6} Z`}
+          />
+        </clipPath>
       </defs>
 
       {/* Soft radiant divine aura pulsing warmly around Tirumala peak */}
-      <circle cx="0" cy="0" r={active ? '19' : '15.5'} fill="url(#divineAura)">
-        <animate attributeName="r" values={active ? '16.5;21.5;16.5' : '14;17.5;14'} dur="4.2s" repeatCount="indefinite" />
+      <circle cx="0" cy="-0.6" r={active ? '22.5' : '19'} fill="url(#divineAura)">
+        <animate attributeName="r" values={active ? '20;24.5;20' : '17;20.5;17'} dur="4.2s" repeatCount="indefinite" />
       </circle>
 
-      {/* Slowly rotating Prabhamandala sunburst rays */}
-      <g opacity={active ? '0.92' : '0.65'}>
+      {/* Slowly rotating Prabhamandala sunburst rays radiating behind the arch */}
+      <g opacity={active ? '0.94' : '0.68'}>
         <animateTransform
           attributeName="transform"
           type="rotate"
-          from="0 0 -1"
-          to="360 0 -1"
+          from="0 0 -1.4"
+          to="360 0 -1.4"
           dur="44s"
           repeatCount="indefinite"
         />
-        {Array.from({ length: 20 }).map((_, i) => {
-          const a = (i * 18 * Math.PI) / 180;
-          const r1 = 8.4;
-          const r2 = i % 2 === 0 ? 12.6 : 10.6;
+        {Array.from({ length: 24 }).map((_, i) => {
+          const a = (i * 15 * Math.PI) / 180;
+          const r1 = 10.6;
+          const r2 = i % 2 === 0 ? 15.8 : 13.4;
           return (
             <line
               key={i}
               x1={Math.cos(a) * r1}
-              y1={-1 + Math.sin(a) * r1}
+              y1={-1.4 + Math.sin(a) * r1}
               x2={Math.cos(a) * r2}
-              y2={-1 + Math.sin(a) * r2}
+              y2={-1.4 + Math.sin(a) * r2}
               stroke="#ffe57f"
               strokeWidth={i % 2 === 0 ? '0.52' : '0.28'}
               strokeLinecap="round"
@@ -109,155 +120,72 @@ function VenkateswaraSanctum({ active }: { active: boolean }) {
         })}
       </g>
 
-      {/* Sacred Ananda Nilayam golden temple arch (Makara Torana) */}
+      {/* Dark sanctum backdrop inside the Ananda Nilayam arch */}
       <path
-        d="M -7.4 10.5 L -7.4 -2 C -7.4 -9, 0 -12.6, 0 -12.6 C 0 -12.6, 7.4 -9, 7.4 -2 L 7.4 10.5"
-        fill="#0d1c0c"
-        fillOpacity="0.65"
-        stroke="url(#templeGold)"
-        strokeWidth="0.9"
+        d={`M ${x0} ${y0 + archH} L ${x0} ${y0 + 10.6} C ${x0} ${y0 + 2.8}, -4.9 ${y0}, 0 ${y0} C 4.9 ${y0}, ${-x0} ${y0 + 2.8}, ${-x0} ${y0 + 10.6} L ${-x0} ${y0 + archH} Z`}
+        fill="#0b0905"
       />
-      {/* Inner arch filigree line */}
+
+      {/* User's sacred Lord Sri Venkateswara Swamy golden portrait */}
+      <g clipPath="url(#swamyArchClip)">
+        <image
+          href="/images/venkateswara-swamy.webp"
+          x={x0 - 0.15}
+          y={y0 + 0.15}
+          width={archW + 0.3}
+          height={archH - 0.2}
+          preserveAspectRatio="xMidYMid slice"
+        />
+
+        {/* Warm breathing shimmer over the glowing camphor aarti flames */}
+        <circle cx="4.3" cy="9.2" r="4.6" fill="url(#aartiGlow)">
+          <animate attributeName="opacity" values="0.35;0.82;0.42;0.9;0.35" dur="2.1s" repeatCount="indefinite" />
+        </circle>
+      </g>
+
+      {/* Ornate Ananda Nilayam golden temple arch frame */}
       <path
-        d="M -6.2 10 L -6.2 -1.8 C -6.2 -7.6, 0 -10.8, 0 -10.8 C 0 -10.8, 6.2 -7.6, 6.2 -1.8 L 6.2 10"
+        d={`M ${x0} ${y0 + archH} L ${x0} ${y0 + 10.6} C ${x0} ${y0 + 2.8}, -4.9 ${y0}, 0 ${y0} C 4.9 ${y0}, ${-x0} ${y0 + 2.8}, ${-x0} ${y0 + 10.6} L ${-x0} ${y0 + archH} Z`}
         fill="none"
-        stroke="#fff2bc"
-        strokeWidth="0.25"
+        stroke="url(#templeGold)"
+        strokeWidth="0.95"
+      />
+      <path
+        d={`M ${x0 + 0.7} ${y0 + archH - 0.5} L ${x0 + 0.7} ${y0 + 10.7} C ${x0 + 0.7} ${y0 + 3.6}, -4.4 ${y0 + 0.75}, 0 ${y0 + 0.75} C 4.4 ${y0 + 0.75}, ${-x0 - 0.7} ${y0 + 3.6}, ${-x0 - 0.7} ${y0 + 10.7} L ${-x0 - 0.7} ${y0 + archH - 0.5}`}
+        fill="none"
+        stroke="#fff3b8"
+        strokeOpacity="0.65"
+        strokeWidth="0.24"
         strokeDasharray="0.9 0.7"
       />
+
       {/* Temple Kalasha (golden finial spire) atop arch */}
-      <circle cx="0" cy="-13.6" r="0.95" fill="url(#templeGold)" />
-      <path d="M 0 -15.4 L 0.55 -14.2 L -0.55 -14.2 Z" fill="#fff3b8" />
+      <circle cx="0" cy={y0 - 0.95} r="0.95" fill="url(#templeGold)" />
+      <path d={`M 0 ${y0 - 2.6} L 0.58 ${y0 - 1.45} L -0.58 ${y0 - 1.45} Z`} fill="#fff3b8" />
 
-      {/* Shankha (Sacred Conch) on left */}
-      <g transform="translate(-8.6, -2.5)">
-        <animateTransform
-          attributeName="transform"
-          type="translate"
-          values="-8.6 -2.5; -8.6 -3.3; -8.6 -2.5"
-          dur="3.6s"
-          repeatCount="indefinite"
-        />
-        <path
-          d="M 0 -2.1 C 1.3 -1.2, 1.4 0.8, 0.2 1.8 C -0.4 2.2, -1.2 1.8, -1.1 0.8 C -1 -0.3, -0.6 -1.5, 0 -2.1 Z"
-          fill="#fff9e6"
-          stroke="#bf8d30"
-          strokeWidth="0.35"
-        />
-        <path d="M -0.4 -0.5 Q 0.4 0 0.2 0.9" stroke="#bf8d30" strokeWidth="0.28" fill="none" />
-      </g>
-
-      {/* Sudarshana Chakra (Sacred Spinning Discus) on right */}
-      <g transform="translate(8.6, -2.5)">
-        <g>
-          <animateTransform
-            attributeName="transform"
-            type="rotate"
-            from="0 0 0"
-            to="360 0 0"
-            dur="7.5s"
-            repeatCount="indefinite"
-          />
-          <circle r="1.9" fill="#f5c518" fillOpacity="0.2" stroke="#ffe57f" strokeWidth="0.45" />
-          <circle r="0.6" fill="#fff8d6" />
-          {Array.from({ length: 8 }).map((_, i) => {
-            const a = (i * 45 * Math.PI) / 180;
-            return (
-              <line
-                key={i}
-                x1={Math.cos(a) * 0.7}
-                y1={Math.sin(a) * 0.7}
-                x2={Math.cos(a) * 2.4}
-                y2={Math.sin(a) * 2.4}
-                stroke="#ffe066"
-                strokeWidth="0.35"
-                strokeLinecap="round"
-              />
-            );
-          })}
-        </g>
-      </g>
-
-      {/* Reverent Lord Sri Venkateswara Swamy golden figure */}
-      {/* Shoulders & Silk Pitambaram silhouette */}
-      <path
-        d="M -3.9 9.2 L -4.1 1.6 C -4.1 -0.4, -2.5 -1.1, 0 -1.1 C 2.5 -1.1, 4.1 -0.4, 4.1 1.6 L 3.9 9.2 Z"
-        fill="url(#robeGold)"
-        stroke="#fff3b8"
-        strokeWidth="0.3"
-      />
-      {/* Sacred flower garland (Vanamala) draped gracefully */}
-      <path
-        d="M -2.7 0.1 C -2.8 5.2, 2.8 5.2, 2.7 0.1"
-        fill="none"
-        stroke="#fff4d6"
-        strokeWidth="0.58"
-        strokeLinecap="round"
-      />
-      <path
-        d="M -2.2 0.2 C -2.2 4.1, 2.2 4.1, 2.2 0.2"
-        fill="none"
-        stroke="#e07b25"
-        strokeWidth="0.36"
-        strokeDasharray="0.55 0.4"
-      />
-
-      {/* Head */}
-      <ellipse cx="0" cy="-3.2" rx="2.05" ry="2.25" fill="#17120a" stroke="url(#templeGold)" strokeWidth="0.38" />
-
-      {/* Iconic Kirita Makuta (tall golden Tirupati crown) */}
-      <path
-        d="M -1.9 -4.5 L -1.55 -6.9 L -1.15 -7.5 L -0.7 -9.2 L 0 -9.9 L 0.7 -9.2 L 1.15 -7.5 L 1.55 -6.9 L 1.9 -4.5 Z"
-        fill="url(#templeGold)"
-        stroke="#fff8d6"
-        strokeWidth="0.25"
-      />
-      <circle cx="0" cy="-7.0" r="0.38" fill="#d9462f" />
-
-      {/* Sacred Urdhva Pundra (Crisp white Tirupati Namam + vermilion Srichurnam center line) */}
-      <path
-        d="M -1.05 -4.15 C -0.95 -2.55, 0 -2.15, 0 -2.15 C 0 -2.15, 0.95 -2.55, 1.05 -4.15"
-        fill="none"
-        stroke="#ffffff"
-        strokeWidth="0.62"
-        strokeLinecap="round"
-      />
-      <line x1="0" y1="-4.1" x2="0" y2="-2.55" stroke="#d93829" strokeWidth="0.32" strokeLinecap="round" />
-
-      {/* Raised Right Blessing Hand (Abhaya Mudra) with expanding golden blessing ripples! */}
-      <g transform="translate(3.6, 2.5)">
-        <circle r="1.1" fill="#ffe066" stroke="#fff9db" strokeWidth="0.25" />
-        <circle r="0.55" fill="#ffffff" />
-        <circle r="1.5" fill="none" stroke="#ffe57f" strokeWidth="0.35">
-          <animate attributeName="r" values="1.2;4.8;1.2" dur="2.6s" repeatCount="indefinite" />
-          <animate attributeName="stroke-opacity" values="0.9;0;0.9" dur="2.6s" repeatCount="indefinite" />
+      {/* Expanding golden blessing ripples radiating softly from Abhaya Mudra hand */}
+      <g transform="translate(-2.0, 1.3)" pointerEvents="none">
+        <circle r="1.4" fill="none" stroke="#ffe57f" strokeWidth="0.34">
+          <animate attributeName="r" values="1.2;5.8;1.2" dur="2.8s" repeatCount="indefinite" />
+          <animate attributeName="stroke-opacity" values="0.88;0;0.88" dur="2.8s" repeatCount="indefinite" />
         </circle>
-        <circle r="1.5" fill="none" stroke="#fff8d6" strokeWidth="0.25">
-          <animate attributeName="r" values="1.2;6.4;1.2" dur="2.6s" begin="1.1s" repeatCount="indefinite" />
-          <animate attributeName="stroke-opacity" values="0.7;0;0.7" dur="2.6s" begin="1.1s" repeatCount="indefinite" />
+        <circle r="1.4" fill="none" stroke="#fff8d6" strokeWidth="0.24">
+          <animate attributeName="r" values="1.2;7.6;1.2" dur="2.8s" begin="1.15s" repeatCount="indefinite" />
+          <animate attributeName="stroke-opacity" values="0.65;0;0.65" dur="2.8s" begin="1.15s" repeatCount="indefinite" />
         </circle>
       </g>
 
-      {/* Left hand gracefully resting (Varada / Kati Hasta) */}
-      <circle cx="-3.6" cy="5.0" r="0.85" fill="#f5c518" stroke="#fff3b8" strokeWidth="0.22" />
+      {/* Sacred golden pedestal bar resting cleanly on Tirumala Hills */}
+      <rect x={x0 - 1.0} y={y0 + archH - 0.35} width={archW + 2.0} height="1.55" rx="0.75" fill="#173212" stroke="url(#templeGold)" strokeWidth="0.5" />
 
-      {/* Sacred Lotus Pedestal (Padma Peetha) resting cleanly on the hills */}
-      <path
-        d="M -6.2 10.6 Q -3.1 8.5, 0 10.6 Q 3.1 8.5, 6.2 10.6 Q 0 12.6, -6.2 10.6 Z"
-        fill="url(#templeGold)"
-        stroke="#fff3b8"
-        strokeWidth="0.28"
-      />
-      <rect x="-7.6" y="10.8" width="15.2" height="1.5" rx="0.75" fill="#173212" stroke="url(#templeGold)" strokeWidth="0.45" />
-
-      {/* Reverent label right above crown */}
+      {/* Reverent label right above the temple Kalasha */}
       <text
         x="0"
-        y="-16.8"
+        y={y0 - 3.9}
         textAnchor="middle"
-        fontSize="2.25"
+        fontSize="1.9"
         fontWeight="700"
-        letterSpacing="0.22"
+        letterSpacing="0.14"
         fill="#ffe885"
       >
         SRI VENKATESWARA SWAMY
@@ -778,7 +706,7 @@ export function SpiceMapSection({
                 );
               })}
 
-              {/* Non-Overlapping Floating Active Route HUD (top-center-right open sky!) */}
+              {/* Non-Overlapping Floating Active Route HUD (wide-open top-right sky, clear of Ask Raghavan!) */}
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activePlace.id}
@@ -786,7 +714,7 @@ export function SpiceMapSection({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.22 }}
-                  className="absolute bottom-3.5 right-3.5 sm:bottom-4 sm:right-4 z-30 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f5c518] text-[#173212] shadow-xl border border-white/60"
+                  className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-30 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f5c518] text-[#173212] shadow-xl border border-white/60"
                 >
                   <Car className="w-3.5 h-3.5 shrink-0" />
                   <span className="text-[10.5px] sm:text-[11.5px] font-extrabold whitespace-nowrap">
@@ -799,7 +727,7 @@ export function SpiceMapSection({
               <div className="absolute left-3.5 bottom-3.5 sm:left-4 sm:bottom-4 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0f1f0c]/88 border border-[#e4bb67]/35 text-[9.5px] sm:text-[10px] text-[#f3dc9f]">
                 <Compass className="w-3.5 h-3.5 text-[#f5c518]" />
                 <span className="font-semibold tracking-wider uppercase">
-                  ఓం గోవిందా · Tap any stop
+                  <span className="gr-telugu font-bold tracking-normal">ఓం గోవిందా</span> · Tap any stop
                 </span>
               </div>
             </div>

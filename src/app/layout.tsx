@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Cormorant_Garamond, Jost } from "next/font/google";
+import { Inter, Cormorant_Garamond, Jost, Noto_Serif_Telugu } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { CookieConsent } from "@/components/common/CookieConsent";
@@ -25,6 +25,13 @@ const jost = Jost({
   subsets: ["latin"],
   display: "swap",
   weight: ["400", "500", "600"],
+});
+
+const notoTelugu = Noto_Serif_Telugu({
+  variable: "--font-telugu",
+  subsets: ["telugu"],
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
 });
 
 export const viewport: Viewport = {
@@ -60,7 +67,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "G7 Hotels | Luxury Hotels & Fine Dining",
     description: "Experience timeless luxury at G7 Hotels. World-class accommodations, exquisite dining, and unforgettable experiences await.",
-    url: "https://g7hotels.in",
+    url: "https://www.g7hotels.in",
     siteName: "G7 Hotels",
     locale: "en_US",
     type: "website",
@@ -90,7 +97,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${cormorant.variable} ${jost.variable} antialiased font-sans`}
+        className={`${inter.variable} ${cormorant.variable} ${jost.variable} ${notoTelugu.variable} antialiased font-sans`}
       >
         <ThemeProvider
           attribute="class"

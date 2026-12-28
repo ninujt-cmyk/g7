@@ -82,11 +82,36 @@ export function ChefRaghavanGuide({
   const talkTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const cheerTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const armedHelloRef = useRef(true);
+  const prevTableRef = useRef<string | undefined>(tableCode);
 
   const famousDosa = useMemo(
     () => menuItems.find((m) => m.name.toLowerCase().includes('g7 spl. dosa')) || menuItems[0] || null,
     [menuItems]
   );
+
+  // Allow Escape key to dismiss Raghavan's speech bubble
+  useEffect(() => {
+    if (!talking) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setTalking(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [talking]);
+
+  // Greet personally whenever a new dining table code is linked
+  useEffect(() => {
+    if (tableCode && tableCode !== prevTableRef.current && menuItems.length > 0) {
+      prevTableRef.current = tableCode;
+      say(
+        `Table ${tableCode} linked! Browse the menu or tap me for a fresh pick:`,
+        famousDosa,
+        'namaste',
+        6500
+      );
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tableCode]);
 
   // Preload all 6 transparent 3D WebP poses (~142 KB total) so pose changes are instant
   useEffect(() => {
@@ -358,6 +383,7 @@ export function ChefRaghavanGuide({
         key={cheer.key}
         className={`gr-cheer ${cheer.on ? 'on' : ''} ${cheer.flip ? 'flip' : ''}`}
         style={{ left: `${cheer.x}px`, top: `${cheer.y}px` }}
+        role="status"
         aria-live="polite"
       >
         <img

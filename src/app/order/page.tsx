@@ -265,7 +265,7 @@ function OrderOnlineContent() {
       {/* Editorial Hero */}
       <section className="relative pt-32 pb-24 sm:pt-36 sm:pb-28 overflow-hidden bg-g7-charcoal text-g7-ivory">
         <img
-          src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=80"
+          src="/images/dining/fine-dining.jpg"
           alt="G7 Hotels fine dining table"
           className="absolute inset-0 w-full h-full object-cover opacity-35"
         />

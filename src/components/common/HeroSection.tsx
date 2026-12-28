@@ -185,7 +185,7 @@ interface PageHeroProps {
 export function PageHero({
   title,
   subtitle,
-  backgroundImage = '/images/hero/page-hero.jpg',
+  backgroundImage = '/images/hero/hero-1.jpg',
   breadcrumbs,
 }: PageHeroProps) {
   return (

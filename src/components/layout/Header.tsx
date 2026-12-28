@@ -46,7 +46,7 @@ const navigationItems = [
     label: 'Rooms & Suites',
     href: '/rooms',
     description: 'Luxury accommodations with stunning views',
-    image: '/images/rooms/hero-room.jpg',
+    image: '/images/rooms/luxury-room.jpg',
     children: [
       { label: 'All Rooms', href: '/rooms' },
       { label: 'Standard Rooms', href: '/rooms?type=standard' },
@@ -60,7 +60,7 @@ const navigationItems = [
     label: 'Dining',
     href: '/dining',
     description: 'Exquisite culinary experiences',
-    image: '/images/dining/restaurant-hero.jpg',
+    image: '/images/dining/fine-dining.jpg',
     children: [
       { label: 'G7 Restaurant', href: '/g7-restaurant' },
       { label: 'Order Food Online', href: '/order' },
@@ -75,7 +75,7 @@ const navigationItems = [
     label: 'Experiences',
     href: '/experiences',
     description: 'Curated experiences and activities',
-    image: '/images/experiences/hero.jpg',
+    image: '/images/hero/hero-1.jpg',
     children: [
       { label: 'All Experiences', href: '/experiences' },
       { label: 'Adventure', href: '/experiences?category=adventure' },

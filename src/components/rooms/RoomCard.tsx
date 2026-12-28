@@ -61,7 +61,7 @@ export function RoomCard({
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   const displayedAmenities = room.amenities.slice(0, 4);
-  const mainImage = room.images[currentImageIndex] || '/images/rooms/default-room.jpg';
+  const mainImage = room.images[currentImageIndex] || '/images/rooms/luxury-room.jpg';
 
   return (
     <motion.div
@@ -306,7 +306,7 @@ export function FeaturedRoomCard({ room }: { room: Room }) {
       <Link href={`/rooms/${room.id}`}>
         <div className="relative w-full h-full img-zoom-container">
           <img
-            src={room.images[0] || '/images/rooms/default-room.jpg'}
+            src={room.images[0] || '/images/rooms/luxury-room.jpg'}
             alt={room.name}
             className="w-full h-full object-cover transition-transform duration-700"
           />

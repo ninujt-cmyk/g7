@@ -35,7 +35,7 @@ const RESTAURANT_JSON_LD = {
   '@type': 'Restaurant',
   name: 'G7 Restaurant · Pure Veg',
   url: 'https://www.g7hotels.in/g7-restaurant',
-  image: 'https://www.g7hotels.in/images/dishes/south-thali.webp',
+  image: 'https://www.g7hotels.in/images/dishes/g7-spl-dosa.webp',
   servesCuisine: ['South Indian', 'North Indian', 'Andhra Pure Veg', 'Indo-Chinese Vegetarian', 'Satvik'],
   priceRange: '₹20 - ₹299',
   acceptsReservations: true,
@@ -48,6 +48,13 @@ const RESTAURANT_JSON_LD = {
     postalCode: '517619',
     addressCountry: 'IN',
   },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 13.699556,
+    longitude: 79.6131993,
+  },
+  hasMap: 'https://maps.app.goo.gl/ZTG5DtgHkzhs5imD8',
+  sameAs: ['https://maps.app.goo.gl/ZTG5DtgHkzhs5imD8'],
   openingHours: 'Mo-Su 00:00-23:59',
   telephone: '+91-94917-08080',
 };

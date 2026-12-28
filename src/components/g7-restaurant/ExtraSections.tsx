@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
-  ChefHat,
   ChevronLeft,
   ChevronRight,
   Flame,
@@ -26,6 +25,7 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { formatINR, type FulfillmentType, type MenuItemDTO } from '@/lib/food-ordering';
+import { toast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import {
   CULINARY_TRIVIA,
@@ -78,6 +78,8 @@ export function SpotlightSection({
       <img
         src={heroImg}
         alt={dish?.name || 'Fiery Andhra Specialty'}
+        loading="lazy"
+        decoding="async"
         className="absolute inset-0 w-full h-full object-cover opacity-55"
       />
       <div
@@ -558,6 +560,8 @@ export function BanquetSection() {
             <img
               src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1100&q=80"
               alt="The Royal Grand Ballroom Banquet Setup"
+              loading="lazy"
+              decoding="async"
               className="w-full h-[380px] sm:h-[460px] object-cover"
             />
           </div>
@@ -583,7 +587,7 @@ export function WaysToOrderSection({
       title: 'In-room dining',
       desc: 'White-glove tray service delivered straight to your suite.',
       cta: 'Order to room',
-      img: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=80',
+      img: '/images/rooms/luxury-room.jpg',
       action: () => onSelectMode('IN_ROOM'),
     },
     {
@@ -591,7 +595,7 @@ export function WaysToOrderSection({
       title: 'Express pickup',
       desc: 'Pre-order for Merlapaka Toll Plaza and skip the wait.',
       cta: 'Pre-order now',
-      img: '/images/dishes/veg-biryani.webp',
+      img: '/images/dishes/g7-spl-dosa.webp',
       action: () => onSelectMode('PICKUP'),
     },
     {
@@ -599,7 +603,7 @@ export function WaysToOrderSection({
       title: 'Local delivery',
       desc: 'Temperature-sealed delivery across Yerpedu & Srikalahasti.',
       cta: 'Check pincode',
-      img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80',
+      img: '/images/dishes/veg-biryani.webp',
       action: () => onSelectMode('DELIVERY'),
     },
     {
@@ -607,7 +611,7 @@ export function WaysToOrderSection({
       title: 'Table QR order',
       desc: 'Link your table code to order straight to your server.',
       cta: 'Enter table code',
-      img: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+      img: '/images/dining/fine-dining.jpg',
       action: onOpenQr,
     },
     {
@@ -615,7 +619,7 @@ export function WaysToOrderSection({
       title: 'Book a table',
       desc: 'Reserve a serene family table at G7 Pure Veg Spice House.',
       cta: 'Reserve now',
-      img: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80',
+      img: '/images/dishes/south-thali.webp',
       href: '/booking',
     },
     {
@@ -623,7 +627,7 @@ export function WaysToOrderSection({
       title: 'Banquet & catering',
       desc: 'Bespoke weddings, darshan lunches & corporate galas.',
       cta: 'Plan event',
-      img: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80',
+      img: '/images/hero/hero-1.jpg',
       href: '/events',
     },
   ];
@@ -797,6 +801,18 @@ export function TriviaAndStorySection() {
   const [triviaIdx, setTriviaIdx] = useState(0);
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [joined, setJoined] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem('g7_table_club_email');
+      if (saved) {
+        setNewsletterEmail(saved);
+        setJoined(true);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
   const [googleState, setGoogleState] = useState<LiveGoogleState>({
     live: false,
     mapsUrl: GOOGLE_MAPS_SHORT_URL,
@@ -892,6 +908,8 @@ export function TriviaAndStorySection() {
               <img
                 src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=900&q=80"
                 alt="G7 Executive Chef Raghavan"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-[410px] object-cover"
               />
             </div>
@@ -909,11 +927,11 @@ export function TriviaAndStorySection() {
 
               {/* Asha-style Cultural Script Meaning Callout Box (.meaning) */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-5 rounded-[20px] bg-white border border-[#ebe6dc] shadow-sm">
-                <b className="gr-serif text-4xl text-[#173212] font-semibold shrink-0 leading-none">
+                <b className="gr-telugu text-3xl sm:text-4xl text-[#173212] font-semibold shrink-0 leading-none">
                   ఆతిథ్యం
                 </b>
                 <span className="text-xs sm:text-sm text-[#5d594d] leading-relaxed">
-                  <em className="not-italic font-semibold text-[#173212]">అతిథి దేవో భవ (Atithi Devo Bhava)</em> — in Telugu tradition it means{' '}
+                  <em className="not-italic font-semibold text-[#173212]"><span className="gr-telugu">అతిథి దేవో భవ</span> (Atithi Devo Bhava)</em> — in Telugu tradition it means{' '}
                   <em className="not-italic font-semibold text-[#173212]">“the guest is divine.”</em>{' '}
                   It is the promise carried onto every G7 plate.
                 </span>
@@ -1035,7 +1053,21 @@ export function TriviaAndStorySection() {
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
-                    if (newsletterEmail.trim()) setJoined(true);
+                    const cleaned = newsletterEmail.trim();
+                    if (!cleaned || !cleaned.includes('@')) {
+                      toast({ title: 'Please enter a valid email address' });
+                      return;
+                    }
+                    try {
+                      window.localStorage.setItem('g7_table_club_email', cleaned);
+                    } catch {
+                      // ignore storage errors
+                    }
+                    setJoined(true);
+                    toast({
+                      title: 'Welcome to G7 Table Club!',
+                      description: 'You are subscribed for seasonal menus & festival specials.',
+                    });
                   }}
                   className="flex flex-col sm:flex-row gap-2.5 w-full lg:w-auto lg:min-w-[380px]"
                 >
@@ -1068,6 +1100,27 @@ export function TriviaAndStorySection() {
 /* -------------------------------------------------------------------------- */
 export function VisitMapSection() {
   const [mapLive, setMapLive] = useState(false);
+  const [istTime, setIstTime] = useState('');
+
+  useEffect(() => {
+    const updateClock = () => {
+      try {
+        setIstTime(
+          new Intl.DateTimeFormat('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true,
+          }).format(new Date())
+        );
+      } catch {
+        setIstTime('');
+      }
+    };
+    updateClock();
+    const id = setInterval(updateClock, 30000);
+    return () => clearInterval(id);
+  }, []);
 
   return (
     <section
@@ -1077,9 +1130,15 @@ export function VisitMapSection() {
       <div className="max-w-[1360px] mx-auto grid lg:grid-cols-12 gap-10 items-stretch">
         <div className="lg:col-span-5 flex flex-col justify-between space-y-8">
           <div className="space-y-4">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#96681f]">
-              Visit us
-            </p>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#96681f]">
+                Visit us
+              </p>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[10.5px] font-bold text-emerald-800">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
+                Open Now · 24 Hrs{istTime ? ` · ${istTime} IST` : ''}
+              </span>
+            </div>
             <h2 className="gr-serif text-4xl sm:text-5xl text-[#173212] font-medium">
               Come hungry.
             </h2>
@@ -1227,7 +1286,7 @@ export function RestaurantWordmarkFooter() {
             </p>
             <a href="#specials" className="block hover:text-white transition-colors">Today’s Specials</a>
             <a href="#menu" className="block hover:text-white transition-colors">Full Menu</a>
-            <a href="#map" className="block hover:text-white transition-colors">Spice Map</a>
+            <a href="#map" className="block hover:text-white transition-colors">Route Map</a>
             <a href="#visit" className="block hover:text-white transition-colors">Visit &amp; Hours</a>
           </div>
           <div className="space-y-2">
@@ -1266,80 +1325,3 @@ export function RestaurantWordmarkFooter() {
   );
 }
 
-/* -------------------------------------------------------------------------- */
-/* 9. ASK CHEF RAGHAVAN MASCOT                                                */
-/* -------------------------------------------------------------------------- */
-export function ChefHostMascot({
-  message,
-  onPickSuggestion,
-}: {
-  message: string;
-  onPickSuggestion: (mood: 'satvik' | 'spicy' | 'sweet') => void;
-}) {
-  const [open, setOpen] = useState(false);
-
-  return (
-    <div className="fixed right-4 bottom-24 z-30 flex flex-col items-end gap-2">
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: 10, scale: 0.94 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.94 }}
-            className="w-64 rounded-2xl bg-white border border-[#bf8d30]/45 shadow-2xl p-4 text-[#1f1e1a] space-y-3"
-          >
-            <div className="flex items-start justify-between gap-2">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#96681f]">
-                Chef Raghavan Says
-              </p>
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                className="text-[#6d6a62] hover:text-[#173212] cursor-pointer"
-                aria-label="Close chef suggestions"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
-            </div>
-            <p className="text-xs leading-relaxed text-[#4b4840]">{message}</p>
-            <div className="flex flex-wrap gap-1.5">
-              <button
-                type="button"
-                onClick={() => { onPickSuggestion('satvik'); setOpen(false); }}
-                className="px-2.5 py-1 rounded-full bg-emerald-50 text-[#173212] border border-emerald-200 text-[11px] font-semibold cursor-pointer"
-              >
-                Pure Satvik
-              </button>
-              <button
-                type="button"
-                onClick={() => { onPickSuggestion('spicy'); setOpen(false); }}
-                className="px-2.5 py-1 rounded-full bg-amber-50 text-[#b8382b] border border-amber-200 text-[11px] font-semibold cursor-pointer"
-              >
-                Andhra Spicy
-              </button>
-              <button
-                type="button"
-                onClick={() => { onPickSuggestion('sweet'); setOpen(false); }}
-                className="px-2.5 py-1 rounded-full bg-[#faf8f4] text-[#96681f] border border-[#e8dfc9] text-[11px] font-semibold cursor-pointer"
-              >
-                Sweet Finale
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        className="group flex items-center gap-2 pl-3 pr-2 py-2 rounded-full bg-[#173212] text-[#f3dc9f] border border-[#bf8d30]/60 shadow-xl hover:scale-105 transition-transform cursor-pointer"
-        aria-label="Ask Chef Raghavan"
-      >
-        <span className="text-xs font-semibold hidden sm:inline">Ask Chef</span>
-        <span className="w-8 h-8 rounded-full bg-[#f5c518] text-[#173212] flex items-center justify-center">
-          <ChefHat className="w-4 h-4" />
-        </span>
-      </button>
-    </div>
-  );
-}

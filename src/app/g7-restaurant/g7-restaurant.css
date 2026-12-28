@@ -48,6 +48,10 @@
   font-family: var(--gr-serif);
 }
 
+.g7-rest .gr-telugu {
+  font-family: var(--font-telugu), 'Noto Serif Telugu', var(--gr-serif);
+}
+
 /* Tactile paper grain overlay */
 .gr-grain::before {
   content: "";
@@ -820,5 +824,20 @@ button.gr-pc.is-peek .gr-pl {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gr-anna-img { animation: none !important; }
+  .gr-anna-img,
+  .gr-steam,
+  .gr-pin-bounce,
+  .gr-ticker-track,
+  .gr-bee-1,
+  .gr-bee-2,
+  .gr-bee-3,
+  .gr-bee-4,
+  .gr-bee-5,
+  .gr-bee-6,
+  .gr-bee-7,
+  .gr-bee-wing,
+  .gr-bee-wing-l,
+  .gr-bee-wing-r {
+    animation: none !important;
+  }
 }

@@ -77,6 +77,7 @@ export default function G7RestaurantPage() {
   } = useFoodCartStore();
 
   const bagBtnRef = useRef<HTMLButtonElement | null>(null);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
   const [flyOrbs, setFlyOrbs] = useState<FlyOrb[]>([]);
   const [bagBump, setBagBump] = useState(false);
   const [dosaRollSignal, setDosaRollSignal] = useState(0);
@@ -95,13 +96,25 @@ export default function G7RestaurantPage() {
   const [customizingItem, setCustomizingItem] = useState<MenuItemDTO | null>(null);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [qrModalOpen, setQrModalOpen] = useState(false);
-  const [chefMessage, setChefMessage] = useState(
-    'Namaskaram! Tap a mood below and I’ll guide you straight to the finest plate from our kitchen today.'
-  );
+  const [linkedTable, setLinkedTable] = useState<string | undefined>(undefined);
 
   useEffect(() => {
     setCartCount(items.reduce((sum, i) => sum + i.quantity, 0));
   }, [items]);
+
+  // Keyboard shortcut: press "/" outside inputs to jump straight to dish search
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = (e.target as HTMLElement | null)?.tagName?.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      e.preventDefault();
+      document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => searchInputRef.current?.focus(), 220);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   useEffect(() => {
     const loadMenu = async () => {
@@ -249,7 +262,6 @@ export default function G7RestaurantPage() {
     }
     addItem({ item, quantity: 1 });
     triggerFlyToBag(item, originEl);
-    setChefMessage(`Wonderful choice! ${item.name} is freshly queued for your bag.`);
     const cardEl = originEl?.closest('.rounded-\\[26px\\], .rounded-2xl, button, div') || originEl;
     const r = cardEl?.getBoundingClientRect?.();
     setCheerEvent({
@@ -266,21 +278,6 @@ export default function G7RestaurantPage() {
   const jumpTo = (id: string) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
-  const handleChefMood = (mood: 'satvik' | 'spicy' | 'sweet') => {
-    if (mood === 'satvik') {
-      setJainOnly(true);
-      setActiveCategorySheet('__SATVIK__');
-      setChefMessage('Our Satvik & Jain kitchen prepares pure onion-free, garlic-free plates.');
-    } else if (mood === 'spicy') {
-      jumpTo('spotlight');
-      setChefMessage(`Try ${spotlightDish?.name || 'our Andhra specialty'} — authentic Guntur chilli warmth!`);
-    } else {
-      setJainOnly(false);
-      setActiveCategorySheet('Ice Cream');
-      setChefMessage('Save room for our 100% eggless Pista & Mango Ice Creams!');
-    }
   };
 
   const handleFulfillmentShortcut = (mode: FulfillmentType) => {
@@ -403,6 +400,7 @@ export default function G7RestaurantPage() {
           <motion.button
             ref={bagBtnRef}
             type="button"
+            aria-label={`Open order bag${cartCount > 0 ? ` (${cartCount} items)` : ''}`}
             animate={{ scale: bagBump ? 1.18 : 1 }}
             transition={{ type: 'spring', stiffness: 450, damping: 18 }}
             onClick={() => setCartOpen(true)}
@@ -555,9 +553,11 @@ export default function G7RestaurantPage() {
             <div className="relative w-full lg:w-[400px]">
               <Search className="w-4 h-4 text-[#6d6a62] absolute left-4 top-1/2 -translate-y-1/2" />
               <Input
+                ref={searchInputRef}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={`Search all ${menuItems.length} pure veg dishes: dosa, paneer, thali…`}
+                aria-label="Search G7 pure veg dishes"
+                placeholder={`Search all ${menuItems.length} pure veg dishes (press /)`}
                 className="pl-11 pr-10 h-12 rounded-full bg-[#f6f2ea] border-[#ebe6dc] focus-visible:ring-[#bf8d30] text-sm"
               />
               {searchQuery && (
@@ -691,7 +691,6 @@ export default function G7RestaurantPage() {
                 onClick={() => {
                   setJainOnly(false);
                   setActiveCategorySheet(cat.name);
-                  setChefMessage(`Exploring ${cat.name} — tap any plate to customize spice, portion & Jain prep.`);
                 }}
                 className="group relative aspect-[4/5] rounded-[26px] overflow-hidden text-left shadow-md hover:shadow-2xl transition-all cursor-pointer border border-[#ebe6dc]"
               >
@@ -773,7 +772,7 @@ export default function G7RestaurantPage() {
         </button>
         <button type="button" onClick={() => jumpTo('map')} className="flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-[#173212]">
           <Compass className="w-4 h-4" />
-          Spices
+          Map
         </button>
         <button type="button" onClick={() => setCartOpen(true)} className="relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-[#173212]">
           <ShoppingBag className="w-4 h-4" />
@@ -808,6 +807,7 @@ export default function G7RestaurantPage() {
         cheerEvent={cheerEvent}
         onSelectDish={(dish) => setCustomizingItem(dish)}
         onQuickAdd={(dish, el) => handleQuickAdd(dish, el)}
+        tableCode={linkedTable}
       />
 
       {/* Category Menu Scene Drawer */}
@@ -912,8 +912,8 @@ export default function G7RestaurantPage() {
         onBindTable={(tableCode) => {
           setFulfillmentType('DINE_IN');
           setTableNumber(tableCode);
+          setLinkedTable(tableCode);
           setActiveCategorySheet('__ALL__');
-          setChefMessage(`Table ${tableCode} linked! Browse and send dishes directly to your server.`);
           toast({
             title: `Table ${tableCode} linked!`,
             description: 'Your bag is now set to Dine-In table ordering.',
