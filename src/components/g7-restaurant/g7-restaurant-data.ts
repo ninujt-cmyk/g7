@@ -3,6 +3,26 @@
  * Taste | Trust | Purity — In Every Bowl.
  */
 
+export interface NearbyPlace {
+  id: string;
+  name: string;
+  shortName: string;
+  kind: 'temple' | 'campus' | 'airport' | 'rail' | 'highway' | 'city';
+  distanceKm: number;
+  duration: string;
+  highway: string;
+  tagline: string;
+  story: string;
+  x: number;
+  y: number;
+  labelSide: 'left' | 'right' | 'top' | 'bottom';
+  routeD: string;
+  midX: number;
+  midY: number;
+  color: string;
+  originQuery: string;
+}
+
 export interface SpiceRegion {
   id: string;
   name: string;
@@ -18,8 +38,9 @@ export interface SpiceRegion {
 }
 
 export const HERO_TICKER = [
+  'FAMOUS · G7 SPL. DOSA',
+  'ONE HOME · SRIKALAHASTI',
   '100% PURE VEG',
-  'GHEE KARAM DOSA',
   'G7 SPL. THALI',
   'PANEER BIRYANI',
   'GOBI MANCHURIAN',
@@ -39,6 +60,170 @@ export const HERO_TABLE_LAYOUT = [
   { key: 'coffee', match: 'coffee', x: 54, y: 17, size: 102, rot: 6, depth: 1.25, label: 'Filter Coffee' },
   { key: 'icecream', match: 'pista ice cream', x: 88, y: 19, size: 112, rot: -12, depth: 1.05, label: 'Pista Ice Cream' },
   { key: 'idly', match: 'idly (1) + vada', x: 16, y: 68, size: 118, rot: 9, depth: 0.95, label: 'Idly & Vada' },
+];
+
+export const G7_HUB = {
+  x: 50,
+  y: 52,
+  name: 'G7 Restaurant',
+  sub: 'Merlapaka Toll Plaza · Srikalahasti',
+  famousDish: 'G7 Spl. Dosa',
+  mapsDestination: 'G7 Hotels Merlapaka Toll Plaza Yerpedu Srikalahasti Andhra Pradesh',
+};
+
+export const NEARBY_PLACES: NearbyPlace[] = [
+  {
+    id: 'srikalahasti-temple',
+    name: 'Srikalahasti Temple',
+    shortName: 'Srikalahasti',
+    kind: 'temple',
+    distanceKm: 9,
+    duration: '15 min',
+    highway: 'NH-71',
+    tagline: 'Vayu Linga Shrine · Sacred Darshan Stop',
+    story: 'Coming from Srikalahasti Temple? We are just 15 minutes straight down NH-71 — the favourite Pure Veg stop for families craving a crispy G7 Spl. Dosa after Darshan.',
+    x: 64,
+    y: 39,
+    labelSide: 'right',
+    routeD: 'M 64 39 Q 57 46 50 52',
+    midX: 53,
+    midY: 40,
+    color: '#e2a11b',
+    originQuery: 'Srikalahasti Temple Andhra Pradesh',
+  },
+  {
+    id: 'iit-tirupati',
+    name: 'IIT Tirupati (Yerpedu)',
+    shortName: 'IIT Tirupati',
+    kind: 'campus',
+    distanceKm: 7,
+    duration: '10 min',
+    highway: 'NH-71',
+    tagline: 'Closest Landmark · Campus Favourite',
+    story: 'Only 10 minutes from IIT Tirupati campus! Drop by for hot morning tiffins, evening Gobi Manchurian, late-night coffee, and our iconic G7 Spl. Dosa.',
+    x: 38,
+    y: 55,
+    labelSide: 'left',
+    routeD: 'M 38 55 Q 44 53 50 52',
+    midX: 43,
+    midY: 49,
+    color: '#4c7a2b',
+    originQuery: 'IIT Tirupati Yerpedu Campus',
+  },
+  {
+    id: 'tirupati-airport',
+    name: 'Tirupati Airport',
+    shortName: 'Airport',
+    kind: 'airport',
+    distanceKm: 18,
+    duration: '22 min',
+    highway: 'NH-71',
+    tagline: 'Renigunta Terminal · First Bite After Landing',
+    story: 'Stepping off a flight? Head straight towards Srikalahasti on NH-71 — in 22 minutes you are enjoying hot cow-ghee G7 Spl. Dosa and brass filter coffee.',
+    x: 31,
+    y: 67,
+    labelSide: 'right',
+    routeD: 'M 31 67 Q 42 62 50 52',
+    midX: 42,
+    midY: 63,
+    color: '#3b82f6',
+    originQuery: 'Tirupati Airport Renigunta',
+  },
+  {
+    id: 'tirupati-station',
+    name: 'Tirupati Railway Stn',
+    shortName: 'Tirupati Stn',
+    kind: 'rail',
+    distanceKm: 30,
+    duration: '38 min',
+    highway: 'NH-71',
+    tagline: 'Main Pilgrim Hub · Highway Express',
+    story: 'Travelling between Tirupati and Srikalahasti? Our Merlapaka Toll Plaza dining hall offers spacious parking, spotless restrooms, and piping-hot G7 Spl. Dosa.',
+    x: 19,
+    y: 73,
+    labelSide: 'bottom',
+    routeD: 'M 19 73 Q 33 67 50 52',
+    midX: 35,
+    midY: 60,
+    color: '#e07b25',
+    originQuery: 'Tirupati Railway Station',
+  },
+  {
+    id: 'tirumala-temple',
+    name: 'Tirumala Temple',
+    shortName: 'Tirumala',
+    kind: 'temple',
+    distanceKm: 52,
+    duration: '1 hr 15 min',
+    highway: 'Ghat Rd + NH-71',
+    tagline: 'Sri Venkateswara Swamy · Sacred Journey',
+    story: 'Descending the Tirumala ghats en route to Srikalahasti or Chennai? Recharge with wholesome Satvik thalis, curd rice, and our signature G7 Spl. Dosa.',
+    x: 17,
+    y: 42,
+    labelSide: 'right',
+    routeD: 'M 17 42 C 18 59, 26 70, 50 52',
+    midX: 29,
+    midY: 57,
+    color: '#b5566a',
+    originQuery: 'Tirumala Sri Venkateswara Temple',
+  },
+  {
+    id: 'naidupeta',
+    name: 'Naidupeta (NH-16)',
+    shortName: 'Naidupeta',
+    kind: 'highway',
+    distanceKm: 40,
+    duration: '42 min',
+    highway: 'NH-71',
+    tagline: 'Golden Quadrilateral Junction · Quick Detour',
+    story: 'Turn onto NH-71 from Naidupeta and enjoy a breezy 42-minute highway cruise right to our pure veg table for G7 Spl. Dosa and fresh pomegranate juice.',
+    x: 80,
+    y: 25,
+    labelSide: 'left',
+    routeD: 'M 80 25 Q 69 36 50 52',
+    midX: 66,
+    midY: 32,
+    color: '#c99a45',
+    originQuery: 'Naidupeta Andhra Pradesh',
+  },
+  {
+    id: 'nellore',
+    name: 'Nellore City',
+    shortName: 'Nellore',
+    kind: 'city',
+    distanceKm: 100,
+    duration: '1 hr 40 min',
+    highway: 'NH-16 → NH-71',
+    tagline: 'North Corridor · Weekend Temple Drive',
+    story: 'Driving south from Nellore toward Tirupati? Stop effortlessly at Merlapaka Toll Plaza — order your G7 Spl. Dosa ahead for express zero-wait pickup!',
+    x: 83,
+    y: 11,
+    labelSide: 'left',
+    routeD: 'M 83 11 Q 81 26 66 38 T 50 52',
+    midX: 73,
+    midY: 22,
+    color: '#b8382b',
+    originQuery: 'Nellore Andhra Pradesh',
+  },
+  {
+    id: 'chennai',
+    name: 'Chennai',
+    shortName: 'Chennai',
+    kind: 'city',
+    distanceKm: 130,
+    duration: '2 hr 30 min',
+    highway: 'NH-16 → NH-71',
+    tagline: 'South Corridor · Family Road-Trip Pitstop',
+    story: 'The beloved breakfast & lunch landmark on your Chennai–Tirupati pilgrimage drive. Park right outside and feast on G7 Spl. Dosa & hot filter kaapi.',
+    x: 83,
+    y: 86,
+    labelSide: 'left',
+    routeD: 'M 83 86 Q 71 71 50 52',
+    midX: 69,
+    midY: 69,
+    color: '#d97706',
+    originQuery: 'Chennai Tamil Nadu',
+  },
 ];
 
 export const SPICE_REGIONS: SpiceRegion[] = [

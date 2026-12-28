@@ -158,7 +158,7 @@ export default function G7RestaurantPage() {
 
   const spotlightDish = useMemo(
     () =>
-      menuItems.find((m) => m.name.toLowerCase().includes('ghee karam dosa')) ||
+      menuItems.find((m) => m.name.toLowerCase().includes('g7 spl. dosa')) ||
       menuItems.find((m) => m.name.toLowerCase().includes('paneer 65')) ||
       menuItems.find((m) => m.spicy >= 2) ||
       menuItems[0],
@@ -370,7 +370,7 @@ export default function G7RestaurantPage() {
               Menu
             </button>
             <button type="button" onClick={() => jumpTo('map')} className="hover:text-[#173212] cursor-pointer">
-              Spice Map
+              Find Us
             </button>
             <button type="button" onClick={() => jumpTo('banquet')} className="hover:text-[#173212] cursor-pointer">
               Banquet

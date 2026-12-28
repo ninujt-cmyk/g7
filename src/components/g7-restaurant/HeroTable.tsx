@@ -20,7 +20,7 @@ interface HeroTableProps {
 const DISH_SLOTS = [
   { key: 'biryani',  match: 'paneer biryani',       x: 31, y: 30, w: 30, r: -8,  z: 1.0, spin: 14,  d: 0.05 },
   { key: 'thali',    match: 'g7 spl. thali',        x: 78, y: 18, w: 24, r: 14,  z: 0.7, spin: -18, d: 0.18 },
-  { key: 'dosa',     match: 'ghee karam dosa',      x: 63, y: 58, w: 33, r: -16, z: 0.9, spin: 10,  d: 0.30 },
+  { key: 'dosa',     match: 'g7 spl. dosa',         x: 63, y: 58, w: 33, r: -16, z: 0.9, spin: 10,  d: 0.30 },
   { key: 'idli',     match: 'idly (1) + vada',      x: 28, y: 80, w: 26, r: 8,   z: 0.8, spin: -12, d: 0.42 },
   { key: 'paneer',   match: 'paneer butter masala', x: 93, y: 80, w: 24, r: -6,  z: 0.6, spin: 16,  d: 0.54 },
   { key: 'coffee',   match: 'coffee',               x: 56, y: 22, w: 14, r: 0,   z: 1.2, spin: 24,  d: 0.64 },
