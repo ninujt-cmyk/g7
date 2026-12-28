@@ -21,10 +21,10 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/images/dishes/masala-dosa.webp',
-        width: 640,
-        height: 480,
-        alt: 'G7 Restaurant Pure Veg Masala Dosa & South Indian Tiffins',
+        url: '/images/dishes/g7-spl-dosa.webp',
+        width: 800,
+        height: 600,
+        alt: 'G7 Restaurant Famous Giant 5-Foot G7 Special Dosa',
       },
     ],
   },

@@ -1124,7 +1124,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
       "House Special",
       "Bestseller"
     ],
-    "image": "/images/dishes/masala-dosa.webp",
+    "image": "/images/dishes/g7-spl-dosa.webp",
     "featured": true,
     "spicy": 2,
     "vegetarian": true,

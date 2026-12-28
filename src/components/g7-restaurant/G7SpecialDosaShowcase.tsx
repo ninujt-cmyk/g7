@@ -189,7 +189,7 @@ export function G7SpecialDosaShowcase({
   };
 
   const heat = HEAT_MODES[heatIdx];
-  const imgSrc = dish?.image || '/images/dishes/masala-dosa.webp';
+  const imgSrc = dish?.image || '/images/dishes/g7-spl-dosa.webp';
   const dishName = dish?.name || 'G7 Spl. Dosa';
   const dishPrice = dish?.price ?? 250;
 
