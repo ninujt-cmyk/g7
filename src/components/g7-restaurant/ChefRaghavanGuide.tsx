@@ -1,553 +1,465 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import {
-  BellOff,
-  BellRing,
-  Sparkles,
-  Utensils,
-  X,
-} from 'lucide-react';
-import { formatINR, type MenuItemDTO } from '@/lib/food-ordering';
+import type { MenuItemDTO } from '@/lib/food-ordering';
 
-type ChefPose = 'wave' | 'namaste' | 'point' | 'thumbs' | 'plate';
-type ChefSide = 'right' | 'left';
+export type ChefPose = 'wave' | 'namaste' | 'point' | 'thumbs' | 'plate' | 'think';
+type SuggestKind = 'popular' | 'surprise' | 'veg' | 'spicy' | 'sweet';
 
-interface SectionScript {
-  id: string;
-  side: ChefSide;
-  yOffset: number; // px from bottom-24
-  pose: ChefPose;
-  text: string;
-  ctaLabel?: string;
-  ctaAction?: 'dosa' | 'satvik' | 'spicy' | 'sweet' | 'map' | 'surprise';
-}
-
-const SECTION_SCRIPTS: SectionScript[] = [
-  {
-    id: 'specials',
-    side: 'right',
-    yOffset: 0,
-    pose: 'wave',
-    text: 'Namaskaram! I’m Chef Raghavan. Tap any dish for its real ingredient story — or ask me for a pick!',
-    ctaLabel: 'Surprise me',
-    ctaAction: 'surprise',
-  },
-  {
-    id: 'spotlight',
-    side: 'left',
-    yOffset: 24,
-    pose: 'plate',
-    text: 'Our crown jewel of Srikalahasti! Tap “Explode Ingredients” to see every pure ghee layer in G7 Spl. Dosa.',
-    ctaLabel: 'Order G7 Spl. Dosa',
-    ctaAction: 'dosa',
-  },
-  {
-    id: 'menu',
-    side: 'right',
-    yOffset: 8,
-    pose: 'point',
-    text: 'All 121 dishes are 100% Pure Veg! Looking for Satvik/Jain, fiery Guntur spice, or a cool scoop?',
-    ctaLabel: 'Pure Satvik / Jain',
-    ctaAction: 'satvik',
-  },
-  {
-    id: 'map',
-    side: 'left',
-    yOffset: 30,
-    pose: 'namaste',
-    text: 'ॐ नमो वेंकटेशाय! Tap any sacred stop on the map for driving distance straight to our Srikalahasti home.',
-    ctaLabel: 'Try famous dosa',
-    ctaAction: 'dosa',
-  },
-  {
-    id: 'shop',
-    side: 'right',
-    yOffset: 16,
-    pose: 'point',
-    text: 'Pure wild forest honey & G7 staples — sweet enough to carry home on your highway drive!',
-    ctaLabel: 'Sweet finale',
-    ctaAction: 'sweet',
-  },
-  {
-    id: 'banquet',
-    side: 'left',
-    yOffset: 12,
-    pose: 'wave',
-    text: 'Hosting a darshan lunch, wedding, or family dinner? We cook pure veg feasts with love.',
-    ctaLabel: 'Spicy starter?',
-    ctaAction: 'spicy',
-  },
-  {
-    id: 'visit',
-    side: 'right',
-    yOffset: 0,
-    pose: 'namaste',
-    text: 'We’re right at Merlapaka Toll Plaza, NH-71. Drive safe — hot filter coffee is waiting for you!',
-    ctaLabel: 'Surprise me',
-    ctaAction: 'surprise',
-  },
-];
+const KINDS: SuggestKind[] = ['popular', 'surprise', 'veg', 'spicy', 'sweet'];
 
 const CHEER_LINES = [
-  'Wah! Super choice — cooked fresh in pure ghee!',
-  'Excellent pick! Your table is going to love this.',
-  'Ooh, one of my kitchen favourites!',
-  'Superb taste! Should we pair it with hot coffee?',
+  'Wow, super! A right choice.',
+  'Super choice! You’ll love it.',
+  'Wah! Very good choice.',
+  'Excellent pick, super tasty!',
 ];
 
-/** Expressive South Indian Chef Raghavan SVG character with animated blinking & poses */
-function ChefAvatar({ pose, flip }: { pose: ChefPose; flip: boolean }) {
+const ADD_SHORT_LINES = [
+  'Super choice!',
+  'Very good, very good!',
+  'You know your food!',
+  'Ah, that one is lovely.',
+];
+
+/** Tall waist-up illustrated South Indian Pure Veg Chef Raghavan (mirrors Asha's 118×236 host proportions) */
+function ChefWaistUp({ pose, className = '' }: { pose: ChefPose; className?: string }) {
   return (
     <svg
-      viewBox="0 0 88 92"
-      className="w-16 h-[68px] sm:w-[78px] sm:h-[82px] drop-shadow-[0_12px_20px_rgba(0,0,0,0.42)]"
-      style={{ transform: flip ? 'scaleX(-1)' : undefined }}
+      viewBox="0 0 118 228"
+      className={className}
       aria-hidden="true"
     >
       <defs>
-        <linearGradient id="chefCoat" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#1f4419" />
-          <stop offset="100%" stopColor="#0f230c" />
+        <linearGradient id="grAnnaCoat" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#244f1c" />
+          <stop offset="55%" stopColor="#173212" />
+          <stop offset="100%" stopColor="#0d1f0a" />
         </linearGradient>
-        <linearGradient id="chefSkin" x1="0%" y1="0%" x2="0%" y2="100%">
+        <linearGradient id="grAnnaSkin" x1="0%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" stopColor="#d99a64" />
-          <stop offset="100%" stopColor="#b5713c" />
+          <stop offset="100%" stopColor="#b16e3a" />
         </linearGradient>
-        <linearGradient id="chefHat" x1="0%" y1="0%" x2="0%" y2="100%">
+        <linearGradient id="grAnnaHat" x1="0%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" stopColor="#ffffff" />
-          <stop offset="100%" stopColor="#efe9da" />
+          <stop offset="100%" stopColor="#eee6d5" />
         </linearGradient>
       </defs>
 
-      {/* Soft floating shadow */}
-      <ellipse cx="44" cy="87" rx="22" ry="4" fill="#000" fillOpacity="0.22" />
-
-      {/* Crisp Forest-Green & Gold Executive Chef Coat */}
+      {/* Waist-up Crisp Executive Chef Coat + Apron */}
       <path
-        d="M22 84 C22 65, 28 57, 44 57 C60 57, 66 65, 66 84 Z"
-        fill="url(#chefCoat)"
+        d="M24 228 L28 118 C29 102, 42 94, 59 94 C76 94, 89 102, 90 118 L94 228 Z"
+        fill="url(#grAnnaCoat)"
         stroke="#f5c518"
-        strokeWidth="1.6"
+        strokeWidth="2"
       />
-      {/* White crisp inner collar + gold buttons */}
-      <path d="M35 57 L44 68 L53 57" fill="#fffdf6" stroke="#e4bb67" strokeWidth="1" />
-      <circle cx="44" cy="73" r="1.6" fill="#f5c518" />
-      <circle cx="44" cy="79" r="1.6" fill="#f5c518" />
-      {/* Tiny G7 lapel pin */}
-      <circle cx="34" cy="67" r="2.8" fill="#f5c518" stroke="#173212" strokeWidth="0.7" />
-      <text x="34" y="68.3" textAnchor="middle" fontSize="3.4" fontWeight="800" fill="#173212">G7</text>
-
-      {/* Neck & Warm Smiling Head */}
-      <rect x="38" y="51" width="12" height="9" rx="4" fill="url(#chefSkin)" />
-      <circle cx="44" cy="41" r="14.5" fill="url(#chefSkin)" stroke="#7a451c" strokeWidth="1" />
-      {/* Ears */}
-      <circle cx="29.5" cy="42" r="3" fill="#c7834e" />
-      <circle cx="58.5" cy="42" r="3" fill="#c7834e" />
-
-      {/* Subtle neat hair sides */}
-      <path d="M30 37 C29 31, 33 27, 44 27 C55 27, 59 31, 58 37" fill="#231a14" />
-
-      {/* Warm eyes */}
-      <ellipse cx="38.5" cy="40" rx="1.9" ry="2.2" fill="#1b120c" />
-      <ellipse cx="49.5" cy="40" rx="1.9" ry="2.2" fill="#1b120c" />
-      <circle cx="39.2" cy="39.2" r="0.65" fill="#fff" />
-      <circle cx="50.2" cy="39.2" r="0.65" fill="#fff" />
-      {/* Expressive happy eyebrows */}
-      <path d="M35.5 36.2 Q38.5 34.4 41.2 36" stroke="#231a14" strokeWidth="1.3" strokeLinecap="round" fill="none" />
-      <path d="M46.8 36 Q49.5 34.4 52.5 36.2" stroke="#231a14" strokeWidth="1.3" strokeLinecap="round" fill="none" />
-
-      {/* Tiny sacred vermilion tilak */}
-      <circle cx="44" cy="34.2" r="1.25" fill="#d93829" />
-
-      {/* Rosy warm cheeks */}
-      <circle cx="35.2" cy="44" r="2.2" fill="#e07a5f" fillOpacity="0.32" />
-      <circle cx="52.8" cy="44" r="2.2" fill="#e07a5f" fillOpacity="0.32" />
-
-      {/* Iconic friendly chef handlebar moustache + bright smile */}
+      {/* Traditional white apron folded cleanly at lower waist */}
       <path
-        d="M36.5 46.5 Q40.5 43.2 44 46.2 Q47.5 43.2 51.5 46.5 Q47.5 48.2 44 46.8 Q40.5 48.2 36.5 46.5 Z"
+        d="M31 154 L87 154 L90 228 L28 228 Z"
+        fill="#faf7f0"
+        stroke="#d8ceb7"
+        strokeWidth="1.2"
+      />
+      <rect x="28" y="151" width="62" height="7" rx="3" fill="#f5c518" stroke="#9e6d12" strokeWidth="1" />
+
+      {/* Double-breasted white crisp shirt collar + gold buttons */}
+      <path d="M46 95 L59 118 L72 95 Z" fill="#fffdf6" stroke="#e4bb67" strokeWidth="1.4" />
+      <circle cx="59" cy="127" r="2.6" fill="#f5c518" stroke="#8a5e10" strokeWidth="0.6" />
+      <circle cx="59" cy="140" r="2.6" fill="#f5c518" stroke="#8a5e10" strokeWidth="0.6" />
+      {/* G7 golden lapel emblem */}
+      <circle cx="43" cy="116" r="5" fill="#f5c518" stroke="#173212" strokeWidth="1" />
+      <text x="43" y="118.2" textAnchor="middle" fontSize="6" fontWeight="800" fill="#173212" transform="scale(-1, 1) translate(-86, 0)">G7</text>
+
+      {/* Neck */}
+      <rect x="49" y="81" width="20" height="17" rx="7" fill="url(#grAnnaSkin)" />
+
+      {/* Warm friendly smiling face */}
+      <circle cx="59" cy="63" r="23" fill="url(#grAnnaSkin)" stroke="#7a451c" strokeWidth="1.3" />
+      {/* Ears */}
+      <ellipse cx="35.5" cy="65" rx="4.2" ry="5.5" fill="#c7834e" />
+      <ellipse cx="82.5" cy="65" rx="4.2" ry="5.5" fill="#c7834e" />
+      {/* Neat dark hair */}
+      <path d="M36.5 56 C35 45, 43 40, 59 40 C75 40, 83 45, 81.5 56 Z" fill="#231a14" />
+
+      {/* Sparkling warm eyes */}
+      <ellipse cx="50" cy="62" rx="3" ry="3.5" fill="#1b120c" />
+      <ellipse cx="68" cy="62" rx="3" ry="3.5" fill="#1b120c" />
+      <circle cx="51" cy="60.6" r="1.1" fill="#fff" />
+      <circle cx="69" cy="60.6" r="1.1" fill="#fff" />
+      {/* Friendly arched eyebrows */}
+      <path d="M44.5 55.5 Q50 52 55 55" stroke="#231a14" strokeWidth="2.1" strokeLinecap="round" fill="none" />
+      <path d="M63 55 Q68 52 73.5 55.5" stroke="#231a14" strokeWidth="2.1" strokeLinecap="round" fill="none" />
+
+      {/* Traditional crisp tiny tilak */}
+      <circle cx="59" cy="52" r="2.1" fill="#d93829" />
+      <circle cx="44.5" cy="69" r="3.4" fill="#e07a5f" fillOpacity="0.28" />
+      <circle cx="73.5" cy="69" r="3.4" fill="#e07a5f" fillOpacity="0.28" />
+
+      {/* Nose */}
+      <path d="M59 62 Q61.5 68 58 69.5" stroke="#8b5228" strokeWidth="1.4" fill="none" strokeLinecap="round" />
+
+      {/* Classic friendly handlebar moustache & bright warm smile */}
+      <path
+        d="M46.5 72.8 Q53 67.5 59 72 Q65 67.5 71.5 72.8 Q65 75.5 59 73 Q53 75.5 46.5 72.8 Z"
         fill="#231a14"
       />
-      <path d="M39.5 49.2 Q44 53 48.5 49.2" stroke="#5b2313" strokeWidth="1.4" fill="#fffdf6" strokeLinecap="round" />
+      <path d="M51 77.5 Q59 83.5 67 77.5" stroke="#5b2313" strokeWidth="1.8" fill="#fffdf6" strokeLinecap="round" />
 
       {/* Tall crisp puffy Chef Toque Hat with G7 Gold Band */}
       <path
-        d="M27 29 C21 22, 24 12, 33 13 C36 6, 52 6, 55 13 C64 12, 67 22, 61 29 Z"
-        fill="url(#chefHat)"
-        stroke="#d6cdb8"
-        strokeWidth="1"
+        d="M32 46 C22 35, 27 17, 42 18 C47 6, 71 6, 76 18 C91 17, 96 35, 86 46 Z"
+        fill="url(#grAnnaHat)"
+        stroke="#d5ccb7"
+        strokeWidth="1.4"
       />
-      <rect x="28" y="25" width="32" height="6.2" rx="2.5" fill="#ffffff" stroke="#d6cdb8" strokeWidth="0.8" />
-      <rect x="28" y="28.8" width="32" height="2.4" rx="1" fill="#f5c518" />
+      <rect x="33" y="38" width="52" height="10.5" rx="4" fill="#ffffff" stroke="#d5ccb7" strokeWidth="1.1" />
+      <rect x="33" y="44.5" width="52" height="4" rx="1.5" fill="#f5c518" />
 
-      {/* Dynamic Expressive Arms / Poses! */}
+      {/* Left arm relaxed */}
+      {pose !== 'namaste' && (
+        <path d="M27 118 Q18 144 26 172" stroke="#173212" strokeWidth="14" strokeLinecap="round" fill="none" />
+      )}
+      {pose !== 'namaste' && (
+        <circle cx="27" cy="175" r="7" fill="url(#grAnnaSkin)" stroke="#7a451c" strokeWidth="1" />
+      )}
+
+      {/* Expressive Right Pose Arm */}
       {pose === 'namaste' ? (
         <g>
-          <path d="M24 68 Q34 74 41 64" stroke="#1f4419" strokeWidth="7" strokeLinecap="round" fill="none" />
-          <path d="M64 68 Q54 74 47 64" stroke="#1f4419" strokeWidth="7" strokeLinecap="round" fill="none" />
-          <ellipse cx="42.5" cy="61" rx="3" ry="5.5" transform="rotate(-10 42.5 61)" fill="url(#chefSkin)" stroke="#7a451c" strokeWidth="0.6" />
-          <ellipse cx="45.5" cy="61" rx="3" ry="5.5" transform="rotate(10 45.5 61)" fill="url(#chefSkin)" stroke="#7a451c" strokeWidth="0.6" />
+          <path d="M28 118 Q44 136 55 118" stroke="#173212" strokeWidth="13" strokeLinecap="round" fill="none" />
+          <path d="M90 118 Q74 136 63 118" stroke="#173212" strokeWidth="13" strokeLinecap="round" fill="none" />
+          <ellipse cx="56.5" cy="112" rx="4.8" ry="9.5" transform="rotate(-8 56.5 112)" fill="url(#grAnnaSkin)" stroke="#7a451c" strokeWidth="0.9" />
+          <ellipse cx="61.5" cy="112" rx="4.8" ry="9.5" transform="rotate(8 61.5 112)" fill="url(#grAnnaSkin)" stroke="#7a451c" strokeWidth="0.9" />
         </g>
       ) : pose === 'plate' ? (
         <g>
-          <path d="M64 68 Q71 65 73 56" stroke="#1f4419" strokeWidth="6.5" strokeLinecap="round" fill="none" />
-          <ellipse cx="73" cy="54" rx="10" ry="3.6" fill="#f5c518" stroke="#9e6d12" strokeWidth="0.9" />
-          <ellipse cx="73" cy="52.6" rx="7.5" ry="2.2" fill="#d99426" />
-          <path d="M70 48 Q69 44 71 42 M75 48 Q74 44 76 42" stroke="#fff" strokeWidth="1" strokeOpacity="0.85" fill="none" strokeLinecap="round" />
+          <path d="M90 118 Q103 128 97 104" stroke="#173212" strokeWidth="13" strokeLinecap="round" fill="none" />
+          <ellipse cx="96" cy="98" rx="18" ry="6" fill="#f5c518" stroke="#9e6d12" strokeWidth="1.4" />
+          <ellipse cx="96" cy="95.5" rx="13.5" ry="3.8" fill="#c98016" />
+          <path d="M91 88 Q89 81 92 77 M98 87 Q97 80 100 76" stroke="#fff" strokeWidth="1.6" strokeOpacity="0.9" fill="none" strokeLinecap="round" />
         </g>
       ) : pose === 'thumbs' ? (
         <g>
-          <motion.g
-            animate={{ rotate: [0, -10, 8, 0] }}
-            transition={{ duration: 0.7, repeat: 2 }}
-            style={{ transformOrigin: '65px 68px' }}
-          >
-            <path d="M64 68 Q72 60 71 50" stroke="#1f4419" strokeWidth="6.5" strokeLinecap="round" fill="none" />
-            <circle cx="71" cy="48" r="4.2" fill="url(#chefSkin)" stroke="#7a451c" strokeWidth="0.6" />
-            <rect x="69.5" y="40.5" width="3.2" height="6.5" rx="1.6" fill="url(#chefSkin)" stroke="#7a451c" strokeWidth="0.5" />
-          </motion.g>
+          <path d="M90 118 Q103 116 101 94" stroke="#173212" strokeWidth="13" strokeLinecap="round" fill="none" />
+          <circle cx="101" cy="89" r="7.5" fill="url(#grAnnaSkin)" stroke="#7a451c" strokeWidth="1" />
+          <rect x="98" y="75" width="6" height="12" rx="3" fill="url(#grAnnaSkin)" stroke="#7a451c" strokeWidth="0.9" />
+        </g>
+      ) : pose === 'point' ? (
+        <g>
+          <path d="M90 118 Q106 108 109 86" stroke="#173212" strokeWidth="13" strokeLinecap="round" fill="none" />
+          <circle cx="109" cy="81" r="7" fill="url(#grAnnaSkin)" stroke="#7a451c" strokeWidth="1" />
+          <rect x="106.5" y="66" width="5" height="12" rx="2.5" fill="url(#grAnnaSkin)" stroke="#7a451c" strokeWidth="0.8" />
+        </g>
+      ) : pose === 'think' ? (
+        <g>
+          <path d="M90 118 Q98 98 78 86" stroke="#173212" strokeWidth="13" strokeLinecap="round" fill="none" />
+          <circle cx="74" cy="84" r="6.8" fill="url(#grAnnaSkin)" stroke="#7a451c" strokeWidth="1" />
         </g>
       ) : (
-        <motion.g
-          animate={pose === 'wave' ? { rotate: [0, 14, -8, 14, 0] } : { rotate: [0, 6, 0] }}
-          transition={{ duration: pose === 'wave' ? 1.4 : 2.2, repeat: Infinity, repeatDelay: 2.5 }}
-          style={{ transformOrigin: '64px 66px' }}
-        >
-          <path d="M64 67 Q73 60 76 48" stroke="#1f4419" strokeWidth="6.5" strokeLinecap="round" fill="none" />
-          <circle cx="76.5" cy="46" r="4.4" fill="url(#chefSkin)" stroke="#7a451c" strokeWidth="0.6" />
-          {pose === 'point' && (
-            <rect x="75" y="38.5" width="3" height="7" rx="1.5" fill="url(#chefSkin)" stroke="#7a451c" strokeWidth="0.5" />
-          )}
-        </motion.g>
+        <g>
+          {/* Welcoming wave */}
+          <path d="M90 118 Q105 106 106 80" stroke="#173212" strokeWidth="13" strokeLinecap="round" fill="none" />
+          <ellipse cx="106" cy="74" rx="7.5" ry="9" transform="rotate(14 106 74)" fill="url(#grAnnaSkin)" stroke="#7a451c" strokeWidth="1" />
+        </g>
       )}
     </svg>
   );
 }
 
+export interface CheerEvent {
+  item: MenuItemDTO;
+  rect: { left: number; right: number; top: number; height: number; width: number } | null;
+  ts: number;
+}
+
 interface ChefRaghavanGuideProps {
   menuItems: MenuItemDTO[];
-  lastAddedDish: { item: MenuItemDTO; ts: number } | null;
+  activeCategory: string | null;
+  cheerEvent: CheerEvent | null;
   onSelectDish: (item: MenuItemDTO) => void;
-  onPickMood: (mood: 'satvik' | 'spicy' | 'sweet') => void;
+  onQuickAdd: (item: MenuItemDTO, originEl?: HTMLElement | null) => void;
+  tableCode?: string;
 }
 
 export function ChefRaghavanGuide({
   menuItems,
-  lastAddedDish,
+  activeCategory,
+  cheerEvent,
   onSelectDish,
-  onPickMood,
+  onQuickAdd,
+  tableCode,
 }: ChefRaghavanGuideProps) {
-  const [activeScript, setActiveScript] = useState<SectionScript>(SECTION_SCRIPTS[0]);
-  const [bubbleOpen, setBubbleOpen] = useState(false);
-  const [muted, setMuted] = useState(false);
-  const [overrideText, setOverrideText] = useState<string | null>(null);
-  const [overridePose, setOverridePose] = useState<ChefPose | null>(null);
-  const [recommendedDish, setRecommendedDish] = useState<MenuItemDTO | null>(null);
-  const [cheerCount, setCheerCount] = useState(0);
-  const [vw, setVw] = useState(1280);
-  const quietTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const seenSectionsRef = useRef<Set<string>>(new Set());
+  const [ready, setReady] = useState(false);
+  const [talking, setTalking] = useState(false);
+  const [pose, setPose] = useState<ChefPose>('wave');
+  const [bubbleLine, setBubbleLine] = useState('');
+  const [bubbleDish, setBubbleDish] = useState<MenuItemDTO | null>(null);
+  const [popKey, setPopKey] = useState(0);
+
+  // Floating #cheer popup right next to whichever dish card was just added!
+  const [cheer, setCheer] = useState<{
+    on: boolean;
+    x: number;
+    y: number;
+    flip: boolean;
+    text: string;
+    key: number;
+  }>({ on: false, x: 0, y: 0, flip: false, text: '', key: 0 });
+
+  const kindIdxRef = useRef(0);
+  const shownIdsRef = useRef<string[]>([]);
+  const addCountRef = useRef(0);
+  const talkTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cheerTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const armedHelloRef = useRef(true);
 
   const famousDosa = useMemo(
     () => menuItems.find((m) => m.name.toLowerCase().includes('g7 spl. dosa')) || menuItems[0] || null,
     [menuItems]
   );
 
-  // Track viewport width so Chef glides smoothly right ↔ left across any screen size
-  useEffect(() => {
-    const onResize = () => setVw(window.innerWidth);
-    onResize();
-    window.addEventListener('resize', onResize, { passive: true });
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
-
-  // Restore mute preference cleanly
-  useEffect(() => {
-    try {
-      setMuted(sessionStorage.getItem('g7-chef-mute') === '1');
-    } catch {}
-  }, []);
-
-  const showBubbleTemporarily = (ms = 6500) => {
-    if (quietTimerRef.current) clearTimeout(quietTimerRef.current);
-    setBubbleOpen(true);
-    quietTimerRef.current = setTimeout(() => {
-      setBubbleOpen(false);
-      setOverrideText(null);
-      setOverridePose(null);
-    }, ms);
+  const say = (line: string, dish: MenuItemDTO | null, nextPose: ChefPose, ms = 6500) => {
+    setPose(nextPose);
+    setBubbleLine(line);
+    setBubbleDish(dish);
+    setPopKey((k) => k + 1);
+    setReady(true);
+    setTalking(true);
+    if (talkTimerRef.current) clearTimeout(talkTimerRef.current);
+    talkTimerRef.current = setTimeout(() => setTalking(false), ms);
   };
 
-  // Welcome greeting shortly after page load
+  // Pick a fresh smart dish by kind (mirrors Asha's exact annaPick logic)
+  const pickDish = (kind: SuggestKind): MenuItemDTO | null => {
+    if (menuItems.length === 0) return null;
+    const hr = new Date().getHours();
+    const match = (it: MenuItemDTO) => {
+      if (kind === 'veg') return it.isJainAvailable && it.course !== 'beverage' && it.course !== 'dessert';
+      if (kind === 'spicy') return it.spicy >= 2 || /karam|65|chilli|chilly|schezwan|kolhapuri|pepper/i.test(it.name);
+      if (kind === 'sweet') return it.course === 'dessert' || /lassi|juice|ice cream/i.test(it.name);
+      if (kind === 'popular') return it.featured;
+      // Time-of-day surprise
+      const c =
+        hr < 11
+          ? ['breakfast', 'beverage']
+          : hr < 16
+          ? ['main', 'rice', 'breakfast']
+          : hr < 19
+          ? ['starter', 'beverage', 'dessert']
+          : ['main', 'rice', 'starter'];
+      return c.includes(it.course || '');
+    };
+    let pool = menuItems.filter((it) => it.available && !shownIdsRef.current.includes(it.id) && match(it));
+    if (pool.length === 0) {
+      shownIdsRef.current = [];
+      pool = menuItems.filter((it) => it.available && match(it));
+    }
+    const chosen = (pool.length ? pool : menuItems)[Math.floor(Math.random() * (pool.length || menuItems.length))];
+    if (chosen) shownIdsRef.current.push(chosen.id);
+    return chosen || null;
+  };
+
+  const cycleAskChef = () => {
+    const kind = KINDS[kindIdxRef.current++ % KINDS.length];
+    const dish = kind === 'popular' && famousDosa && !shownIdsRef.current.includes(famousDosa.id)
+      ? (shownIdsRef.current.push(famousDosa.id), famousDosa)
+      : pickDish(kind);
+    if (!dish) return;
+    const prefix: Record<SuggestKind, string> = {
+      veg: 'Satvik pick:',
+      spicy: 'Want real heat? Try',
+      sweet: 'Something sweet?',
+      popular: 'Everybody loves the',
+      surprise: 'Trust me on this one:',
+    };
+    say(
+      prefix[kind],
+      dish,
+      kind === 'popular' || kind === 'surprise' ? 'plate' : 'point',
+      7000
+    );
+  };
+
+  // Show peeking chef gently once menu loads & say Namaskaram after Giant Dosa intro finishes!
   useEffect(() => {
+    if (menuItems.length === 0 || !armedHelloRef.current) return;
+    armedHelloRef.current = false;
+    const showTimer = setTimeout(() => setReady(true), 1800);
+    const helloTimer = setTimeout(() => {
+      say(
+        tableCode
+          ? `Namaskaram, table ${tableCode}! I’m Chef Raghavan. Tap me any time for a suggestion.`
+          : 'Namaskaram! I’m Chef Raghavan. Tap me any time for a suggestion.',
+        null,
+        'wave',
+        5500
+      );
+    }, 5500);
+    return () => {
+      clearTimeout(showTimer);
+      clearTimeout(helloTimer);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [menuItems.length]);
+
+  // Category Drawer suggestion (mirrors Asha's exact annaOnCat!)
+  useEffect(() => {
+    if (!activeCategory || menuItems.length === 0) return;
     const t = setTimeout(() => {
-      if (!muted) showBubbleTemporarily(6000);
-    }, 5600); // waits until giant dosa intro settles
+      const list =
+        activeCategory === '__SATVIK__'
+          ? menuItems.filter((m) => m.isJainAvailable)
+          : activeCategory === '__ALL__'
+          ? menuItems.filter((m) => m.featured)
+          : menuItems.filter((m) => m.category === activeCategory);
+      const pick = list.find((m) => m.featured) || list[0];
+      if (!pick) return;
+      const lines: Record<string, string> = {
+        'Hot Beverages': 'Coffee first! Try the',
+        'Cold Beverages': 'Cool refresh:',
+        Breakfast: 'Good morning! Try the',
+        'Mini Tiffin': 'Best way to taste all:',
+        'Lunch & Thalis': 'Pure wholesome feast:',
+        Soups: 'Warm start:',
+        Starters: 'Something crispy?',
+        'Indian Breads': 'To scoop the curry:',
+        'Main Course': 'Start with the',
+        'Rice & Noodles': 'My favourite here:',
+        'Ice Cream': 'Sweet ending?',
+        __SATVIK__: 'Pure Satvik, zero onion/garlic:',
+      };
+      say(lines[activeCategory] || 'Try the', pick, 'point', 6000);
+    }, 1200);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [activeCategory]);
 
-  // Roam smoothly across left/right sides as user scrolls past each section!
+  // Exact Asha #cheer popup anchored right next to the dish card added to bag + pairing follow-up!
   useEffect(() => {
-    const elements = SECTION_SCRIPTS.map((sc) => ({
-      sc,
-      el: document.getElementById(sc.id),
-    })).filter((x): x is { sc: SectionScript; el: HTMLElement } => Boolean(x.el));
+    if (!cheerEvent) return;
+    const n = addCountRef.current++;
+    const r = cheerEvent.rect;
+    let cheered = false;
 
-    if (elements.length === 0) return;
+    if (r && r.width > 0 && r.top >= -40 && r.top <= window.innerHeight) {
+      const isPhone = window.innerWidth <= 820;
+      const W = isPhone ? 190 : 256;
+      const H = isPhone ? 116 : 152;
+      const fitsRight = r.right + W - 36 < window.innerWidth;
+      const rawX = fitsRight ? r.right - 36 : r.left - W + 36;
+      const rawY = r.top + r.height * 0.35 - H / 2;
+      const x = Math.max(8, Math.min(window.innerWidth - W - 8, rawX));
+      const y = Math.max(72, Math.min(window.innerHeight - H - (isPhone ? 96 : 20), rawY));
 
-    const io = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length === 0) return;
-        const hit = elements.find((x) => x.el === visible[0].target);
-        if (!hit) return;
+      setCheer({
+        on: true,
+        x,
+        y,
+        flip: !fitsRight,
+        text: CHEER_LINES[n % CHEER_LINES.length],
+        key: Date.now(),
+      });
+      if (cheerTimerRef.current) clearTimeout(cheerTimerRef.current);
+      cheerTimerRef.current = setTimeout(() => {
+        setCheer((prev) => ({ ...prev, on: false }));
+      }, 2400);
+      cheered = true;
+    }
 
-        setActiveScript(hit.sc);
-        setOverrideText(null);
-        setOverridePose(null);
-
-        if (!muted && !seenSectionsRef.current.has(hit.sc.id)) {
-          seenSectionsRef.current.add(hit.sc.id);
-          if (hit.sc.id !== 'specials') {
-            showBubbleTemporarily(6500);
-          }
-        }
-      },
-      { threshold: [0.35, 0.55] }
+    // Suggest a smart pairing 2.3s later (exact annaOnAdd behavior!)
+    const pairCat =
+      cheerEvent.item.course === 'breakfast'
+        ? 'Hot Beverages'
+        : cheerEvent.item.course === 'main'
+        ? 'Indian Breads'
+        : cheerEvent.item.course === 'starter'
+        ? 'Cold Beverages'
+        : cheerEvent.item.course === 'rice'
+        ? 'Starters'
+        : 'Ice Cream';
+    const pair = menuItems.find(
+      (d) => d.id !== cheerEvent.item.id && d.category === pairCat && d.available
     );
 
-    elements.forEach(({ el }) => io.observe(el));
-    return () => io.disconnect();
+    const followTimer = setTimeout(() => {
+      if (pair && n % 2 === 0) {
+        say('Goes great with that:', pair, 'point', 6000);
+      } else if (!cheered) {
+        say(ADD_SHORT_LINES[n % ADD_SHORT_LINES.length], null, 'thumbs', 3200);
+      }
+    }, cheered ? 2300 : 400);
+
+    return () => clearTimeout(followTimer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [muted]);
-
-  // Cheer excitedly whenever the user adds a dish to the bag!
-  useEffect(() => {
-    if (!lastAddedDish) return;
-    setCheerCount((c) => c + 1);
-    if (muted) return;
-    const line = CHEER_LINES[cheerCount % CHEER_LINES.length];
-    setOverrideText(`${line} Added ${lastAddedDish.item.name}!`);
-    setOverridePose('thumbs');
-
-    // Smart pairing suggestion inside Chef's bubble!
-    const wantCat =
-      lastAddedDish.item.course === 'breakfast'
-        ? 'Hot Beverages'
-        : lastAddedDish.item.course === 'main'
-        ? 'Indian Breads'
-        : lastAddedDish.item.course === 'starter'
-        ? 'Cold Beverages'
-        : 'Ice Cream';
-    const pair = menuItems.find((d) => d.id !== lastAddedDish.item.id && d.category === wantCat && d.available);
-    setRecommendedDish(pair || famousDosa);
-    showBubbleTemporarily(6800);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lastAddedDish?.ts]);
-
-  const pickSurpriseDish = () => {
-    const hr = new Date().getHours();
-    const wanted =
-      hr < 11
-        ? ['Breakfast', 'Hot Beverages']
-        : hr < 16
-        ? ['Lunch & Thalis', 'Rice & Noodles']
-        : hr < 19
-        ? ['Starters', 'Hot Beverages', 'Ice Cream']
-        : ['Main Course', 'Rice & Noodles', 'Indian Breads'];
-    const pool = menuItems.filter((m) => m.available && wanted.includes(m.category));
-    const chosen = (pool.length ? pool : menuItems)[Math.floor(Math.random() * (pool.length || menuItems.length))];
-    if (chosen) {
-      setRecommendedDish(chosen);
-      setOverrideText(`Chef’s ${hr < 11 ? 'morning' : hr < 16 ? 'lunch' : hr < 19 ? 'evening' : 'dinner'} pick: try our ${chosen.name}!`);
-      setOverridePose('plate');
-      showBubbleTemporarily(8500);
-    }
-  };
-
-  const runAction = (action?: SectionScript['ctaAction']) => {
-    if (!action) return;
-    if (action === 'dosa' && famousDosa) {
-      onSelectDish(famousDosa);
-      setBubbleOpen(false);
-    } else if (action === 'satvik') {
-      onPickMood('satvik');
-      setBubbleOpen(false);
-    } else if (action === 'spicy') {
-      onPickMood('spicy');
-      setBubbleOpen(false);
-    } else if (action === 'sweet') {
-      onPickMood('sweet');
-      setBubbleOpen(false);
-    } else if (action === 'surprise') {
-      pickSurpriseDish();
-    }
-  };
-
-  const toggleMute = () => {
-    const next = !muted;
-    setMuted(next);
-    try {
-      sessionStorage.setItem('g7-chef-mute', next ? '1' : '0');
-    } catch {}
-    if (next) setBubbleOpen(false);
-    else showBubbleTemporarily(4500);
-  };
-
-  const isLeft = activeScript.side === 'left';
-  const currentPose = overridePose || activeScript.pose;
-  const currentText = overrideText || activeScript.text;
-
-  const targetX = isLeft ? 0 : Math.max(0, vw - (vw < 640 ? 96 : 116));
+  }, [cheerEvent?.ts]);
 
   return (
-    <motion.div
-      initial={false}
-      animate={{
-        x: targetX,
-        y: -activeScript.yOffset,
-      }}
-      transition={{ type: 'spring', stiffness: 95, damping: 17, mass: 0.9 }}
-      className="fixed left-4 bottom-[144px] md:bottom-[92px] z-40 flex flex-col items-center pointer-events-none"
-    >
-      {/* Smart Roaming Speech Bubble */}
-      <AnimatePresence>
-        {bubbleOpen && (
-          <motion.div
-            key={`${activeScript.id}-${overrideText || 'base'}`}
-            initial={{ opacity: 0, y: 12, scale: 0.92 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.92 }}
-            transition={{ type: 'spring', stiffness: 280, damping: 24 }}
-            className={`absolute bottom-[106%] pointer-events-auto w-[262px] sm:w-[292px] rounded-[22px] bg-white border-2 border-[#bf8d30]/60 shadow-[0_22px_50px_-10px_rgba(0,0,0,0.45)] p-4 text-[#1f1e1a] space-y-3 ${
-              isLeft ? 'left-0 origin-bottom-left' : 'right-0 origin-bottom-right'
-            }`}
-          >
-            {/* Header */}
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-[#d97706]" />
-                <span className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#96681f]">
-                  Chef Raghavan · Live Guide
-                </span>
-              </div>
-              <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  onClick={toggleMute}
-                  className="p-1 rounded-full hover:bg-[#f6f2ea] text-[#6d6a62] hover:text-[#173212] cursor-pointer"
-                  title={muted ? 'Unmute chef tips' : 'Pause auto tips'}
-                  aria-label={muted ? 'Unmute chef tips' : 'Pause auto tips'}
-                >
-                  {muted ? <BellRing className="w-3.5 h-3.5" /> : <BellOff className="w-3.5 h-3.5" />}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setBubbleOpen(false)}
-                  className="p-1 rounded-full hover:bg-[#f6f2ea] text-[#6d6a62] hover:text-[#173212] cursor-pointer"
-                  aria-label="Close chef message"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-
-            <p className="text-xs sm:text-[13px] leading-relaxed text-[#3b3831]">
-              {currentText}
-            </p>
-
-            {/* Optional Recommended / Paired Dish Chip */}
-            {recommendedDish && (
-              <button
-                type="button"
-                onClick={() => {
-                  onSelectDish(recommendedDish);
-                  setBubbleOpen(false);
-                }}
-                className="w-full rounded-xl bg-[#fff8e1] hover:bg-[#f5c518]/30 border border-[#e4bb67] p-2 flex items-center gap-2.5 text-left transition-colors cursor-pointer"
-              >
-                <img
-                  src={recommendedDish.image}
-                  alt={recommendedDish.name}
-                  className="w-10 h-10 rounded-lg object-cover shrink-0"
-                />
-                <div className="min-w-0 flex-1">
-                  <p className="gr-serif text-sm font-bold text-[#173212] truncate">
-                    {recommendedDish.name}
-                  </p>
-                  <p className="text-[11px] font-semibold text-[#96681f]">
-                    {formatINR(recommendedDish.price)} · Tap to view
-                  </p>
-                </div>
-              </button>
-            )}
-
-            {/* Quick Concierge Chips */}
-            <div className="flex flex-wrap gap-1.5 pt-0.5">
-              {activeScript.ctaLabel && activeScript.ctaAction && (
-                <button
-                  type="button"
-                  onClick={() => runAction(activeScript.ctaAction)}
-                  className="px-2.5 py-1 rounded-full bg-[#173212] text-[#f5c518] text-[10.5px] font-bold hover:bg-[#2c4a2c] cursor-pointer transition-colors"
-                >
-                  {activeScript.ctaLabel}
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => { onPickMood('satvik'); setBubbleOpen(false); }}
-                className="px-2.5 py-1 rounded-full bg-emerald-50 text-[#173212] border border-emerald-200 text-[10.5px] font-semibold cursor-pointer"
-              >
-                Satvik / Jain
-              </button>
-              <button
-                type="button"
-                onClick={() => { onPickMood('spicy'); setBubbleOpen(false); }}
-                className="px-2.5 py-1 rounded-full bg-amber-50 text-[#b8382b] border border-amber-200 text-[10.5px] font-semibold cursor-pointer"
-              >
-                Spicy
-              </button>
-              <button
-                type="button"
-                onClick={pickSurpriseDish}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#faf8f4] text-[#96681f] border border-[#e8dfc9] text-[10.5px] font-semibold cursor-pointer"
-              >
-                <Utensils className="w-2.5 h-2.5" />
-                Pick for me
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Clicking Chef Raghavan toggles his bubble & wakes up a fresh tip */}
-      <motion.button
-        type="button"
-        whileHover={{ scale: 1.08, y: -3 }}
-        whileTap={{ scale: 0.94 }}
-        animate={{ y: [0, -5, 0] }}
-        transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
-        onClick={() => {
-          if (bubbleOpen) {
-            setBubbleOpen(false);
-          } else {
-            setRecommendedDish(null);
-            showBubbleTemporarily(9000);
-          }
-        }}
-        className="relative pointer-events-auto group flex flex-col items-center cursor-pointer focus:outline-none"
-        aria-label="Ask Chef Raghavan — your roaming G7 guide"
+    <>
+      {/* Exact Asha #anna: grounded waist-up host peeking at bottom-right! */}
+      <div
+        className={`gr-anna ${ready ? 'ready' : ''} ${talking ? 'on talk' : ''}`}
+        aria-live="polite"
       >
-        <ChefAvatar pose={currentPose} flip={isLeft} />
-        <span className="-mt-1.5 px-2.5 py-0.5 rounded-full bg-[#173212] border border-[#f5c518] text-[#f5c518] text-[9.5px] font-bold uppercase tracking-[0.14em] shadow-lg whitespace-nowrap">
-          {bubbleOpen ? 'Hide Tips' : 'Chef Help'}
-        </span>
-      </motion.button>
-    </motion.div>
+        <div
+          key={popKey}
+          className="gr-anna-bubble"
+          role="dialog"
+          aria-label="Chef Raghavan suggests"
+          onClick={(e) => {
+            if (!(e.target as HTMLElement).closest('button')) setTalking(false);
+          }}
+        >
+          <p className="gr-anna-say">
+            {bubbleLine}
+            {bubbleDish && (
+              <>
+                {' '}
+                <button
+                  type="button"
+                  className="gr-anna-dish"
+                  onClick={() => {
+                    onSelectDish(bubbleDish);
+                    setTalking(false);
+                  }}
+                >
+                  {bubbleDish.name}
+                </button>
+                <button
+                  type="button"
+                  className="gr-anna-plus"
+                  title={`Quick add ${bubbleDish.name}`}
+                  aria-label={`Quick add ${bubbleDish.name}`}
+                  onClick={(e) => {
+                    onQuickAdd(bubbleDish, e.currentTarget);
+                  }}
+                >
+                  +
+                </button>
+              </>
+            )}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          className="gr-anna-fig"
+          onClick={cycleAskChef}
+          aria-label="Ask Chef Raghavan for a suggestion"
+        >
+          <ChefWaistUp pose={pose} className="gr-anna-fig-svg" />
+        </button>
+      </div>
+
+      {/* Exact Asha #cheer: pops RIGHT NEXT to whichever dish card you just added! */}
+      <div
+        key={cheer.key}
+        className={`gr-cheer ${cheer.on ? 'on' : ''} ${cheer.flip ? 'flip' : ''}`}
+        style={{ left: `${cheer.x}px`, top: `${cheer.y}px` }}
+        aria-live="polite"
+      >
+        <ChefWaistUp pose="thumbs" className="gr-cheer-fig" />
+        <p>{cheer.text}</p>
+      </div>
+    </>
   );
 }

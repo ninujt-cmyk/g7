@@ -37,7 +37,7 @@ import { HeroTable } from '@/components/g7-restaurant/HeroTable';
 import { SpiceMapSection } from '@/components/g7-restaurant/SpiceMapSection';
 import { G7SpecialDosaShowcase } from '@/components/g7-restaurant/G7SpecialDosaShowcase';
 import { GiantDosaFlyby } from '@/components/g7-restaurant/GiantDosaFlyby';
-import { ChefRaghavanGuide } from '@/components/g7-restaurant/ChefRaghavanGuide';
+import { ChefRaghavanGuide, type CheerEvent } from '@/components/g7-restaurant/ChefRaghavanGuide';
 import {
   BanquetSection,
   JourneyCarousel,
@@ -80,7 +80,7 @@ export default function G7RestaurantPage() {
   const [flyOrbs, setFlyOrbs] = useState<FlyOrb[]>([]);
   const [bagBump, setBagBump] = useState(false);
   const [dosaRollSignal, setDosaRollSignal] = useState(0);
-  const [lastAddedDish, setLastAddedDish] = useState<{ item: MenuItemDTO; ts: number } | null>(null);
+  const [cheerEvent, setCheerEvent] = useState<CheerEvent | null>(null);
 
   const [menuItems, setMenuItems] = useState<MenuItemDTO[]>([]);
   const [loading, setLoading] = useState(true);
@@ -250,7 +250,13 @@ export default function G7RestaurantPage() {
     addItem({ item, quantity: 1 });
     triggerFlyToBag(item, originEl);
     setChefMessage(`Wonderful choice! ${item.name} is freshly queued for your bag.`);
-    setLastAddedDish({ item, ts: Date.now() });
+    const cardEl = originEl?.closest('.rounded-\\[26px\\], .rounded-2xl, button, div') || originEl;
+    const r = cardEl?.getBoundingClientRect?.();
+    setCheerEvent({
+      item,
+      rect: r ? { left: r.left, right: r.right, top: r.top, height: r.height, width: r.width } : null,
+      ts: Date.now(),
+    });
     toast({
       title: 'Added to G7 bag',
       description: `${item.name} · ${formatINR(item.price)}`,
@@ -795,12 +801,13 @@ export default function G7RestaurantPage() {
         <MessageCircle className="w-5 h-5" />
       </a>
 
-      {/* Roaming Chef Raghavan Guide (glides left ↔ right across every section for live help!) */}
+      {/* Exact Asha "Ask Anna" parity — peeking waist-up Chef Raghavan + #cheer popup next to added cards! */}
       <ChefRaghavanGuide
         menuItems={menuItems}
-        lastAddedDish={lastAddedDish}
+        activeCategory={activeCategorySheet}
+        cheerEvent={cheerEvent}
         onSelectDish={(dish) => setCustomizingItem(dish)}
-        onPickMood={handleChefMood}
+        onQuickAdd={(dish, el) => handleQuickAdd(dish, el)}
       />
 
       {/* Category Menu Scene Drawer */}
