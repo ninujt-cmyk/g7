@@ -313,14 +313,76 @@ export function JourneyCarousel() {
 /* -------------------------------------------------------------------------- */
 /* 3. ARTISAN PANTRY & GHEE SHOP WITH ANIMATED BEES (#shop)                   */
 /* -------------------------------------------------------------------------- */
-function TinyBee({ className }: { className?: string }) {
+function TinyBee({ className, idSuffix }: { className?: string; idSuffix: string }) {
   return (
-    <svg viewBox="0 0 36 28" className={cn('w-8 h-6 drop-shadow', className)} aria-hidden="true">
-      <ellipse className="gr-bee-wing" cx="14" cy="9" rx="7" ry="4" fill="#fffdf6" fillOpacity="0.9" stroke="#bf8d30" strokeWidth="0.6" />
-      <ellipse className="gr-bee-wing" cx="21" cy="8" rx="6" ry="3.5" fill="#fffdf6" fillOpacity="0.8" stroke="#bf8d30" strokeWidth="0.6" />
-      <ellipse cx="18" cy="17" rx="10" ry="6" fill="#f5c518" stroke="#173212" strokeWidth="1.2" />
-      <path d="M13 12 v10 M18 11 v12 M23 12 v10" stroke="#173212" strokeWidth="2.1" />
-      <circle cx="9" cy="16" r="1.4" fill="#173212" />
+    <svg
+      viewBox="0 0 64 48"
+      className={cn('drop-shadow-[0_6px_6px_rgba(25,14,0,0.45)] pointer-events-none select-none', className)}
+      aria-hidden="true"
+    >
+      <defs>
+        <radialGradient id={`abd-${idSuffix}`} cx="45%" cy="35%" r="65%">
+          <stop offset="0%" stopColor="#ffe16a" />
+          <stop offset="55%" stopColor="#d99714" />
+          <stop offset="100%" stopColor="#7a4405" />
+        </radialGradient>
+        <radialGradient id={`thx-${idSuffix}`} cx="45%" cy="30%" r="70%">
+          <stop offset="0%" stopColor="#6c4b1e" />
+          <stop offset="55%" stopColor="#35210b" />
+          <stop offset="100%" stopColor="#140c04" />
+        </radialGradient>
+        <linearGradient id={`wing-${idSuffix}`} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.88" />
+          <stop offset="55%" stopColor="#f9f1d8" stopOpacity="0.52" />
+          <stop offset="100%" stopColor="#e5cf93" stopOpacity="0.28" />
+        </linearGradient>
+      </defs>
+
+      {/* Delicate legs tucked beneath thorax */}
+      <g stroke="#1c1106" strokeWidth="1.25" strokeLinecap="round" fill="none">
+        <path d="M24 30 Q21 35 18 37" />
+        <path d="M28 31 Q27 37 25 39" />
+        <path d="M33 30 Q35 36 39 38" />
+        <path d="M22 28 Q17 32 14 33" />
+      </g>
+
+      {/* Translucent veined fluttering rear wing */}
+      <g className="gr-bee-wing-r">
+        <ellipse cx="38" cy="14" rx="11.5" ry="5.2" transform="rotate(-24 38 14)" fill={`url(#wing-${idSuffix})`} stroke="#8b6b36" strokeWidth="0.65" />
+        <path d="M30 18 Q37 13 46 10 M33 17 Q39 16 44 15" stroke="#8b6b36" strokeWidth="0.4" strokeOpacity="0.55" fill="none" />
+      </g>
+
+      {/* Translucent veined fluttering front wing */}
+      <g className="gr-bee-wing-l">
+        <ellipse cx="22" cy="12" rx="13.5" ry="5.8" transform="rotate(26 22 12)" fill={`url(#wing-${idSuffix})`} stroke="#7a5a29" strokeWidth="0.7" />
+        <path d="M29 19 Q21 12 11 7 M26 18 Q19 14 13 13 M22 13 Q18 10 15 9" stroke="#7a5a29" strokeWidth="0.45" strokeOpacity="0.6" fill="none" />
+      </g>
+
+      {/* Stinger */}
+      <path d="M51 28.5 L57 30.2 L50.8 31.2 Z" fill="#1b1106" />
+
+      {/* Realistic shaded curved honeybee abdomen with natural black bands */}
+      <ellipse cx="41" cy="27.5" rx="12" ry="7.4" transform="rotate(10 41 27.5)" fill={`url(#abd-${idSuffix})`} stroke="#382208" strokeWidth="0.75" />
+      <path d="M34 20.8 Q36.8 27 33.8 33.5" stroke="#180e04" strokeWidth="2.8" strokeLinecap="round" fill="none" />
+      <path d="M39.5 20.6 Q42.8 27.5 39.2 34.4" stroke="#180e04" strokeWidth="2.9" strokeLinecap="round" fill="none" />
+      <path d="M45 21.6 Q47.8 27.8 44.5 33.8" stroke="#180e04" strokeWidth="2.6" strokeLinecap="round" fill="none" />
+      <path d="M49.5 23.6 Q51.4 27.8 49 31.8" stroke="#180e04" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+      {/* Glossy sunlight highlight along top of abdomen */}
+      <ellipse cx="41" cy="23.6" rx="7.2" ry="1.6" transform="rotate(10 41 23.6)" fill="#fff4b8" fillOpacity="0.48" />
+
+      {/* Fuzzy dark golden-brown thorax */}
+      <ellipse cx="26.5" cy="25.5" rx="7.5" ry="6.6" fill={`url(#thx-${idSuffix})`} stroke="#140c04" strokeWidth="0.6" />
+      <path d="M22 22.5 C24.5 19.5, 29 19.8, 31 22.5" stroke="#d19a2a" strokeWidth="1.2" strokeOpacity="0.55" fill="none" />
+      <path d="M21 25 C24 22.5, 29 22.5, 32 25" stroke="#c78b1b" strokeWidth="1" strokeOpacity="0.45" fill="none" />
+
+      {/* Head & compound eye */}
+      <circle cx="17.8" cy="25.2" r="4.8" fill="#180f05" />
+      <ellipse cx="16.2" cy="24.5" rx="2.1" ry="2.8" fill="#090603" />
+      <circle cx="15.4" cy="23.5" r="0.65" fill="#fffdf6" fillOpacity="0.7" />
+
+      {/* Delicate segmented antennae */}
+      <path d="M15.2 21.8 Q11.5 17.5 8 18.2" stroke="#1a1006" strokeWidth="1.15" strokeLinecap="round" fill="none" />
+      <path d="M16.8 20.8 Q14.5 15.5 11.2 14.5" stroke="#1a1006" strokeWidth="1.15" strokeLinecap="round" fill="none" />
     </svg>
   );
 }
@@ -339,16 +401,42 @@ export function PantryShopSection({
     >
       <div className="max-w-[1360px] mx-auto grid lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-5 relative">
-          <div className="relative rounded-[32px] overflow-hidden bg-gradient-to-br from-[#fff6dc] via-[#f6e9c7] to-[#f5c518]/45 border border-[#e8dfc9] p-4 shadow-xl">
-            <img
-              src="/images/dishes/veg-biryani.webp"
-              alt="G7 A2 Ghee & Celebration Hampers"
-              className="w-full h-[360px] object-cover rounded-[24px]"
-            />
-            <TinyBee className="absolute top-10 left-8 gr-bee-1" />
-            <TinyBee className="absolute top-24 right-10 gr-bee-2" />
-            <span className="absolute bottom-7 left-7 px-3.5 py-1.5 rounded-full bg-[#173212] text-[#f3dc9f] text-[11px] font-semibold uppercase tracking-[0.18em] shadow">
-              Pure A2 Bilona Craft
+          <div className="relative rounded-[32px] bg-gradient-to-br from-[#fff6dc] via-[#f6e9c7] to-[#f5c518]/50 border border-[#e8dfc9] p-4 shadow-xl">
+            <div className="relative overflow-hidden rounded-[24px]">
+              <img
+                src="/images/dishes/wild-honey.webp"
+                alt="Golden raw wild honey dripping from wooden dipper into glass jar"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-[370px] object-cover"
+              />
+              {/* Subtle warm amber rim glow */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-[#3a1f05]/45 via-transparent to-[#f5c518]/12 pointer-events-none"
+              />
+              {/* Delicate curved dotted pollen trails */}
+              <svg
+                viewBox="0 0 400 370"
+                className="absolute inset-0 w-full h-full pointer-events-none opacity-45"
+                aria-hidden="true"
+              >
+                <path d="M 38 78 Q 105 32, 185 88 T 318 68" fill="none" stroke="#fff3c4" strokeWidth="1.2" strokeDasharray="3 7" />
+                <path d="M 340 215 Q 275 168, 225 225 T 95 255" fill="none" stroke="#ffe794" strokeWidth="1.1" strokeDasharray="2 8" />
+              </svg>
+            </div>
+
+            {/* 7 lifelike animated honeybees hovering around the dripping honey & card edges */}
+            <TinyBee idSuffix="1" className="w-11 h-8 absolute top-6 left-6 gr-bee-1 z-20" />
+            <TinyBee idSuffix="2" className="w-10 h-7 absolute top-16 right-6 gr-bee-2 z-20" />
+            <TinyBee idSuffix="3" className="w-9 h-7 absolute top-36 left-2 gr-bee-3 z-20" />
+            <TinyBee idSuffix="4" className="w-12 h-9 absolute top-44 right-14 gr-bee-4 z-20" />
+            <TinyBee idSuffix="5" className="w-7 h-5 absolute bottom-20 left-12 gr-bee-5 z-20" />
+            <TinyBee idSuffix="6" className="w-8 h-6 absolute -top-2 right-24 gr-bee-6 z-20" />
+            <TinyBee idSuffix="7" className="w-9 h-7 absolute bottom-12 right-5 gr-bee-7 z-20" />
+
+            <span className="absolute bottom-7 left-7 px-3.5 py-1.5 rounded-full bg-[#173212] text-[#f5c518] text-[11px] font-semibold uppercase tracking-[0.18em] shadow-lg border border-[#f5c518]/40 z-20">
+              Pure Wild Forest Honey
             </span>
           </div>
         </div>
@@ -359,11 +447,11 @@ export function PantryShopSection({
               Take G7 Home
             </p>
             <h2 className="gr-serif text-4xl sm:text-5xl text-[#173212] font-medium mb-3">
-              Signature Boxes &amp;{' '}
+              Wild Honey &amp;{' '}
               <em className="italic text-[#96681f]">Artisan Staples.</em>
             </h2>
             <p className="text-sm sm:text-base text-[#5d594d] max-w-xl leading-relaxed">
-              Carry the aroma of G7 Restaurant home on your highway journey — celebration feast hampers, filter kaapi flasks, and A2 ghee classics.
+              Carry the golden sweetness of Srikalahasti home on your highway journey — raw forest honey, pure cow ghee classics, filter kaapi, and our famous G7 Spl. Dosa.
             </p>
           </div>
 
