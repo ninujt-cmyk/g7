@@ -35,13 +35,13 @@ import { ActiveOrderBanner } from '@/components/ordering/ActiveOrderBanner';
 import { G7RestaurantIntro } from '@/components/g7-restaurant/G7RestaurantIntro';
 import { HeroTable } from '@/components/g7-restaurant/HeroTable';
 import { SpiceMapSection } from '@/components/g7-restaurant/SpiceMapSection';
+import { G7SpecialDosaShowcase } from '@/components/g7-restaurant/G7SpecialDosaShowcase';
 import {
   BanquetSection,
   ChefHostMascot,
   JourneyCarousel,
   PantryShopSection,
   RestaurantWordmarkFooter,
-  SpotlightSection,
   TableQrModal,
   TriviaAndStorySection,
   VisitMapSection,
@@ -510,10 +510,11 @@ export default function G7RestaurantPage() {
         </div>
       </section>
 
-      {/* 4. Moody Dark Forest Spotlight + Dedicated Right Heat Panel */}
-      <SpotlightSection
+      {/* 4. SHOWSTOPPER: Cinematic 3D G7 Special Dosa Showcase with Exploding Real Ingredients */}
+      <G7SpecialDosaShowcase
         dish={spotlightDish}
         onOpenDish={(dish) => setCustomizingItem(dish)}
+        onQuickAdd={(dish, el) => handleQuickAdd(dish, el)}
       />
 
       {/* 5. Menu Section: Search + Satvik Band with Mini Dish Circles + Vertical 3:4 Category Tiles */}
