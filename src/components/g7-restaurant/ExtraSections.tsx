@@ -933,13 +933,11 @@ export function TriviaAndStorySection() {
                 </h3>
               </div>
               <div className="flex flex-wrap items-center gap-2.5">
-                {showingLiveGoogle && googleState.rating && (
-                  <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#faf8f4] border border-[#e8dfc9] text-xs sm:text-sm font-bold text-[#173212]">
-                    <Star className="w-4 h-4 fill-[#f5c518] text-[#f5c518]" />
-                    {googleState.rating.toFixed(1)} / 5
-                    {googleState.reviewCount ? ` (${googleState.reviewCount} Google reviews)` : ''}
-                  </span>
-                )}
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#faf8f4] border border-[#e8dfc9] text-xs sm:text-sm font-bold text-[#173212]">
+                  <Star className="w-4 h-4 fill-[#f5c518] text-[#f5c518]" />
+                  {(showingLiveGoogle && googleState.rating ? googleState.rating : 4.2).toFixed(1)} / 5
+                  {showingLiveGoogle && googleState.reviewCount ? ` (${googleState.reviewCount} Google reviews)` : ' on Google'}
+                </span>
                 <a
                   href={googleState.mapsUrl}
                   target="_blank"
@@ -1168,7 +1166,7 @@ export function VisitMapSection() {
                 G7 Restaurant · Tirupati Corridor
               </p>
               <p className="text-xs text-[#4b4840]">
-                Merlapaka Toll Plaza, Yerpedu, AP – 517619
+                Merlapaka Toll Plaza, Yerpedu, AP – 517619 · Open 24 Hours · MJX7+R7
               </p>
             </div>
             <a

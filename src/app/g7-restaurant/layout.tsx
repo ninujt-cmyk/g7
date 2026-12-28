@@ -48,11 +48,8 @@ const RESTAURANT_JSON_LD = {
     postalCode: '517619',
     addressCountry: 'IN',
   },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.9',
-    reviewCount: '1069',
-  },
+  openingHours: 'Mo-Su 00:00-23:59',
+  telephone: '+91-94917-08080',
 };
 
 export default function G7RestaurantLayout({
