@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
+  ArrowUp,
   ChevronLeft,
   ChevronRight,
   Compass,
@@ -862,6 +863,7 @@ export function G7RestaurantClient() {
       <PantryShopSection
         pantryItems={pantryItems}
         onSelectDish={(item) => setCustomizingItem(item)}
+        onQuickAdd={(dish, el) => handleQuickAdd(dish, el)}
       />
 
       {/* 9. Banquet & Décor Showcase with Numbered Rows */}
@@ -913,6 +915,23 @@ export function G7RestaurantClient() {
           Call
         </a>
       </nav>
+
+      {/* Floating Back-to-Top Arrow (shows after scrolling down, clear of WhatsApp & Raghavan) */}
+      <AnimatePresence>
+        {scrollPct > 18 && (
+          <motion.button
+            type="button"
+            aria-label="Back to top"
+            initial={{ opacity: 0, y: 12, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 10, scale: 0.9 }}
+            onClick={() => jumpTo('top')}
+            className="fixed left-4 bottom-36 md:bottom-20 z-30 w-10 h-10 rounded-full bg-[#173212] hover:bg-[#2c4a2c] text-[#f5c518] shadow-lg flex items-center justify-center border border-[#bf8d30]/50 cursor-pointer transition-colors"
+          >
+            <ArrowUp className="w-4 h-4" />
+          </motion.button>
+        )}
+      </AnimatePresence>
 
       {/* Floating WhatsApp Concierge Button */}
       <a

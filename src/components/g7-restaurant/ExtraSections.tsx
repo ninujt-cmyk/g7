@@ -10,6 +10,7 @@ import {
   Flame,
   Mail,
   MapPin,
+  MessageCircle,
   Phone,
   Plus,
   QrCode,
@@ -307,6 +308,34 @@ export function JourneyCarousel() {
             />
           </button>
         </div>
+
+        {/* Clickable progress line + step dots (Asha .jr-dots / .jr-line feel) */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+          <div className="flex items-center gap-2">
+            {JOURNEY_STEPS.map((s, i) => (
+              <button
+                key={s.num}
+                type="button"
+                onClick={() => setIdx(i)}
+                aria-label={`Go to step ${s.num}: ${s.title}`}
+                className={cn(
+                  'h-2 rounded-full transition-all cursor-pointer',
+                  i === idx ? 'w-10 bg-[#173212]' : 'w-2.5 bg-[#e2d8c0] hover:bg-[#bf8d30]'
+                )}
+              />
+            ))}
+          </div>
+          <div className="flex-1 max-w-md h-1 rounded-full bg-[#ebe6dc] overflow-hidden hidden sm:block">
+            <motion.div
+              className="h-full rounded-full bg-gradient-to-r from-[#173212] via-[#bf8d30] to-[#f5c518]"
+              animate={{ width: `${((idx + 1) / JOURNEY_STEPS.length) * 100}%` }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            />
+          </div>
+          <span className="text-[11px] uppercase tracking-[0.18em] text-[#96681f] font-semibold">
+            {step.kicker}
+          </span>
+        </div>
       </div>
     </section>
   );
@@ -392,9 +421,11 @@ function TinyBee({ className, idSuffix }: { className?: string; idSuffix: string
 export function PantryShopSection({
   pantryItems,
   onSelectDish,
+  onQuickAdd,
 }: {
   pantryItems: MenuItemDTO[];
   onSelectDish: (item: MenuItemDTO) => void;
+  onQuickAdd?: (item: MenuItemDTO, el?: HTMLElement | null) => void;
 }) {
   return (
     <section
@@ -480,9 +511,18 @@ export function PantryShopSection({
                     <span className="font-semibold text-sm text-[#173212]">
                       {formatINR(item.price)}
                     </span>
-                    <span className="w-7 h-7 rounded-full border border-[#173212]/25 group-hover:bg-[#173212] group-hover:text-[#f5c518] flex items-center justify-center transition-colors">
+                    <button
+                      type="button"
+                      aria-label={`Quick add ${item.name}`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (onQuickAdd) onQuickAdd(item, e.currentTarget);
+                        else onSelectDish(item);
+                      }}
+                      className="w-7 h-7 rounded-full border border-[#173212]/25 hover:bg-[#173212] hover:text-[#f5c518] group-hover:border-[#bf8d30] flex items-center justify-center transition-colors cursor-pointer"
+                    >
                       <Plus className="w-3.5 h-3.5" />
-                    </span>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -551,6 +591,15 @@ export function BanquetSection() {
             >
               <Phone className="w-4 h-4 text-[#96681f]" />
               Call Catering Desk
+            </a>
+            <a
+              href="https://wa.me/919491708080?text=Namaskaram%20G7%20Restaurant%2C%20I%20would%20like%20to%20enquire%20about%20Banquet%20Hall%20%26%20Pure%20Veg%20Catering."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-[#1f8a4c] hover:bg-[#176c3a] text-white text-sm font-semibold transition-colors shadow-sm"
+            >
+              <MessageCircle className="w-4 h-4" />
+              WhatsApp Quote
             </a>
           </div>
         </div>

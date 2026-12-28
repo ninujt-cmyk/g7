@@ -175,8 +175,7 @@ export function ChefRaghavanGuide({
     return chosen || null;
   };
 
-  const cycleAskChef = () => {
-    const kind = KINDS[kindIdxRef.current++ % KINDS.length];
+  const suggestForKind = (kind: SuggestKind) => {
     const dish =
       kind === 'popular' && famousDosa && !shownIdsRef.current.includes(famousDosa.id)
         ? (shownIdsRef.current.push(famousDosa.id), famousDosa)
@@ -196,7 +195,12 @@ export function ChefRaghavanGuide({
       spicy: 'point',
       sweet: 'thumbs',
     };
-    say(prefix[kind], dish, poseForKind[kind], 7000);
+    say(prefix[kind], dish, poseForKind[kind], 8500);
+  };
+
+  const cycleAskChef = () => {
+    const kind = KINDS[kindIdxRef.current++ % KINDS.length];
+    suggestForKind(kind);
   };
 
   // Welcome greeting after Giant Dosa entrance finishes
@@ -326,6 +330,17 @@ export function ChefRaghavanGuide({
             if (!(e.target as HTMLElement).closest('button')) setTalking(false);
           }}
         >
+          <button
+            type="button"
+            className="gr-anna-x"
+            aria-label="Close suggestion"
+            onClick={(e) => {
+              e.stopPropagation();
+              setTalking(false);
+            }}
+          >
+            ×
+          </button>
           <p className="gr-anna-say">
             {bubbleLine}
             {bubbleDish && (
@@ -355,6 +370,27 @@ export function ChefRaghavanGuide({
               </>
             )}
           </p>
+          <div className="gr-anna-opts" aria-label="Quick suggestions">
+            {([
+              ['popular', 'Popular'],
+              ['veg', 'Satvik'],
+              ['spicy', 'Spicy'],
+              ['sweet', 'Sweet'],
+              ['surprise', 'Surprise'],
+            ] as const).map(([k, lbl]) => (
+              <button
+                key={k}
+                type="button"
+                className="gr-anna-opt"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  suggestForKind(k);
+                }}
+              >
+                {lbl}
+              </button>
+            ))}
+          </div>
         </div>
 
         <button

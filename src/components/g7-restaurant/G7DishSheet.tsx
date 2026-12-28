@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Leaf, Minus, Plus, ShoppingBag, X } from 'lucide-react';
+import { ArrowRight, Leaf, Minus, Plus, Share2, ShoppingBag, X } from 'lucide-react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Switch } from '@/components/ui/switch';
 import {
@@ -197,15 +197,42 @@ export function G7DishSheet({
             transition={{ duration: 0.42, ease: [0.2, 0.8, 0.2, 1] }}
             className="gr-sheet relative z-10 w-full max-w-[940px] max-h-[calc(100vh-36px)] bg-white rounded-[28px] sm:rounded-[32px] overflow-hidden shadow-[0_50px_90px_-30px_rgba(0,0,0,0.65)] grid grid-cols-1 md:grid-cols-2"
           >
-            {/* Floating Close Button */}
-            <button
-              type="button"
-              onClick={() => onOpenChange(false)}
-              aria-label="Close dish details"
-              className="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-white/95 border border-[#ebe6dc] hover:border-[#173212] text-[#173212] flex items-center justify-center shadow-sm transition-colors cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
+            {/* Floating Share & Close Buttons */}
+            <div className="absolute top-4 right-4 z-30 flex items-center gap-2">
+              <button
+                type="button"
+                aria-label="Share this dish"
+                onClick={async () => {
+                  const shareText = `${item.name} (${formatINR(item.price)}) — 100% Pure Veg at G7 Restaurant, Srikalahasti`;
+                  const shareUrl = 'https://www.g7hotels.in/#menu';
+                  if (navigator.share) {
+                    try {
+                      await navigator.share({ title: item.name, text: shareText, url: shareUrl });
+                      return;
+                    } catch {
+                      // user cancelled or unavailable
+                    }
+                  }
+                  try {
+                    await navigator.clipboard.writeText(`${shareText} · ${shareUrl}`);
+                    toast({ title: 'Dish details copied!', description: 'Share it directly on WhatsApp or messages.' });
+                  } catch {
+                    toast({ title: shareText });
+                  }
+                }}
+                className="w-10 h-10 rounded-full bg-white/95 border border-[#ebe6dc] hover:border-[#bf8d30] text-[#173212] flex items-center justify-center shadow-sm transition-colors cursor-pointer"
+              >
+                <Share2 className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenChange(false)}
+                aria-label="Close dish details"
+                className="w-10 h-10 rounded-full bg-white/95 border border-[#ebe6dc] hover:border-[#173212] text-[#173212] flex items-center justify-center shadow-sm transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
 
             {/* LEFT COLUMN (.mcol): Staggered Ingredient Flat-Lay + Learning Box + Big Photo */}
             <div className="flex flex-col bg-white md:border-r border-[#ebe6dc] overflow-hidden max-h-[42vh] md:max-h-[calc(100vh-36px)]">
@@ -385,17 +412,27 @@ export function G7DishSheet({
                           type="button"
                           onClick={() => setSpiceLevel(opt.label)}
                           className={cn(
-                            'py-2 px-2 rounded-full text-xs font-semibold transition-all cursor-pointer border',
+                            'relative py-2 px-2 rounded-full text-xs font-semibold transition-colors cursor-pointer border',
                             active
                               ? isHot
-                                ? 'bg-[#fbe6e1] text-[#b8382b] border-[#d56a5c]/60 shadow-sm'
-                                : 'bg-[#173212] text-[#f3dc9f] border-[#173212] shadow-sm'
+                                ? 'text-[#b8382b] border-[#d56a5c]/60'
+                                : 'text-[#f3dc9f] border-[#173212]'
                               : isHot
                               ? 'bg-[#fbe6e1]/55 text-[#b8382b]/80 border-transparent hover:border-[#d56a5c]/40'
                               : 'bg-[#f6f2ea] text-[#4b4840] border-transparent hover:border-[#bf8d30]/50'
                           )}
                         >
-                          {opt.display}
+                          {active && (
+                            <motion.span
+                              layoutId="g7DishSpiceActivePill"
+                              className={cn(
+                                'absolute inset-0 rounded-full shadow-sm',
+                                isHot ? 'bg-[#fbe6e1]' : 'bg-[#173212]'
+                              )}
+                              transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                            />
+                          )}
+                          <span className="relative z-10">{opt.display}</span>
                         </button>
                       );
                     })}
