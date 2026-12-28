@@ -96,7 +96,7 @@ export default function G7RestaurantPage() {
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [qrModalOpen, setQrModalOpen] = useState(false);
   const [chefMessage, setChefMessage] = useState(
-    'Namaste! Tap a mood below and I’ll guide you straight to the finest plate from our kitchen today.'
+    'Namaskaram! Tap a mood below and I’ll guide you straight to the finest plate from our kitchen today.'
   );
 
   useEffect(() => {
@@ -657,7 +657,7 @@ export default function G7RestaurantPage() {
               { id: 'morning', label: 'Morning Tiffins', sub: '7–11 AM' },
               { id: 'noon', label: 'Royal Noon', sub: 'Biryani & Mains' },
               { id: 'evening', label: 'Evening Grill', sub: 'Small Plates' },
-              { id: 'sweet', label: 'Sweet Finales', sub: 'Desserts & Chai' },
+              { id: 'sweet', label: 'Sweet Finales', sub: 'Ice Creams & Tea' },
             ].map((dp) => {
               const active = dayPart === dp.id;
               return (

@@ -910,10 +910,10 @@ export function TriviaAndStorySection() {
               {/* Asha-style Cultural Script Meaning Callout Box (.meaning) */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-5 rounded-[20px] bg-white border border-[#ebe6dc] shadow-sm">
                 <b className="gr-serif text-4xl text-[#173212] font-semibold shrink-0 leading-none">
-                  आतिथ्य
+                  ఆతిథ్యం
                 </b>
                 <span className="text-xs sm:text-sm text-[#5d594d] leading-relaxed">
-                  <em className="not-italic font-semibold text-[#173212]">Atithi Devo Bhava</em> — in Sanskrit and Telugu it means{' '}
+                  <em className="not-italic font-semibold text-[#173212]">అతిథి దేవో భవ (Atithi Devo Bhava)</em> — in Telugu tradition it means{' '}
                   <em className="not-italic font-semibold text-[#173212]">“the guest is divine.”</em>{' '}
                   It is the promise carried onto every G7 plate.
                 </span>

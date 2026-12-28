@@ -12,7 +12,7 @@ const KINDS: SuggestKind[] = ['popular', 'surprise', 'veg', 'spicy', 'sweet'];
 const CHEER_LINES = [
   'Wow, super! A right choice.',
   'Super choice! You’ll love it.',
-  'Wah! Very good choice.',
+  'Ahaa! Very good choice.',
   'Excellent pick, super tasty!',
 ];
 

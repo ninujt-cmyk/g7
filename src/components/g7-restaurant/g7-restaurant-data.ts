@@ -156,7 +156,7 @@ export const NEARBY_PLACES: NearbyPlace[] = [
     distanceKm: 52,
     duration: '1 hr 15 min',
     highway: 'Ghat Rd + NH-71',
-    tagline: 'ॐ नमो वेंकटेशाय · Sacred Journey',
+    tagline: 'ఓం నమో వేంకటేశాయ · Sacred Journey',
     story: 'Blessed from the sacred Seven Hills of Tirumala. Descending the ghats toward Srikalahasti or Chennai? Stop at G7 for pure Satvik thalis, curd rice & our famous G7 Spl. Dosa.',
     x: 18,
     y: 44,

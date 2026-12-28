@@ -799,7 +799,7 @@ export function SpiceMapSection({
               <div className="absolute left-3.5 bottom-3.5 sm:left-4 sm:bottom-4 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0f1f0c]/88 border border-[#e4bb67]/35 text-[9.5px] sm:text-[10px] text-[#f3dc9f]">
                 <Compass className="w-3.5 h-3.5 text-[#f5c518]" />
                 <span className="font-semibold tracking-wider uppercase">
-                  ॐ Govinda · Tap any stop
+                  ఓం గోవిందా · Tap any stop
                 </span>
               </div>
             </div>
