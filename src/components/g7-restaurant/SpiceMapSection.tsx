@@ -195,6 +195,144 @@ function VenkateswaraSanctum({ active }: { active: boolean }) {
 }
 
 /**
+ * Reverent golden temple arch depicting Sri Kalahasteeswara Swamy (sacred Vayu Lingam)
+ * right at Srikalahasti on the map, radiating a warm Prabhamandala halo, diya lamp shimmer,
+ * and blessing stream toward G7 Restaurant.
+ */
+function KalahasteeswaraSanctum({ active, onSelect }: { active: boolean; onSelect: () => void }) {
+  const archW = 16.0;
+  const archH = 21.2;
+  const x0 = -archW / 2;
+  const y0 = -10.6;
+
+  return (
+    <g
+      transform="translate(67.5, 44)"
+      onClick={onSelect}
+      className="cursor-pointer"
+      role="button"
+      tabIndex={0}
+      aria-label="Sri Kalahasteeswara Swamy Temple — 9 km from G7 Restaurant"
+    >
+      <defs>
+        <radialGradient id="kalahastiAura" cx="50%" cy="46%" r="58%">
+          <stop offset="0%" stopColor="#ffe885" stopOpacity={active ? '0.78' : '0.48'} />
+          <stop offset="48%" stopColor="#f5c518" stopOpacity={active ? '0.3' : '0.16'} />
+          <stop offset="100%" stopColor="#f5c518" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="kalahastiGold" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#fff3b8" />
+          <stop offset="50%" stopColor="#f2be22" />
+          <stop offset="100%" stopColor="#9e6d12" />
+        </linearGradient>
+        <radialGradient id="kalahastiDiya" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#fff6c2" stopOpacity="0.62" />
+          <stop offset="55%" stopColor="#f59e0b" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="#f59e0b" stopOpacity="0" />
+        </radialGradient>
+        <clipPath id="kalahastiArchClip">
+          <path
+            d={`M ${x0 + 0.45} ${y0 + archH - 0.45} L ${x0 + 0.45} ${y0 + 7.2} C ${x0 + 0.45} ${y0 + 2.2}, -3.6 ${y0 + 0.35}, 0 ${y0 + 0.35} C 3.6 ${y0 + 0.35}, ${-x0 - 0.45} ${y0 + 2.2}, ${-x0 - 0.45} ${y0 + 7.2} L ${-x0 - 0.45} ${y0 + archH - 0.45} Z`}
+          />
+        </clipPath>
+      </defs>
+
+      {/* Soft pulsing divine aura around Srikalahasti temple */}
+      <circle cx="0" cy="-0.4" r={active ? '17.5' : '14.5'} fill="url(#kalahastiAura)">
+        <animate attributeName="r" values={active ? '15.5;19;15.5' : '13.2;16;13.2'} dur="4.4s" repeatCount="indefinite" />
+      </circle>
+
+      {/* Slowly rotating Prabhamandala sunburst rays */}
+      <g opacity={active ? '0.92' : '0.62'}>
+        <animateTransform
+          attributeName="transform"
+          type="rotate"
+          from="360 0 -0.8"
+          to="0 0 -0.8"
+          dur="48s"
+          repeatCount="indefinite"
+        />
+        {Array.from({ length: 20 }).map((_, i) => {
+          const a = (i * 18 * Math.PI) / 180;
+          const r1 = 8.4;
+          const r2 = i % 2 === 0 ? 12.6 : 10.6;
+          return (
+            <line
+              key={i}
+              x1={Math.cos(a) * r1}
+              y1={-0.8 + Math.sin(a) * r1}
+              x2={Math.cos(a) * r2}
+              y2={-0.8 + Math.sin(a) * r2}
+              stroke="#ffe57f"
+              strokeWidth={i % 2 === 0 ? '0.46' : '0.24'}
+              strokeLinecap="round"
+            />
+          );
+        })}
+      </g>
+
+      {/* Dark sanctum backdrop */}
+      <path
+        d={`M ${x0} ${y0 + archH} L ${x0} ${y0 + 7.2} C ${x0} ${y0 + 2.0}, -3.9 ${y0}, 0 ${y0} C 3.9 ${y0}, ${-x0} ${y0 + 2.0}, ${-x0} ${y0 + 7.2} L ${-x0} ${y0 + archH} Z`}
+        fill="#1a0b0d"
+      />
+
+      {/* User's sacred Sri Kalahasteeswara Swamy (Vayu Lingam) portrait */}
+      <g clipPath="url(#kalahastiArchClip)">
+        <image
+          href="/images/srikalahasteeswara-swamy.webp"
+          x={x0 - 0.1}
+          y={y0 + 0.1}
+          width={archW + 0.2}
+          height={archH - 0.15}
+          preserveAspectRatio="xMidYMid slice"
+        />
+        {/* Subtle breathing glow over the sacred Vayu Lingam lamps */}
+        <circle cx="0" cy="-2.2" r="5.2" fill="url(#kalahastiDiya)">
+          <animate attributeName="opacity" values="0.22;0.62;0.28;0.68;0.22" dur="2.6s" repeatCount="indefinite" />
+        </circle>
+      </g>
+
+      {/* Ornate golden temple arch frame */}
+      <path
+        d={`M ${x0} ${y0 + archH} L ${x0} ${y0 + 7.2} C ${x0} ${y0 + 2.0}, -3.9 ${y0}, 0 ${y0} C 3.9 ${y0}, ${-x0} ${y0 + 2.0}, ${-x0} ${y0 + 7.2} L ${-x0} ${y0 + archH} Z`}
+        fill="none"
+        stroke="url(#kalahastiGold)"
+        strokeWidth="0.9"
+      />
+      <path
+        d={`M ${x0 + 0.6} ${y0 + archH - 0.4} L ${x0 + 0.6} ${y0 + 7.2} C ${x0 + 0.6} ${y0 + 2.6}, -3.4 ${y0 + 0.6}, 0 ${y0 + 0.6} C 3.4 ${y0 + 0.6}, ${-x0 - 0.6} ${y0 + 2.6}, ${-x0 - 0.6} ${y0 + 7.2} L ${-x0 - 0.6} ${y0 + archH - 0.4}`}
+        fill="none"
+        stroke="#fff3b8"
+        strokeOpacity="0.6"
+        strokeWidth="0.22"
+        strokeDasharray="0.8 0.65"
+      />
+
+      {/* Temple Kalasha (golden finial) */}
+      <circle cx="0" cy={y0 - 0.85} r="0.82" fill="url(#kalahastiGold)" />
+      <path d={`M 0 ${y0 - 2.25} L 0.5 ${y0 - 1.3} L -0.5 ${y0 - 1.3} Z`} fill="#fff3b8" />
+
+      {/* Sacred golden pedestal bar resting cleanly above Srikalahasti · 9 km pin */}
+      <rect x={x0 - 0.85} y={y0 + archH - 0.3} width={archW + 1.7} height="1.35" rx="0.68" fill="#173212" stroke="url(#kalahastiGold)" strokeWidth="0.45" />
+
+      {/* Label centered cleanly above Kalasha */}
+      <text
+        x="0"
+        y={y0 - 3.3}
+        textAnchor="middle"
+        fontSize="1.72"
+        fontWeight="700"
+        letterSpacing="0.12"
+        fill="#ffe885"
+      >
+        SRI KALAHASTISWARA
+      </text>
+    </g>
+  );
+}
+
+/**
  * Interactive Srikalahasti & Tirupati Corridor Distance Map
  * Centered on our ONE flagship Pure Veg home: G7 Restaurant (Merlapaka Toll Plaza, Yerpedu)
  * Showcasing Lord Sri Venkateswara Swamy blessing from Tirumala Hills toward G7,
@@ -218,7 +356,9 @@ export function SpiceMapSection({
   );
 
   const isTirumalaActive = activePlace.id === 'tirumala-temple';
+  const isKalahastiActive = activePlace.id === 'srikalahasti';
   const blessingBeamPath = 'M 21.6 27.5 Q 37 31 50 52';
+  const kalahastiBeamPath = 'M 63.0 44 Q 56 46 50 52';
 
   const mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(
     activePlace.originQuery
@@ -537,11 +677,11 @@ export function SpiceMapSection({
                 />
 
                 {/* Highway Shields */}
-                <g transform="translate(56, 44)">
+                <g transform="translate(53.5, 41)">
                   <rect x="-4" y="-2" width="8" height="3.8" rx="1" fill="#0f2310" stroke="#e4bb67" strokeWidth="0.35" />
                   <text y="0.7" textAnchor="middle" fontSize="2" fill="#f5c518" fontWeight="700">NH-71</text>
                 </g>
-                <g transform="translate(80.5, 57)">
+                <g transform="translate(84, 55)">
                   <rect x="-4" y="-2" width="8" height="3.8" rx="1" fill="#0f2310" stroke="#e4bb67" strokeWidth="0.35" />
                   <text y="0.7" textAnchor="middle" fontSize="2" fill="#f5c518" fontWeight="700">NH-16</text>
                 </g>
@@ -625,8 +765,46 @@ export function SpiceMapSection({
                   <animate attributeName="stroke-opacity" values="0.7;0.05;0.7" dur="3.2s" repeatCount="indefinite" />
                 </circle>
 
+                {/* SACRED GOLDEN BLESSING STREAM flowing from Sri Kalahasteeswara Swamy → G7 Restaurant */}
+                <path
+                  d={kalahastiBeamPath}
+                  fill="none"
+                  stroke="url(#blessBeam)"
+                  strokeWidth={isKalahastiActive ? '3.2' : '2.0'}
+                  strokeLinecap="round"
+                  opacity={isKalahastiActive ? '0.92' : '0.58'}
+                />
+                <path
+                  d={kalahastiBeamPath}
+                  fill="none"
+                  stroke="#fff5c0"
+                  strokeWidth="0.4"
+                  strokeDasharray="1.1 2.2"
+                  opacity="0.78"
+                />
+                {[0.4, 1.9, 3.4].map((delay, i) => (
+                  <circle
+                    key={`kmote-${i}`}
+                    r={i % 2 === 0 ? '0.85' : '0.6'}
+                    fill={i % 2 === 0 ? '#ffe885' : '#ffbf69'}
+                    opacity="0.9"
+                  >
+                    <animateMotion dur="4.2s" begin={`${delay}s`} repeatCount="indefinite" path={kalahastiBeamPath} />
+                    <animate attributeName="opacity" values="0;1;0.9;0" dur="4.2s" begin={`${delay}s`} repeatCount="indefinite" />
+                  </circle>
+                ))}
+
                 {/* LORD SRI VENKATESWARA SWAMY SANCTUM ATOP TIRUMALA HILLS */}
                 <VenkateswaraSanctum active={isTirumalaActive} />
+
+                {/* SRI KALAHASTISWARA SWAMY (VAYU LINGAM) SANCTUM AT SRIKALAHASTI */}
+                <KalahasteeswaraSanctum
+                  active={isKalahastiActive}
+                  onSelect={() => {
+                    const sk = NEARBY_PLACES.find((pl) => pl.id === 'srikalahasti');
+                    if (sk) setActivePlace(sk);
+                  }}
+                />
               </svg>
 
               {/* Clickable hotspot overlay right over Lord Venkateswara Swamy to select Tirumala */}
