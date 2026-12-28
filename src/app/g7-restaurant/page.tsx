@@ -36,6 +36,7 @@ import { G7RestaurantIntro } from '@/components/g7-restaurant/G7RestaurantIntro'
 import { HeroTable } from '@/components/g7-restaurant/HeroTable';
 import { SpiceMapSection } from '@/components/g7-restaurant/SpiceMapSection';
 import { G7SpecialDosaShowcase } from '@/components/g7-restaurant/G7SpecialDosaShowcase';
+import { GiantDosaFlyby } from '@/components/g7-restaurant/GiantDosaFlyby';
 import {
   BanquetSection,
   ChefHostMascot,
@@ -78,6 +79,7 @@ export default function G7RestaurantPage() {
   const bagBtnRef = useRef<HTMLButtonElement | null>(null);
   const [flyOrbs, setFlyOrbs] = useState<FlyOrb[]>([]);
   const [bagBump, setBagBump] = useState(false);
+  const [dosaRollSignal, setDosaRollSignal] = useState(0);
 
   const [menuItems, setMenuItems] = useState<MenuItemDTO[]>([]);
   const [loading, setLoading] = useState(true);
@@ -286,6 +288,13 @@ export default function G7RestaurantPage() {
     <div className="g7-rest min-h-screen relative">
       {/* 0. Gold Jharokha Arch Intro Curtain (once per session, ?intro to replay) */}
       <G7RestaurantIntro />
+
+      {/* Giant Rolling G7 Spl. Dosa Flyby (top boomerang / left / right / arc on refresh!) */}
+      <GiantDosaFlyby
+        dish={spotlightDish}
+        onSelectDish={(dish) => setCustomizingItem(dish)}
+        replaySignal={dosaRollSignal}
+      />
 
       {/* Fly-to-bag animated orbs */}
       <AnimatePresence>
@@ -515,6 +524,7 @@ export default function G7RestaurantPage() {
         dish={spotlightDish}
         onOpenDish={(dish) => setCustomizingItem(dish)}
         onQuickAdd={(dish, el) => handleQuickAdd(dish, el)}
+        onReplayRoll={() => setDosaRollSignal((n) => n + 1)}
       />
 
       {/* 5. Menu Section: Search + Satvik Band with Mini Dish Circles + Vertical 3:4 Category Tiles */}

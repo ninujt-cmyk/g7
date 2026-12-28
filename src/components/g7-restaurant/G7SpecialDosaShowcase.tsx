@@ -15,6 +15,7 @@ import {
   Flame,
   Layers,
   Plus,
+  RotateCw,
   Sparkles,
   Star,
   Utensils,
@@ -132,10 +133,12 @@ export function G7SpecialDosaShowcase({
   dish,
   onOpenDish,
   onQuickAdd,
+  onReplayRoll,
 }: {
   dish: MenuItemDTO | undefined;
   onOpenDish: (dish: MenuItemDTO) => void;
   onQuickAdd: (dish: MenuItemDTO, originEl?: HTMLElement | null) => void;
+  onReplayRoll?: () => void;
 }) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
@@ -374,6 +377,17 @@ export function G7SpecialDosaShowcase({
               <Layers className="w-4 h-4" style={{ color: heat.ring }} />
               {exploded ? 'Gather Ingredients' : 'Explode Ingredients'}
             </button>
+
+            {onReplayRoll && (
+              <button
+                type="button"
+                onClick={onReplayRoll}
+                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full border border-[#f5c518]/45 bg-[#f5c518]/10 hover:bg-[#f5c518]/25 text-[#ffe885] text-xs font-semibold backdrop-blur transition-colors cursor-pointer"
+              >
+                <RotateCw className="w-3.5 h-3.5" />
+                Roll Giant Dosa!
+              </button>
+            )}
           </div>
         </div>
 
