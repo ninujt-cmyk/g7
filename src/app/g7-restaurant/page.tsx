@@ -37,9 +37,9 @@ import { HeroTable } from '@/components/g7-restaurant/HeroTable';
 import { SpiceMapSection } from '@/components/g7-restaurant/SpiceMapSection';
 import { G7SpecialDosaShowcase } from '@/components/g7-restaurant/G7SpecialDosaShowcase';
 import { GiantDosaFlyby } from '@/components/g7-restaurant/GiantDosaFlyby';
+import { ChefRaghavanGuide } from '@/components/g7-restaurant/ChefRaghavanGuide';
 import {
   BanquetSection,
-  ChefHostMascot,
   JourneyCarousel,
   PantryShopSection,
   RestaurantWordmarkFooter,
@@ -80,6 +80,7 @@ export default function G7RestaurantPage() {
   const [flyOrbs, setFlyOrbs] = useState<FlyOrb[]>([]);
   const [bagBump, setBagBump] = useState(false);
   const [dosaRollSignal, setDosaRollSignal] = useState(0);
+  const [lastAddedDish, setLastAddedDish] = useState<{ item: MenuItemDTO; ts: number } | null>(null);
 
   const [menuItems, setMenuItems] = useState<MenuItemDTO[]>([]);
   const [loading, setLoading] = useState(true);
@@ -249,6 +250,7 @@ export default function G7RestaurantPage() {
     addItem({ item, quantity: 1 });
     triggerFlyToBag(item, originEl);
     setChefMessage(`Wonderful choice! ${item.name} is freshly queued for your bag.`);
+    setLastAddedDish({ item, ts: Date.now() });
     toast({
       title: 'Added to G7 bag',
       description: `${item.name} · ${formatINR(item.price)}`,
@@ -793,8 +795,13 @@ export default function G7RestaurantPage() {
         <MessageCircle className="w-5 h-5" />
       </a>
 
-      {/* Ask Chef Raghavan Peeking Host */}
-      <ChefHostMascot message={chefMessage} onPickSuggestion={handleChefMood} />
+      {/* Roaming Chef Raghavan Guide (glides left ↔ right across every section for live help!) */}
+      <ChefRaghavanGuide
+        menuItems={menuItems}
+        lastAddedDish={lastAddedDish}
+        onSelectDish={(dish) => setCustomizingItem(dish)}
+        onPickMood={handleChefMood}
+      />
 
       {/* Category Menu Scene Drawer */}
       <Sheet
