@@ -14,6 +14,7 @@ export interface SpiceRegion {
   x: number;
   y: number;
   color: string;
+  labelSide?: 'left' | 'right' | 'top';
 }
 
 export const HERO_TICKER = [
@@ -49,9 +50,10 @@ export const SPICE_REGIONS: SpiceRegion[] = [
     story: 'Velvety tomato-cashew bases, cultured butter, and glowing clay-oven naans define our Paneer Butter Masala, Kaju Paneer, and Dal Tadka.',
     spices: ['Kashmiri Chilli', 'Green Cardamom', 'Creamy Butter'],
     matchQuery: 'butter',
-    x: 34,
-    y: 16,
+    x: 26.1,
+    y: 17.2,
     color: '#e07b25',
+    labelSide: 'right',
   },
   {
     id: 'kolhapur',
@@ -61,9 +63,10 @@ export const SPICE_REGIONS: SpiceRegion[] = [
     story: 'Fiery roasted coconut spices meet bright tangy chickpeas in our Veg. Kolhapuri, Chana Masala, and fluffy Chola Poori.',
     spices: ['Roasted Coconut', 'Black Pepper', 'Aged Tamarind'],
     matchQuery: 'kolhapuri',
-    x: 30,
-    y: 52,
+    x: 24.4,
+    y: 75.3,
     color: '#b5566a',
+    labelSide: 'left',
   },
   {
     id: 'hyderabad',
@@ -73,9 +76,10 @@ export const SPICE_REGIONS: SpiceRegion[] = [
     story: 'Long-grain basmati rice layered with fresh mint, green cardamom, pure cow ghee, paneer, and earthy button mushrooms.',
     spices: ['Basmati Rice', 'Garden Mint', 'Green Cardamom'],
     matchQuery: 'biryani',
-    x: 44,
-    y: 62,
+    x: 37.2,
+    y: 73.2,
     color: '#bf8d30',
+    labelSide: 'top',
   },
   {
     id: 'guntur',
@@ -85,9 +89,10 @@ export const SPICE_REGIONS: SpiceRegion[] = [
     story: 'Our fiery heartland. Sun-cured Guntur red chillies and crackling curry leaves power Ghee Karam Dosa, Gobi 65, and Paneer 65.',
     spices: ['Guntur Red Chilli', 'Curry Leaves', 'Mustard Seeds'],
     matchQuery: '65',
-    x: 53,
-    y: 68,
+    x: 43.1,
+    y: 76.6,
     color: '#b8382b',
+    labelSide: 'right',
   },
   {
     id: 'tirupati',
@@ -97,9 +102,10 @@ export const SPICE_REGIONS: SpiceRegion[] = [
     story: 'Right at G7’s doorstep: wholesome Idly, Vada, Pongal, Curd Rice, G7 Spl. Thali, and pure cow ghee dosas crafted with Taste, Trust & Purity.',
     spices: ['Pure Cow Ghee', 'Toor Dal', 'Fresh Coconut'],
     matchQuery: 'thali',
-    x: 49,
-    y: 76,
+    x: 40.9,
+    y: 84.5,
     color: '#e2a11b',
+    labelSide: 'right',
   },
   {
     id: 'chikmagalur',
@@ -109,9 +115,10 @@ export const SPICE_REGIONS: SpiceRegion[] = [
     story: 'Aromatic South Indian coffee decoction poured round the clock alongside crispy rava dosas and freshly cracked Pepper Mushroom.',
     spices: ['Filter Coffee', 'Black Pepper', 'Cumin Seeds'],
     matchQuery: 'coffee',
-    x: 36,
-    y: 84,
+    x: 29.0,
+    y: 85.9,
     color: '#4c7a2b',
+    labelSide: 'left',
   },
 ];
 

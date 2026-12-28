@@ -426,7 +426,7 @@ export default function G7RestaurantPage() {
       {/* 3. Chef's Specials Horizontal Rail */}
       <section
         id="specials"
-        className="py-16 sm:py-24 px-5 sm:px-10 lg:px-16 bg-white"
+        className="scroll-mt-24 py-16 sm:py-24 px-5 sm:px-10 lg:px-16 bg-white"
       >
         <div className="max-w-[1360px] mx-auto space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -519,7 +519,7 @@ export default function G7RestaurantPage() {
       {/* 5. Menu Section: Search + Satvik Band with Mini Dish Circles + Vertical 3:4 Category Tiles */}
       <section
         id="menu"
-        className="py-20 sm:py-28 px-5 sm:px-10 lg:px-16 bg-white"
+        className="scroll-mt-24 py-20 sm:py-28 px-5 sm:px-10 lg:px-16 bg-white"
       >
         <div className="max-w-[1360px] mx-auto space-y-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">

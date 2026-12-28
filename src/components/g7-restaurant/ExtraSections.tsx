@@ -417,7 +417,7 @@ export function BanquetSection() {
   return (
     <section
       id="banquet"
-      className="py-20 sm:py-28 px-5 sm:px-10 lg:px-16 bg-white border-t border-[#ebe6dc]"
+      className="scroll-mt-24 py-20 sm:py-28 px-5 sm:px-10 lg:px-16 bg-white border-t border-[#ebe6dc]"
     >
       <div className="max-w-[1360px] mx-auto grid lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-6 space-y-5">
@@ -869,7 +869,7 @@ export function VisitMapSection() {
   return (
     <section
       id="visit"
-      className="py-20 sm:py-28 px-5 sm:px-10 lg:px-16 bg-white border-t border-[#ebe6dc]"
+      className="scroll-mt-24 py-20 sm:py-28 px-5 sm:px-10 lg:px-16 bg-white border-t border-[#ebe6dc]"
     >
       <div className="max-w-[1360px] mx-auto grid lg:grid-cols-12 gap-10 items-stretch">
         <div className="lg:col-span-5 flex flex-col justify-between space-y-8">

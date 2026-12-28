@@ -6,6 +6,7 @@ import { ArrowRight, Plus } from 'lucide-react';
 import { formatINR, type MenuItemDTO } from '@/lib/food-ordering';
 import { FssaiMark } from '@/components/ordering/DietaryBadge';
 import { SPICE_GUIDE, SPICE_REGIONS, type SpiceRegion } from './g7-restaurant-data';
+import { INDIA_HUB, INDIA_OUTER_PATH, INDIA_STATES_PATH } from './india-map-paths';
 
 interface SpiceMapSectionProps {
   menuItems: MenuItemDTO[];
@@ -36,7 +37,7 @@ export function SpiceMapSection({
   return (
     <section
       id="map"
-      className="relative py-20 sm:py-28 px-5 sm:px-10 lg:px-16 bg-[#1d3a1f] text-[#f6f2ea] overflow-hidden gr-grain"
+      className="relative scroll-mt-24 py-20 sm:py-28 px-5 sm:px-10 lg:px-16 bg-[#1d3a1f] text-[#f6f2ea] overflow-hidden gr-grain"
     >
       <div className="relative z-10 max-w-[1340px] mx-auto space-y-20">
         {/* Two-Column Asha Layout: Story + Pop Dish Card LEFT | Map RIGHT */}
@@ -160,58 +161,47 @@ export function SpiceMapSection({
                 aria-label="Interactive Spice Map of India"
               >
                 <defs>
-                  <radialGradient id="spiceTexture" cx="48%" cy="55%" r="55%">
-                    <stop offset="0%" stopColor="#e2a11b" stopOpacity="0.92" />
-                    <stop offset="38%" stopColor="#bf8d30" stopOpacity="0.88" />
-                    <stop offset="72%" stopColor="#96681f" stopOpacity="0.85" />
-                    <stop offset="100%" stopColor="#6e3d22" stopOpacity="0.9" />
+                  <radialGradient id="spiceTexture" cx="46%" cy="54%" r="58%">
+                    <stop offset="0%" stopColor="#f0b935" stopOpacity="0.95" />
+                    <stop offset="38%" stopColor="#c99330" stopOpacity="0.92" />
+                    <stop offset="76%" stopColor="#98661d" stopOpacity="0.9" />
+                    <stop offset="100%" stopColor="#6b3e1f" stopOpacity="0.94" />
                   </radialGradient>
                 </defs>
 
-                {/* Artistic warm spice-filled silhouette of India */}
+                {/* Accurate Mercator-projected 36-state outline of India */}
                 <path
-                  d="M32 6 C37 7, 42 10, 45 14 L50 18 L48 24 L56 26 L65 30 L74 33 L82 32 L89 35 L86 43 L77 46 L72 52 L67 58 L61 68 L56 79 L50 92 L45 101 L41 96 L37 86 L32 76 L27 65 L22 57 L16 49 L14 41 L22 39 L27 32 L25 22 L28 12 Z"
+                  d={INDIA_STATES_PATH}
                   fill="url(#spiceTexture)"
-                  stroke="#f3dc9f"
-                  strokeOpacity="0.7"
-                  strokeWidth="0.6"
+                  stroke="#1d3a1f"
+                  strokeOpacity="0.42"
+                  strokeWidth="0.2"
+                  strokeLinejoin="round"
                 />
-
-                {/* Subtle spice speckle circles inside the landmass */}
-                {[
-                  [41, 22, 1.3, '#e07b25'],
-                  [50, 31, 1.1, '#b5566a'],
-                  [35, 36, 1.2, '#f5c518'],
-                  [46, 46, 1.5, '#b8382b'],
-                  [59, 44, 1.1, '#4c7a2b'],
-                  [41, 56, 1.4, '#e2a11b'],
-                  [54, 62, 1.2, '#b8382b'],
-                  [48, 72, 1.6, '#f5c518'],
-                  [38, 79, 1.2, '#4c7a2b'],
-                  [44, 88, 1.1, '#e07b25'],
-                ].map(([cx, cy, r, fill], i) => (
-                  <circle
-                    key={i}
-                    cx={Number(cx)}
-                    cy={Number(cy)}
-                    r={Number(r)}
-                    fill={String(fill)}
-                    fillOpacity="0.75"
-                  />
-                ))}
+                <path
+                  d={INDIA_OUTER_PATH}
+                  fill="none"
+                  stroke="#f8e3a8"
+                  strokeOpacity="0.88"
+                  strokeWidth="0.45"
+                  strokeLinejoin="round"
+                  strokeLinecap="round"
+                />
 
                 {/* Curved spice trade routes linking back to G7 Tirupati / Srikalahasti */}
                 {SPICE_REGIONS.filter((r) => r.id !== 'tirupati').map((r) => {
                   const isAct = activeRegion.id === r.id;
+                  const bendX = (r.x + INDIA_HUB.x) / 2 + (r.x < INDIA_HUB.x ? -5 : 5);
+                  const bendY = (r.y + INDIA_HUB.y) / 2 - (r.y > 70 ? 6 : 0);
                   return (
                     <path
                       key={`arc-${r.id}`}
-                      d={`M ${r.x} ${r.y} Q ${(r.x + 49) / 2 + (r.x < 49 ? -9 : 9)} ${(r.y + 76) / 2} 49 76`}
+                      d={`M ${r.x} ${r.y} Q ${bendX.toFixed(1)} ${bendY.toFixed(1)} ${INDIA_HUB.x} ${INDIA_HUB.y}`}
                       fill="none"
-                      stroke={isAct ? '#fffdf6' : '#f3dc9f'}
-                      strokeOpacity={isAct ? 1 : 0.45}
-                      strokeWidth={isAct ? 0.85 : 0.4}
-                      strokeDasharray="1.8 1.6"
+                      stroke={isAct ? '#fffdf6' : '#fff2c6'}
+                      strokeOpacity={isAct ? 0.98 : 0.45}
+                      strokeWidth={isAct ? 0.75 : 0.35}
+                      strokeDasharray="1.6 1.4"
                     />
                   );
                 })}
@@ -242,7 +232,13 @@ export function SpiceMapSection({
                       />
                     </span>
                     <span
-                      className={`absolute left-5 top-1/2 -translate-y-1/2 whitespace-nowrap text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full shadow-lg transition-all ${
+                      className={`absolute whitespace-nowrap text-[10px] font-semibold px-2.5 py-0.5 rounded-full shadow-lg transition-all ${
+                        region.labelSide === 'left'
+                          ? 'right-5 top-1/2 -translate-y-1/2'
+                          : region.labelSide === 'top'
+                          ? 'left-1/2 -translate-x-1/2 bottom-5'
+                          : 'left-5 top-1/2 -translate-y-1/2'
+                      } ${
                         isActive
                           ? 'bg-[#f5c518] text-[#173212]'
                           : 'bg-[#0f170e]/90 text-[#f3dc9f]'
