@@ -759,6 +759,22 @@ export function TableQrModal({
           >
             Link Table {tableInput || ''} &amp; Browse Menu
           </button>
+          <button
+            type="button"
+            onClick={async () => {
+              const code = (tableInput.trim() || 'G7-07').toUpperCase();
+              const url = `https://www.g7hotels.in/?table=${encodeURIComponent(code)}`;
+              try {
+                await navigator.clipboard.writeText(url);
+                toast({ title: `Table ${code} link copied!`, description: url });
+              } catch {
+                toast({ title: 'Copy link manually', description: url });
+              }
+            }}
+            className="w-full h-9 rounded-full border border-[#ebe6dc] hover:border-[#bf8d30] text-xs font-semibold text-[#173212] cursor-pointer transition-colors"
+          >
+            Copy Shareable Link (?table={tableInput || 'G7-07'})
+          </button>
         </div>
       </DialogContent>
     </Dialog>
@@ -799,6 +815,16 @@ function GoogleBadgeIcon() {
 
 export function TriviaAndStorySection() {
   const [triviaIdx, setTriviaIdx] = useState(0);
+  const [triviaPaused, setTriviaPaused] = useState(false);
+
+  useEffect(() => {
+    if (triviaPaused) return;
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const t = setInterval(() => {
+      setTriviaIdx((prev) => (prev + 1) % CULINARY_TRIVIA.length);
+    }, 7000);
+    return () => clearInterval(t);
+  }, [triviaPaused]);
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [joined, setJoined] = useState(false);
 
@@ -843,6 +869,8 @@ export function TriviaAndStorySection() {
     <>
       <section
         id="trivia"
+        onMouseEnter={() => setTriviaPaused(true)}
+        onMouseLeave={() => setTriviaPaused(false)}
         className="py-20 px-5 sm:px-10 lg:px-16 bg-white border-y border-[#ebe6dc]"
       >
         <div className="max-w-3xl mx-auto text-center space-y-6">
@@ -924,6 +952,28 @@ export function TriviaAndStorySection() {
               <p className="text-sm sm:text-base text-[#4b4840] leading-relaxed">
                 Born at the sacred crossroads of Tirumala and Srikalahasti, G7 Restaurant treats cooking as devotion. Every dish honours its real home — the biryani of Hyderabad, the fiery chilies of Rayalaseema, the Satvik temple thalis of Tirupati, and the frothy filter coffee of Madras.
               </p>
+
+              {/* 4-Stat Editorial Pure Veg Credentials Strip */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+                {[
+                  { num: '121', label: 'Pure Veg Dishes' },
+                  { num: '72', label: 'Satvik & Jain' },
+                  { num: '24/7', label: 'Open Every Day' },
+                  { num: '4.2★', label: 'Google Rated' },
+                ].map((st) => (
+                  <div
+                    key={st.label}
+                    className="rounded-2xl bg-[#faf8f4] border border-[#ebe6dc] px-4 py-3 text-center"
+                  >
+                    <p className="gr-serif text-2xl sm:text-3xl font-semibold text-[#173212] leading-none">
+                      {st.num}
+                    </p>
+                    <p className="text-[10.5px] uppercase tracking-[0.12em] text-[#96681f] font-semibold mt-1">
+                      {st.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
 
               {/* Asha-style Cultural Script Meaning Callout Box (.meaning) */}
               <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-5 rounded-[20px] bg-white border border-[#ebe6dc] shadow-sm">
