@@ -642,6 +642,30 @@ export function G7SpecialDosaShowcase({
           </AnimatePresence>
         </div>
       </div>
+
+      {/* Full-Width Real 5-Foot Horizontal Tray Showcase Banner */}
+      <motion.button
+        type="button"
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.65 }}
+        onClick={() => dish && onOpenDish(dish)}
+        className="relative z-10 max-w-[1220px] mx-auto mt-16 sm:mt-20 w-full flex flex-col items-center gap-3 group cursor-pointer focus:outline-none"
+        aria-label={`Explore the giant 5-foot ${dishName}`}
+      >
+        <p className="text-[10.5px] sm:text-xs font-bold uppercase tracking-[0.26em] text-[#f5c518]/90">
+          Real Scale · Table-Spanning Family Legend · 8 Fresh Accompaniments
+        </p>
+        <img
+          src="/images/dishes/giant-dosa-horizontal.webp"
+          alt={`Full-length giant ${dishName} on stainless-steel banana-leaf tray with 8 chutneys & sambar`}
+          loading="lazy"
+          decoding="async"
+          className="w-full h-auto object-contain drop-shadow-[0_28px_46px_rgba(0,0,0,0.68)] group-hover:scale-[1.02] transition-transform duration-500"
+          draggable={false}
+        />
+      </motion.button>
     </section>
   );
 }

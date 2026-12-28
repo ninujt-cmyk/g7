@@ -5,20 +5,19 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
 import { formatINR, type MenuItemDTO } from '@/lib/food-ordering';
 
-export type FlybyMode = 'top-boomerang' | 'from-left' | 'from-right' | 'top-arc';
+export type FlybyMode = 'top-roll' | 'top-vertical' | 'from-left' | 'from-right';
 
 const MODE_POOL: FlybyMode[] = [
-  'top-boomerang',
-  'top-boomerang',
-  'top-boomerang',
+  'top-roll',
+  'top-vertical',
+  'top-roll',
   'from-left',
   'from-right',
-  'top-arc',
 ];
 
 function pickRandomMode(prev?: FlybyMode | null): FlybyMode {
   const candidates = prev ? MODE_POOL.filter((m) => m !== prev) : MODE_POOL;
-  return candidates[Math.floor(Math.random() * candidates.length)] || 'top-boomerang';
+  return candidates[Math.floor(Math.random() * candidates.length)] || 'top-roll';
 }
 
 interface GiantDosaFlybyProps {
@@ -27,6 +26,12 @@ interface GiantDosaFlybyProps {
   replaySignal?: number;
 }
 
+/**
+ * Epic full-screen entrance featuring G7's ACTUAL 5-foot giant Special Dosa cutouts:
+ *  - top-roll: giant solo rolled paper dosa drops from top, pauses & zips back into top
+ *  - top-vertical: massive 5-foot vertical steel tray drops from top & retracts upward
+ *  - from-left / from-right: massive horizontal 8-bowl banana-leaf tray glides across screen
+ */
 export function GiantDosaFlyby({
   dish,
   onSelectDish,
@@ -39,107 +44,36 @@ export function GiantDosaFlyby({
   const launch = (forcedPrev?: FlybyMode | null) => {
     if (typeof window === 'undefined') return;
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-    const chosen = pickRandomMode(forcedPrev);
-    setMode(chosen);
+    setMode(pickRandomMode(forcedPrev));
     setRunId((n) => n + 1);
     setVisible(true);
   };
 
-  // Auto-launch once on every page load / refresh!
   useEffect(() => {
-    const startTimer = setTimeout(() => {
-      launch(null);
-    }, 1100);
+    // Preload all 3 transparent WebP assets immediately so entrance is razor crisp
+    ['/images/dishes/giant-dosa-horizontal.webp', '/images/dishes/giant-dosa-roll.webp', '/images/dishes/giant-dosa-vertical.webp'].forEach((src) => {
+      const i = new window.Image();
+      i.src = src;
+    });
+    const startTimer = setTimeout(() => launch(null), 950);
     return () => clearTimeout(startTimer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Re-launch on manual replay signal (alternates direction cleanly)
   useEffect(() => {
-    if (replaySignal > 0) {
-      launch(mode);
-    }
+    if (replaySignal > 0) launch(mode);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [replaySignal]);
 
-  // Cleanly unmount after animation finishes so nothing lingers in DOM
   useEffect(() => {
     if (!visible) return;
-    const endMs = mode === 'top-boomerang' ? 4300 : mode === 'top-arc' ? 4200 : 3900;
+    const endMs = mode === 'top-vertical' ? 4400 : mode === 'top-roll' ? 4200 : 4000;
     const t = setTimeout(() => setVisible(false), endMs);
     return () => clearTimeout(t);
   }, [visible, runId, mode]);
 
-  const imgSrc = dish?.image || '/images/dishes/masala-dosa.webp';
   const dishName = dish?.name || 'G7 Spl. Dosa';
   const dishPrice = dish?.price ?? 250;
-
-  // Motion choreography keyframes per trajectory
-  const motionConfig = (() => {
-    switch (mode) {
-      case 'from-left':
-        return {
-          duration: 3.7,
-          times: [0, 0.25, 0.5, 0.75, 1],
-          initial: { x: '-110vw', y: '34vh', rotate: -540, scale: 0.9, opacity: 1 },
-          animate: {
-            x: ['-110vw', '-20vw', '5vw', '35vw', '115vw'],
-            y: ['34vh', '22vh', '36vh', '24vh', '32vh'],
-            rotate: [-540, -180, 120, 420, 760],
-            scale: [0.85, 1.04, 1.12, 1.04, 0.9],
-            opacity: [0.95, 1, 1, 1, 0.85],
-          },
-          posClass: 'left-1/2 -translate-x-1/2 top-0',
-          label: 'Rolling Across · Huge G7 Spl. Dosa!',
-        };
-      case 'from-right':
-        return {
-          duration: 3.7,
-          times: [0, 0.25, 0.5, 0.75, 1],
-          initial: { x: '110vw', y: '30vh', rotate: 540, scale: 0.9, opacity: 1 },
-          animate: {
-            x: ['110vw', '22vw', '-6vw', '-36vw', '-115vw'],
-            y: ['30vh', '40vh', '24vh', '36vh', '28vh'],
-            rotate: [540, 180, -120, -420, -760],
-            scale: [0.85, 1.04, 1.12, 1.04, 0.9],
-            opacity: [0.95, 1, 1, 1, 0.85],
-          },
-          posClass: 'left-1/2 -translate-x-1/2 top-0',
-          label: 'Fresh From Tawa · G7 Spl. Dosa!',
-        };
-      case 'top-arc':
-        return {
-          duration: 4.0,
-          times: [0, 0.3, 0.55, 0.78, 1],
-          initial: { x: '-38vw', y: '-55vh', rotate: -260, scale: 0.8, opacity: 1 },
-          animate: {
-            x: ['-38vw', '-14vw', '4vw', '24vw', '42vw'],
-            y: ['-55vh', '20vh', '34vh', '16vh', '-58vh'],
-            rotate: [-260, -25, 22, 180, 420],
-            scale: [0.8, 1.08, 1.16, 1.05, 0.8],
-            opacity: [0.95, 1, 1, 1, 0.85],
-          },
-          posClass: 'left-1/2 -translate-x-1/2 top-0',
-          label: 'SO BIG! · G7 Spl. Dosa',
-        };
-      case 'top-boomerang':
-      default:
-        return {
-          duration: 4.1,
-          times: [0, 0.28, 0.5, 0.72, 1],
-          initial: { x: '0vw', y: '-58vh', rotate: -380, scale: 0.82, opacity: 1 },
-          animate: {
-            x: ['0vw', '-2vw', '2vw', '-1vw', '0vw'],
-            y: ['-58vh', '22vh', '27vh', '20vh', '-62vh'],
-            rotate: [-380, -14, 14, -10, 380],
-            scale: [0.82, 1.1, 1.18, 1.08, 0.82],
-            opacity: [0.95, 1, 1, 1, 0.85],
-          },
-          posClass: 'left-1/2 -translate-x-1/2 top-0',
-          label: 'Srikalahasti’s Biggest Legend!',
-        };
-    }
-  })();
 
   return (
     <div
@@ -147,62 +81,125 @@ export function GiantDosaFlyby({
       className="fixed inset-0 z-[70] pointer-events-none overflow-hidden"
     >
       <AnimatePresence>
-        {visible && mode && (
+        {visible && mode === 'top-roll' && (
           <motion.div
-            key={`${runId}-${mode}`}
-            initial={{ x: motionConfig.initial.x, y: motionConfig.initial.y, scale: motionConfig.initial.scale, opacity: motionConfig.initial.opacity }}
-            animate={{ x: motionConfig.animate.x, y: motionConfig.animate.y, scale: motionConfig.animate.scale, opacity: motionConfig.animate.opacity }}
-            exit={{ opacity: 0, scale: 0.7 }}
-            transition={{
-              duration: motionConfig.duration,
-              times: motionConfig.times,
-              ease: 'easeInOut',
+            key={`${runId}-top-roll`}
+            initial={{ y: '-55vh', opacity: 0.96, scale: 0.92 }}
+            animate={{
+              y: ['-55vh', '26vh', '30vh', '24vh', '-58vh'],
+              scale: [0.92, 1.03, 1.06, 1.02, 0.9],
+              opacity: [0.96, 1, 1, 1, 0.85],
             }}
-            className={`absolute ${motionConfig.posClass} flex flex-col items-center pointer-events-auto cursor-pointer group`}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 4.0, times: [0, 0.28, 0.52, 0.75, 1], ease: 'easeInOut' }}
             onClick={() => {
               setVisible(false);
               if (dish) onSelectDish(dish);
             }}
+            className="absolute left-1/2 -translate-x-1/2 top-0 flex flex-col items-center pointer-events-auto cursor-pointer group w-[92vw] max-w-[1080px]"
             title={`Tap to order ${dishName}`}
           >
-            {/* Glowing golden halo + independently spinning giant brass dosa platter */}
-            <motion.div
-              initial={{ rotate: motionConfig.initial.rotate }}
-              animate={{ rotate: motionConfig.animate.rotate }}
-              transition={{
-                duration: motionConfig.duration,
-                times: motionConfig.times,
-                ease: 'easeInOut',
-              }}
-              className="relative"
-            >
-              <div
-                aria-hidden="true"
-                className="absolute -inset-6 sm:-inset-8 rounded-full bg-[radial-gradient(circle,rgba(245,197,24,0.68)_0%,rgba(224,123,37,0.32)_48%,transparent_72%)] blur-xl"
-              />
-              <div className="relative w-[220px] h-[220px] sm:w-[310px] sm:h-[310px] lg:w-[360px] lg:h-[360px] rounded-full p-2 sm:p-2.5 bg-gradient-to-br from-[#fff3b8] via-[#f5c518] to-[#9e6d12] shadow-[0_32px_70px_-10px_rgba(0,0,0,0.65)] group-hover:scale-105 transition-transform">
-                <div className="w-full h-full rounded-full overflow-hidden border-2 border-[#173212]/40 bg-[#173212]">
-                  <img
-                    src={imgSrc}
-                    alt={`Giant ${dishName}`}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-4 top-2 h-16 bg-gradient-to-b from-white/30 to-transparent blur-lg rounded-full"
-                />
-              </div>
-            </motion.div>
-
-            {/* Crisp Floating Ribbon Counter-Badge */}
-            <div className="mt-3 px-4 py-1.5 rounded-full bg-[#173212]/95 border-2 border-[#f5c518] text-[#fff6d6] shadow-2xl flex items-center gap-2 whitespace-nowrap">
+            {/* Subtle warm golden aura */}
+            <div
+              aria-hidden="true"
+              className="absolute -inset-x-6 -inset-y-8 bg-[radial-gradient(ellipse_at_center,rgba(245,197,24,0.5)_0%,rgba(224,123,37,0.22)_48%,transparent_72%)] blur-2xl pointer-events-none"
+            />
+            <motion.img
+              src="/images/dishes/giant-dosa-roll.webp"
+              alt={`Giant rolled ${dishName}`}
+              animate={{ rotate: [-3, 2, -1.5, 2, -3] }}
+              transition={{ duration: 4.0, times: [0, 0.28, 0.52, 0.75, 1], ease: 'easeInOut' }}
+              className="relative w-full h-auto object-contain drop-shadow-[0_32px_42px_rgba(0,0,0,0.55)] group-hover:scale-[1.03] transition-transform"
+              draggable={false}
+            />
+            <div className="relative mt-4 px-5 py-2 rounded-full bg-[#173212]/95 border-2 border-[#f5c518] text-[#fff6d6] shadow-2xl flex items-center gap-2 whitespace-nowrap">
               <Sparkles className="w-3.5 h-3.5 text-[#f5c518]" />
-              <span className="gr-serif text-sm sm:text-base font-bold tracking-wide text-[#f5c518]">
+              <span className="gr-serif text-base sm:text-lg font-bold text-[#f5c518]">
                 {dishName} · {formatINR(dishPrice)}
               </span>
-              <span className="hidden sm:inline text-[10px] uppercase tracking-[0.16em] text-white/80">
-                · {motionConfig.label}
+              <span className="hidden sm:inline text-[10px] uppercase tracking-[0.18em] text-white/80">
+                · Tap to order our giant legend!
+              </span>
+            </div>
+          </motion.div>
+        )}
+
+        {visible && mode === 'top-vertical' && (
+          <motion.div
+            key={`${runId}-top-vertical`}
+            initial={{ y: '-96vh', opacity: 0.96, scale: 0.95 }}
+            animate={{
+              y: ['-96vh', '4vh', '6vh', '3vh', '-98vh'],
+              scale: [0.95, 1, 1.03, 1, 0.94],
+              opacity: [0.96, 1, 1, 1, 0.85],
+            }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 4.2, times: [0, 0.28, 0.52, 0.74, 1], ease: 'easeInOut' }}
+            onClick={() => {
+              setVisible(false);
+              if (dish) onSelectDish(dish);
+            }}
+            className="absolute left-1/2 -translate-x-1/2 top-0 flex items-center gap-3 pointer-events-auto cursor-pointer group"
+            title={`Tap to order ${dishName}`}
+          >
+            <div className="relative flex flex-col items-center">
+              <div
+                aria-hidden="true"
+                className="absolute -inset-6 bg-[radial-gradient(ellipse_at_center,rgba(245,197,24,0.48)_0%,rgba(224,123,37,0.2)_50%,transparent_74%)] blur-2xl pointer-events-none"
+              />
+              <img
+                src="/images/dishes/giant-dosa-vertical.webp"
+                alt={`Giant vertical tray ${dishName}`}
+                className="relative h-[78vh] w-auto object-contain drop-shadow-[0_32px_48px_rgba(0,0,0,0.62)] group-hover:scale-[1.02] transition-transform"
+                draggable={false}
+              />
+              <div className="relative mt-2 px-4 py-1.5 rounded-full bg-[#173212]/95 border-2 border-[#f5c518] text-[#fff6d6] shadow-2xl flex items-center gap-2 whitespace-nowrap">
+                <Sparkles className="w-3.5 h-3.5 text-[#f5c518]" />
+                <span className="gr-serif text-sm sm:text-base font-bold text-[#f5c518]">
+                  Giant {dishName} · {formatINR(dishPrice)}
+                </span>
+              </div>
+            </div>
+          </motion.div>
+        )}
+
+        {visible && (mode === 'from-left' || mode === 'from-right') && (
+          <motion.div
+            key={`${runId}-${mode}`}
+            initial={{ x: mode === 'from-left' ? '-115vw' : '115vw', y: '22vh', opacity: 0.98 }}
+            animate={{
+              x: mode === 'from-left'
+                ? ['-115vw', '-14vw', '0vw', '14vw', '115vw']
+                : ['115vw', '14vw', '0vw', '-14vw', '-115vw'],
+              y: ['22vh', '20vh', '24vh', '20vh', '22vh'],
+              opacity: [0.95, 1, 1, 1, 0.88],
+            }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 3.9, times: [0, 0.28, 0.5, 0.72, 1], ease: 'easeInOut' }}
+            onClick={() => {
+              setVisible(false);
+              if (dish) onSelectDish(dish);
+            }}
+            className="absolute left-1/2 -translate-x-1/2 top-0 flex flex-col items-center pointer-events-auto cursor-pointer group w-[92vw] max-w-[1040px]"
+            title={`Tap to order ${dishName}`}
+          >
+            <div
+              aria-hidden="true"
+              className="absolute -inset-x-6 -inset-y-8 bg-[radial-gradient(ellipse_at_center,rgba(245,197,24,0.48)_0%,rgba(224,123,37,0.2)_48%,transparent_72%)] blur-2xl pointer-events-none"
+            />
+            <img
+              src="/images/dishes/giant-dosa-horizontal.webp"
+              alt={`Giant horizontal tray ${dishName}`}
+              className="relative w-full h-auto object-contain drop-shadow-[0_36px_48px_rgba(0,0,0,0.6)] group-hover:scale-[1.02] transition-transform"
+              draggable={false}
+            />
+            <div className="relative mt-3 px-5 py-2 rounded-full bg-[#173212]/95 border-2 border-[#f5c518] text-[#fff6d6] shadow-2xl flex items-center gap-2 whitespace-nowrap">
+              <Sparkles className="w-3.5 h-3.5 text-[#f5c518]" />
+              <span className="gr-serif text-base sm:text-lg font-bold text-[#f5c518]">
+                {dishName} · {formatINR(dishPrice)}
+              </span>
+              <span className="hidden sm:inline text-[10px] uppercase tracking-[0.18em] text-white/80">
+                · Served with 8 accompaniments
               </span>
             </div>
           </motion.div>
