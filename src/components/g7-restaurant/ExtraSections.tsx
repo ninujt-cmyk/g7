@@ -1316,8 +1316,8 @@ export function RestaurantWordmarkFooter() {
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#a9ad9d]/75 border-t border-white/10 pt-5">
           <span>© {new Date().getFullYear()} G7 Hotels · All rights reserved.</span>
-          <Link href="/" className="hover:text-[#e4bb67]">
-            Return to G7 Hotels Main Site →
+          <Link href="/rooms" className="hover:text-[#e4bb67]">
+            Explore Rooms &amp; Suites →
           </Link>
         </div>
       </div>

@@ -62,7 +62,7 @@ const navigationItems = [
     description: 'Exquisite culinary experiences',
     image: '/images/dining/fine-dining.jpg',
     children: [
-      { label: 'G7 Restaurant', href: '/g7-restaurant' },
+      { label: 'G7 Restaurant', href: '/' },
       { label: 'Order Food Online', href: '/order' },
       { label: 'All Restaurants', href: '/dining' },
       { label: 'Fine Dining', href: '/dining?type=fine-dining' },
@@ -123,7 +123,7 @@ const navigationItems = [
 ];
 
 const secondaryNav = [
-  { label: 'G7 Restaurant', href: '/g7-restaurant' },
+  { label: 'G7 Restaurant', href: '/' },
   { label: 'About', href: '/about' },
   { label: 'Gallery', href: '/gallery' },
   { label: 'Journal', href: '/journal' },
