@@ -305,7 +305,7 @@ export function CheckoutModal({ open, onOpenChange }: CheckoutModalProps) {
                   required
                   value={tableNumber}
                   onChange={(e) => setTableNumber(e.target.value)}
-                  placeholder="e.g., GL-07 or Terrace 04"
+                  placeholder="e.g., G7-07 or Family Hall 04"
                   className="bg-white border-g7-gold/30"
                 />
               </div>

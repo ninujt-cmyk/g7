@@ -632,7 +632,7 @@ export function TableQrModal({
   onOpenChange: (v: boolean) => void;
   onBindTable: (tableCode: string) => void;
 }) {
-  const [tableInput, setTableInput] = useState('GL-07');
+  const [tableInput, setTableInput] = useState('G7-07');
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -642,7 +642,7 @@ export function TableQrModal({
             Table QR Ordering
           </DialogTitle>
           <DialogDescription className="text-sm text-[#5d594d]">
-            Enter the code printed on your table card (e.g. GL-07, LC-04) to sync your bag directly with your server.
+            Enter the code printed on your table card (e.g. G7-07, SH-04) to sync your bag directly with your server.
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-4 pt-2">
@@ -653,7 +653,7 @@ export function TableQrModal({
           <Input
             value={tableInput}
             onChange={(e) => setTableInput(e.target.value.toUpperCase())}
-            placeholder="Table number (e.g. GL-07)"
+            placeholder="Table number (e.g. G7-07)"
             className="h-11 text-center font-semibold tracking-wider uppercase border-[#bf8d30]/50"
           />
           <button

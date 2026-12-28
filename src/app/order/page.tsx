@@ -32,6 +32,7 @@ import type {
 } from '@/lib/food-ordering';
 import { cn } from '@/lib/utils';
 import { useFoodCartStore } from '@/store/foodCartStore';
+import { toast } from '@/hooks/use-toast';
 
 function OrderOnlineContent() {
   const searchParams = useSearchParams();
@@ -297,7 +298,7 @@ function OrderOnlineContent() {
               transition={{ delay: 0.12 }}
               className="text-base sm:text-lg text-g7-ivory/80 max-w-2xl leading-relaxed mb-6"
             >
-              Order freshly crafted Rayalaseema royal dishes, Satvik &amp; Jain temple thalis, and 24/7 cafe classics directly from our kitchens — zero aggregator markups.
+              Order 121 freshly cooked 100% Pure Veg dishes — morning tiffins, crispy starters, royal paneer curries, dum biryanis, fresh juices &amp; eggless ice creams — zero aggregator markups.
             </motion.p>
 
             {/* Trust Badges */}
@@ -351,9 +352,21 @@ function OrderOnlineContent() {
                 </p>
                 <p className="text-xs text-g7-charcoal/60">{p.desc}</p>
               </div>
-              <span className="px-2.5 py-1 rounded-lg bg-g7-ivory border border-dashed border-g7-gold text-[11px] font-bold tracking-wider text-g7-charcoal shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  useFoodCartStore.getState().setPromoCode(p.code);
+                  useFoodCartStore.getState().setCartOpen(true);
+                  toast({
+                    title: `Promo ${p.code} applied`,
+                    description: p.desc,
+                  });
+                }}
+                className="px-3 py-1.5 rounded-lg bg-g7-ivory hover:bg-g7-gold hover:text-g7-charcoal border border-dashed border-g7-gold text-[11px] font-bold tracking-wider text-g7-charcoal shrink-0 transition-colors cursor-pointer"
+                title={`Click to apply ${p.code}`}
+              >
                 {p.code}
-              </span>
+              </button>
             </div>
           ))}
         </div>

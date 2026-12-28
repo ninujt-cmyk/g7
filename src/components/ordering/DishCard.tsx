@@ -60,6 +60,7 @@ export function DishCard({
           src={item.image}
           alt={item.name}
           loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/15" />
@@ -105,7 +106,7 @@ export function DishCard({
           </div>
           {showKitchenLabel && (
             <span className="text-[10px] uppercase tracking-[0.14em] text-g7-gold-dark font-semibold truncate">
-              {item.restaurantName.replace(' All-Day Cafe', '')}
+              {item.restaurantName.includes('Tiffins') ? 'G7 Tiffins' : item.restaurantName.includes('Spice House') ? 'Spice House' : 'Beverages'}
             </span>
           )}
         </div>

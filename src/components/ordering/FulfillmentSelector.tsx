@@ -112,7 +112,7 @@ export function FulfillmentSelector() {
               <Input
                 value={tableNumber}
                 onChange={(e) => setTableNumber(e.target.value)}
-                placeholder="Table No. (e.g. GL-07)"
+                placeholder="Table No. (e.g. G7-07)"
                 aria-label="Table Number"
                 className="h-10 bg-g7-ivory/70 border-g7-gold/30 focus-visible:ring-g7-gold text-sm"
               />

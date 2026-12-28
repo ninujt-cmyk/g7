@@ -22,45 +22,45 @@ export interface MoodTile {
 const MOOD_TILES: MoodTile[] = [
   {
     id: 'biryani',
-    label: 'Royal Biryani',
-    subtitle: 'Handi Dum & Saffron',
-    image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80',
-    action: { category: 'Biryanis & Rice' },
+    label: 'Biryani & Rice',
+    subtitle: 'Dum Biryani & Noodles',
+    image: '/images/dishes/veg-biryani.webp',
+    action: { category: 'Rice & Noodles' },
   },
   {
     id: 'satvik',
     label: 'Satvik & Jain',
     subtitle: 'No Onion · No Garlic',
     image: '/images/dishes/south-thali.webp',
-    action: { jainOnly: true, vegOnly: true },
+    action: { jainOnly: true },
   },
   {
     id: 'breakfast',
-    label: '24/7 South Indian',
-    subtitle: 'Ghee Podi Dosa & Kaapi',
-    image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=600&q=80',
+    label: 'Morning Tiffins',
+    subtitle: 'Ghee Dosa, Idly & Pongal',
+    image: '/images/dishes/masala-dosa.webp',
     action: { category: 'Breakfast' },
   },
   {
-    id: 'grill',
-    label: 'Grill & Tapas',
-    subtitle: 'Wood-Fired Plates',
-    image: 'https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=600&q=80',
-    action: { category: 'Small Plates & Grill' },
+    id: 'starters',
+    label: 'Crispy Starters',
+    subtitle: 'Paneer, Gobi & Mushroom',
+    image: '/images/dishes/chilli-paneer.webp',
+    action: { category: 'Starters' },
   },
   {
-    id: 'feast',
-    label: 'Celebration Box',
-    subtitle: 'Complete Family Feast',
-    image: '/images/dishes/veg-biryani.webp',
-    action: { category: 'Celebration Boxes' },
+    id: 'curries',
+    label: 'Royal Curries',
+    subtitle: 'Paneer, Kaju & Dal Tadka',
+    image: '/images/dishes/paneer-butter-masala.webp',
+    action: { category: 'Main Course' },
   },
   {
     id: 'dessert',
-    label: 'Sweet Finales',
-    subtitle: 'Rasmalai & Chocolate',
-    image: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80',
-    action: { category: 'Desserts' },
+    label: 'Eggless Scoops',
+    subtitle: 'Pista, Mango & Vanilla',
+    image: '/images/dishes/pista-ice-cream.webp',
+    action: { category: 'Ice Cream' },
   },
 ];
 
@@ -105,6 +105,7 @@ export function CravingMoodRail({ activeMoodId, onSelectMood }: CravingMoodRailP
                 src={tile.image}
                 alt={tile.label}
                 loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
               />
               <div

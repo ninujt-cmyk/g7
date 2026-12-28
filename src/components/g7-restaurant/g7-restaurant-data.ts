@@ -137,7 +137,7 @@ export const JOURNEY_STEPS = [
     kicker: 'Morning Tawa Magic',
     title: 'Naturally fermented batter & pure cow ghee.',
     text: 'Every morning at 6:00 AM, stone-ground rice and lentil batters hit scorching cast-iron tawas for crispy Ghee Karam Dosa, Pesarattu, and fluffy Button Idly.',
-    image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=1000&q=80',
+    image: '/images/dishes/masala-dosa.webp',
   },
   {
     num: '03',
@@ -151,14 +151,14 @@ export const JOURNEY_STEPS = [
     kicker: 'Aromatic Dum & Wok',
     title: 'Layered veg biryanis & high-flame noodles.',
     text: 'Whether you crave soothing Jeera Rice, royal Paneer Biryani, or smoky Schezwan Veg Noodles, every plate is cooked fresh to order at your heat level.',
-    image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1000&q=80',
+    image: '/images/dishes/veg-biryani.webp',
   },
   {
     num: '05',
     kicker: 'Round-The-Clock Care',
     title: 'Fresh juices, coffee & ice creams anytime.',
     text: 'Traveling along Merlapaka Toll Plaza at midnight or after temple darshan? Hot tea, filter coffee, cold-pressed juices & eggless scoops are always ready.',
-    image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1000&q=80',
+    image: '/images/dishes/filter-coffee.webp',
   },
 ];
 

@@ -20,16 +20,20 @@ import {
 } from '@/lib/ingredient-resolver';
 
 function getOriginLabel(item: MenuItemDTO): string {
+  const c = item.category.toLowerCase();
   const t = `${item.name} ${item.description}`.toLowerCase();
-  if (t.includes('rayalaseema') || t.includes('guntur')) return 'RAYALASEEMA · ANDHRA';
-  if (t.includes('nellore')) return 'NELLORE COAST · ANDHRA';
-  if (t.includes('tirupati') || t.includes('srikalahasti') || t.includes('satvik')) return 'SRIKALAHASTI · TIRUPATI';
-  if (t.includes('kumbakonam')) return 'KUMBAKONAM · TAMIL NADU';
-  if (t.includes('biryani') || t.includes('pulao')) return 'HYDERABAD & DECCAN';
-  if (t.includes('galouti') || t.includes('dal g7')) return 'LUCKNOW & AWADH';
-  if (t.includes('saffron') || t.includes('rasmalai')) return 'KASHMIR & ROYAL INDIA';
-  if (t.includes('harissa') || t.includes('mezze') || t.includes('burrata') || t.includes('risotto')) return 'GLOBAL GRILL & CAFE';
-  return 'G7 SIGNATURE KITCHEN';
+  if (c === 'breakfast' || c === 'mini tiffin') return 'SOUTH INDIAN · PURE VEG TIFFINS';
+  if (c === 'lunch & thalis') return 'SRIKALAHASTI · SATVIK MEALS';
+  if (c === 'soups') return 'HOT PURE VEG SOUPS';
+  if (t.includes('manchurian') || t.includes('chilly') || t.includes('chilli') || t.includes('schezwan') || t.includes('noodles') || t.includes('fried rice')) return 'INDO-CHINESE WOK · PURE VEG';
+  if (c === 'starters') return 'ANDHRA & CRISPY STARTERS';
+  if (c === 'indian breads') return 'TANDOOR & TAWA BREADS';
+  if (t.includes('kolhapuri')) return 'KOLHAPUR · SPICED GRAVY';
+  if (t.includes('biryani') || t.includes('pulao')) return 'HYDERABAD & DECCAN · PURE VEG';
+  if (c === 'main course') return 'ROYAL PANEER & KAJU KITCHEN';
+  if (c === 'hot beverages' || c === 'cold beverages') return '24/7 REFRESHMENTS & KAAPI';
+  if (c === 'ice cream') return '100% EGGLESS CREAMERY';
+  return 'G7 PURE VEG KITCHEN';
 }
 
 function getNewToItCopy(item: MenuItemDTO): string {
@@ -106,14 +110,33 @@ export function G7DishSheet({
   const pairingDishes = useMemo(() => {
     if (!item) return [];
     const others = allItems.filter((d) => d.id !== item.id && d.available);
-    const preferred = others.filter(
-      (d) =>
-        d.course === 'beverage' ||
-        d.course === 'bread' ||
-        d.course === 'dessert' ||
-        d.course === 'starter'
-    );
-    return (preferred.length >= 2 ? preferred : others).slice(0, 4);
+    const wantByCourse: Record<string, string[]> = {
+      breakfast: ['Hot Beverages', 'Cold Beverages', 'Breakfast'],
+      starter: ['Rice & Noodles', 'Soups', 'Cold Beverages'],
+      bread: ['Main Course', 'Starters', 'Cold Beverages'],
+      main: ['Indian Breads', 'Rice & Noodles', 'Ice Cream'],
+      rice: ['Starters', 'Soups', 'Cold Beverages'],
+      beverage: ['Breakfast', 'Starters', 'Ice Cream'],
+      dessert: ['Hot Beverages', 'Starters', 'Cold Beverages'],
+    };
+    const desired = wantByCourse[item.course || ''] || ['Hot Beverages', 'Starters', 'Indian Breads'];
+    const picked: MenuItemDTO[] = [];
+    const seenCat = new Set<string>();
+    for (const cat of desired) {
+      const match = others.find((d) => d.category === cat && d.featured) || others.find((d) => d.category === cat);
+      if (match && !picked.some((p) => p.id === match.id)) {
+        picked.push(match);
+        seenCat.add(cat);
+      }
+    }
+    for (const d of others) {
+      if (picked.length >= 4) break;
+      if (!picked.some((p) => p.id === d.id) && !seenCat.has(d.category) && d.featured) {
+        picked.push(d);
+        seenCat.add(d.category);
+      }
+    }
+    return picked.length >= 2 ? picked : others.slice(0, 4);
   }, [item, allItems]);
 
   const toggleAddon = (addon: { id: string; name: string; price: number }) => {
