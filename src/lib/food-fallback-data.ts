@@ -1900,7 +1900,7 @@ export const FALLBACK_MENU_ITEMS: (MenuItemDTO & { ingredientKeys?: string[] })[
       "Chef's Pick",
       "Signature"
     ],
-    "image": "/images/dishes/south-thali.webp",
+    "image": "/images/dishes/g7-spl-thali.webp",
     "featured": true,
     "spicy": 2,
     "vegetarian": true,

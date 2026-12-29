@@ -322,7 +322,7 @@ export const JOURNEY_STEPS = [
     kicker: '100% Pure Vegetarian',
     title: 'Pure kitchens built on Taste, Trust & Purity.',
     text: 'Every single dish — from 6 AM idlies to late-night noodles and eggless ice creams — is prepared strictly vegetarian in our clean, dedicated kitchens.',
-    image: '/images/dishes/south-thali.webp',
+    image: '/images/dishes/g7-spl-thali.webp',
   },
   {
     num: '02',
